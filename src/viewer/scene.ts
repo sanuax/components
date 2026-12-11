@@ -542,7 +542,7 @@ function addFans(
         });
       }
       used[wall] += len;
-      addHoses(items, { wall, radCenter, len, size, socket, rt });
+      addHoses(items, { wall, radCenter, len, size, socket, rt, width });
     }
   }
 
@@ -582,9 +582,10 @@ function addHoses(
     size: Vec3;
     socket: Vec3;
     rt: number;
+    width: number;
   },
 ) {
-  const { wall, radCenter, len, size, socket } = d;
+  const { wall, radCenter, len, size, socket, width } = d;
   const pumpTop = PARTS.boardTopZMm + PARTS.cpuThicknessMm + PARTS.pumpHeightMm;
   // Длинная ось радиатора и конец, который ближе к сокету.
   const axis = wall === "front" || wall === "rear" ? 1 : 0;
@@ -593,13 +594,18 @@ function addHoses(
   // идёт над памятью и входит в помпу сбоку. Два шланга идут рядом, не пересекаясь.
   const pumpXY = [socket[0], socket[1]] as const;
   const lift = pumpTop + 26; // высота «перегона» над платой, выше памяти и кулера не заходим
+  // Штуцеры — на боковой грани радиатора у его конца, на 22 мм друг от друга. Выбираем грань, у которой больше места
+  // до стекла или до платы: шланг выходит наружу от радиатора, а не уходит за его вентиляторы.
+  const glassFace = radCenter[2] + size[2] / 2;
+  const boardFace = radCenter[2] - size[2] / 2;
+  const useGlass = width - 6 - glassFace >= 34 || width - 6 - glassFace >= boardFace - 6;
+  const zSign = useGlass ? 1 : -1;
+  const face = useGlass ? glassFace : boardFace;
+  const stubZ = Math.min(width - 10, Math.max(12, face + zSign * 20));
   const side = (s: number): Vec3[] => {
-    // Штуцеры стоят на боковой грани радиатора, обращённой к плате, у его конца, на 22 мм друг от друга.
-    // Так шланги остаются внутри корпуса, даже если радиатор занимает стенку во всю высоту.
-    const face = radCenter[2] - size[2] / 2;
-    const port: [number, number, number] = [radCenter[0], radCenter[1], face + 4];
+    const port: [number, number, number] = [radCenter[0], radCenter[1], face - zSign * 4];
     port[axis] += sign * (len / 2 - 20 - (s > 0 ? 22 : 0));
-    const stub: [number, number, number] = [port[0], port[1], Math.max(12, face - 18)];
+    const stub: [number, number, number] = [port[0], port[1], stubZ];
     // направление «от радиатора к помпе» на плоскости платы и поперечный сдвиг, чтобы шланги шли рядом
     const dx = pumpXY[0] - stub[0];
     const dy = pumpXY[1] - stub[1];
@@ -610,13 +616,17 @@ function addHoses(
     const at = (t: number, z: number): Vec3 => [stub[0] + dx * t + perp[0] * gap, stub[1] + dy * t + perp[1] * gap, z];
     const entry: Vec3 = [pumpXY[0] + perp[0] * gap * 1.4, pumpXY[1] + perp[1] * gap * 1.4, pumpTop - 4];
     const above: Vec3 = [entry[0] - dir[0] * 16, entry[1] - dir[1] * 16, pumpTop + 12];
+    // первые 70 мм идём на высоте штуцера — над вентиляторами, потом опускаемся к высоте «перегона»
+    const t1 = Math.min(0.4, 70 / dl);
+    const tEnd = Math.min(0.95, Math.max(t1 + 0.4, 1 - 52 / dl));
+    const lerp = (k: number) => t1 + (tEnd - t1) * k;
     return [
       port,
       stub,
-      at(0.12, stub[2] + (lift - stub[2]) * 0.35),
-      at(0.3, lift),
-      at(0.55, lift + (s > 0 ? 4 : 0)),
-      at(Math.max(0.5, 1 - 52 / dl), lift - 6),
+      at(t1, stubZ),
+      at(lerp(0.4), (stubZ + lift) / 2),
+      at(lerp(0.75), lift + (s > 0 ? 4 : 0)),
+      at(tEnd, lift - 6),
       above,
       entry,
     ];
