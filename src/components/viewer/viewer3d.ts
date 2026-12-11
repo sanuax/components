@@ -2,23 +2,67 @@
  * Рисовалка 3D-обзора на three.js. Берёт готовую раскладку (SceneModel из src/viewer/scene.ts)
  * и показывает её. Ничего не знает про React и каталог — только про фигуры.
  *
- * Сейчас каждая роль детали рисуется обобщённой формой. Когда появятся настоящие модели,
- * достаточно в `buildPart` смотреть на item.partId и подставлять загруженную модель — остальное не меняется.
+ * Модели деталей лежат в models/. Когда появятся настоящие модели изделий, достаточно в `buildItem`
+ * смотреть на item.partId и подставлять загруженную модель — раскладка и всё остальное не меняются.
  *
  * Цвета берём из CSS-переменных темы (globals.css), чтобы не дублировать палитру.
  */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import type { CandidateStatus } from "@/engine";
-import type { SceneItem, SceneModel, SceneRole } from "@/viewer/scene";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import type { SceneGroup, SceneItem, SceneModel } from "@/viewer/scene";
+import { buildAirflow, type Airflow } from "./models/airflow";
+import { buildCase, type CaseView } from "./models/case";
+import { canvasTexture } from "./models/geom";
+import {
+  buildAirCooler,
+  buildCaseFan,
+  buildCpu,
+  buildGpu,
+  buildHose,
+  buildMotherboard,
+  buildPsu,
+  buildPump,
+  buildRadiator,
+  buildRam,
+  buildStorage,
+  limitFrame,
+  type BuildContext,
+} from "./models/parts";
+import { createTheme, token, type Theme } from "./models/theme";
 
 export type ViewName = "default" | "side" | "top" | "front";
 
+/** То, что пользователь переключает кнопками. */
+export interface ViewState {
+  /** Корпус виден; выключено — остаются только границы. */
+  caseVisible: boolean;
+  /** Боковая стеклянная дверца открыта. */
+  doorOpen: boolean;
+  /** Показывать потоки воздуха. */
+  airflow: boolean;
+  /** Детали раздвинуты — видно, как всё собирается. */
+  exploded: boolean;
+}
+
+export interface HoverInfo {
+  group: SceneGroup;
+  /** Положение курсора внутри схемы и размер схемы, пиксели. */
+  x: number;
+  y: number;
+  width: number;
+}
+
 export interface Viewer3D {
   update(model: SceneModel): void;
+  setState(state: Partial<ViewState>): void;
   setView(view: ViewName): void;
   rotate(deltaAzimuth: number, deltaPolar: number): void;
   zoom(factor: number): void;
+  /** Подсветить все детали одной категории (выбранные в списке под схемой). */
+  setSelected(group: SceneGroup | null): void;
+  /** Картинка схемы (PNG) на тёмном фоне. */
+  snapshot(): Promise<Blob | null>;
   /** Включить/выключить отрисовку (когда схему не видно на экране). */
   setActive(active: boolean): void;
   dispose(): void;
@@ -26,119 +70,176 @@ export interface Viewer3D {
 
 interface Options {
   onContextLost(): void;
+  onHover(info: HoverInfo | null): void;
+  onSelect(group: SceneGroup | null): void;
 }
 
 const VIEW_ANGLES: Record<ViewName, { azimuth: number; elevation: number }> = {
-  // azimuth: 0 — смотрим со стороны стеклянной панели; положительный — смещаемся к передней стенке.
-  default: { azimuth: 0.62, elevation: 0.32 },
-  side: { azimuth: 0, elevation: 0.05 },
-  top: { azimuth: 0.15, elevation: 1.35 },
-  front: { azimuth: 1.45, elevation: 0.12 },
+  // azimuth: 0 — смотрим строго со стороны стекла; положительный — смещаемся к передней стенке (она справа).
+  // Чуть назад от прямого вида: открытая дверца при этом видна ребром и не закрывает детали.
+  default: { azimuth: -0.17, elevation: 0.26 },
+  side: { azimuth: 0, elevation: 0.03 },
+  top: { azimuth: -0.1, elevation: 1.38 },
+  front: { azimuth: 1.5, elevation: 0.1 },
 };
 
-/** Цвет из переменной темы; запасной — серый, чтобы сцена не пропала, если переменной нет. */
-function token(name: string, fallback = "#8b93a1"): THREE.Color {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim();
-  return new THREE.Color(raw || fallback);
-}
-
-function palette() {
-  const mix = (name: string, k: number) => token(name).multiplyScalar(k);
-  return {
-    line: token("line-strong"),
-    shroudDark: token("bg"),
-    muted: token("muted"),
-    warn: token("warn"),
-    bad: token("bad"),
-    flowIn: token("flow-in", "#4cc2ff"),
-    flowOut: token("flow-out", "#ff9f6b"),
-    roles: {
-      shell: token("line-strong"),
-      shroud: mix("field", 1.3),
-      motherboard: mix("good", 0.28),
-      cpu: token("muted"),
-      cooler: mix("fg", 0.62),
-      pump: mix("accent", 0.45),
-      radiator: mix("fg", 0.3),
-      "radiator-fan": mix("fg", 0.5),
-      ram: mix("info", 0.55),
-      gpu: mix("fg", 0.14),
-      psu: mix("line-strong", 0.9),
-      storage: mix("muted", 0.8),
-      fan: mix("fg", 0.5),
-      "limit-gpu": token("muted"),
-      "limit-cooler": token("muted"),
-    } satisfies Record<SceneRole, THREE.Color>,
-  };
-}
-
-const STATUS_TINT: Record<CandidateStatus, "warn" | "bad" | undefined> = {
-  ok: undefined,
-  warn: "warn",
-  blocked: "bad",
+const SPIN_SPEED = 13; // радиан в секунду
+/** Насколько каждая категория «отъезжает» при разборе, мм вдоль нормали к плате (z). */
+const EXPLODE_Z: Partial<Record<SceneItem["role"], number>> = {
+  cpu: 55,
+  cooler: 150,
+  pump: 120,
+  ram: 80,
+  gpu: 115,
+  psu: 120,
 };
+const EXPLODE_FAN = 90;
+
+interface Part {
+  item: SceneItem;
+  holder: THREE.Group;
+  base: THREE.Vector3;
+  offset: THREE.Vector3;
+}
+
+function disposeObject(root: THREE.Object3D) {
+  root.traverse((obj) => {
+    const m = obj as THREE.Mesh;
+    m.geometry?.dispose();
+    const materials = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
+    for (const material of materials) {
+      if (material.userData?.shared) continue;
+      const withMaps = material as THREE.MeshStandardMaterial;
+      withMaps.map?.dispose();
+      withMaps.alphaMap?.dispose();
+      material.dispose();
+    }
+  });
+}
 
 export function createViewer(container: HTMLElement, options: Options): Viewer3D {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "default" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
-  renderer.domElement.style.display = "block";
-  renderer.domElement.style.width = "100%";
-  renderer.domElement.style.height = "100%";
-  renderer.domElement.style.touchAction = "none";
-  container.appendChild(renderer.domElement);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.shadowMap.enabled = !coarse;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  const canvas = renderer.domElement;
+  canvas.style.display = "block";
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
+  canvas.style.touchAction = "none";
+  container.appendChild(canvas);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 10, 6000);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x20242c, 1.1));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(-400, 700, 900);
-  scene.add(sun);
+  const camera = new THREE.PerspectiveCamera(30, 1, 10, 8000);
+  const theme: Theme = createTheme();
 
-  const controls = new OrbitControls(camera, renderer.domElement);
+  // Свет: мягкое окружение для бликов на металле, основной свет со стороны стекла и холодная подсветка сзади.
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  scene.environment = environment;
+  scene.environmentIntensity = 0.7;
+  scene.add(new THREE.HemisphereLight(theme.c.fg, theme.c.line, 0.35));
+  const key = new THREE.DirectionalLight(theme.c.fg, 2.2);
+  key.position.set(380, 900, 1000);
+  key.castShadow = !coarse;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0004;
+  key.shadow.normalBias = 0.8;
+  const cam = key.shadow.camera;
+  cam.near = 200;
+  cam.far = 3000;
+  cam.left = -650;
+  cam.right = 650;
+  cam.top = 650;
+  cam.bottom = -650;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(theme.c.accent, 0.7);
+  rim.position.set(-700, 300, -400);
+  scene.add(rim);
+
+  // Тень под корпусом, чтобы он не «висел» над фоном.
+  const groundTexture = canvasTexture(256, 256, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    g.addColorStop(0, "rgba(0,0,0,0.65)");
+    g.addColorStop(0.55, "rgba(0,0,0,0.25)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  });
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: groundTexture, transparent: true, depthWrite: false }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.renderOrder = -1;
+  scene.add(ground);
+
+  const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.12;
   controls.enablePan = false;
-  controls.minPolarAngle = 0.15;
-  controls.maxPolarAngle = Math.PI / 2 + 0.2;
-  controls.autoRotate = !reduceMotion;
-  controls.autoRotateSpeed = 0.9;
+  controls.minPolarAngle = 0.12;
+  controls.maxPolarAngle = Math.PI / 2 + 0.25;
   // Колесо мыши листает страницу, пока схема не выбрана (на телефоне щипок работает всегда).
   controls.enableZoom = coarse;
   const onFocus = () => (controls.enableZoom = true);
   const onBlur = () => (controls.enableZoom = coarse);
-  renderer.domElement.addEventListener("focus", onFocus);
-  renderer.domElement.addEventListener("blur", onBlur);
-  controls.addEventListener("start", () => (controls.autoRotate = false));
+  canvas.addEventListener("focus", onFocus);
+  canvas.addEventListener("blur", onBlur);
+  // Пока человек не трогал схему, она слегка покачивается — так видно, что это объём.
+  let idle = !reduceMotion;
+  let idleTime = 0;
+  const stopIdle = () => (idle = false);
+  controls.addEventListener("start", stopIdle);
 
   let world = new THREE.Group();
   scene.add(world);
+  let parts: Part[] = [];
+  let pickables: THREE.Object3D[] = [];
   let spinners: THREE.Object3D[] = [];
+  let caseView: CaseView | undefined;
+  let airflow: Airflow | undefined;
+  let highlights = new THREE.Group();
+  world.add(highlights);
   let radius = 600;
   let framed = false;
   let active = true;
   let raf = 0;
   let last = 0;
   let disposed = false;
-  let target = new THREE.Vector3();
 
+  // Состояние и его плавные «текущие» значения (0..1), чтобы переключатели не дёргали картинку.
+  const state: ViewState = { caseVisible: true, doorOpen: true, airflow: true, exploded: false };
+  const shown = { solid: 1, door: 1, explode: 0 };
+  let hoverGroup: SceneGroup | null = null;
+  let selectedGroup: SceneGroup | null = null;
+
+  /** Отодвигаем камеру так, чтобы корпус целиком помещался и по высоте, и по ширине схемы. */
+  let currentView: ViewName = "default";
   function frame(view: ViewName) {
+    currentView = view;
     const { azimuth, elevation } = VIEW_ANGLES[view];
-    const aspect = Math.max(0.5, renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight));
-    const fov = THREE.MathUtils.degToRad(camera.fov);
-    const fit = (radius / Math.sin(fov / 2) / Math.min(1, aspect * 0.9 + 0.25)) * 0.8;
+    const aspect = Math.max(0.4, canvas.clientWidth / Math.max(1, canvas.clientHeight));
+    const vfov = THREE.MathUtils.degToRad(camera.fov);
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
+    const fit = (radius * 0.82) / Math.sin(Math.min(vfov, hfov) / 2);
     const dir = new THREE.Vector3(
-      -Math.sin(azimuth) * Math.cos(elevation),
+      Math.sin(azimuth) * Math.cos(elevation),
       Math.sin(elevation),
       Math.cos(azimuth) * Math.cos(elevation),
     );
-    controls.target.copy(target);
-    camera.position.copy(target).addScaledVector(dir, fit);
-    controls.minDistance = fit * 0.35;
-    controls.maxDistance = fit * 1.6;
+    controls.target.set(0, 0, 0);
+    camera.position.copy(dir.multiplyScalar(fit));
+    controls.minDistance = fit * 0.3;
+    controls.maxDistance = fit * 1.7;
     controls.update();
+    idleTime = 0;
   }
 
   function resize() {
@@ -148,6 +249,8 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    // Пока схему не трогали, подгоняем кадр под новый размер (например, при повороте телефона).
+    if (framed && idle) frame(currentView);
   }
   const observer = new ResizeObserver(() => {
     resize();
@@ -160,17 +263,90 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     renderer.render(scene, camera);
   }
 
+  // --- Подсветка выбранной и наведённой категории ------------------------------
+  function rebuildHighlights() {
+    disposeObject(highlights);
+    world.remove(highlights);
+    highlights = new THREE.Group();
+    world.add(highlights);
+    const wanted: [SceneGroup | null, THREE.Color][] = [
+      [selectedGroup, theme.c.accent],
+      [hoverGroup && hoverGroup !== selectedGroup ? hoverGroup : null, theme.c.fg],
+    ];
+    for (const [group, color] of wanted) {
+      if (!group) continue;
+      for (const part of parts) {
+        if (part.item.group !== group || part.item.ghost) continue;
+        const helper = new THREE.Box3Helper(new THREE.Box3(), color);
+        (helper.material as THREE.LineBasicMaterial).depthTest = false;
+        helper.renderOrder = 8;
+        helper.userData.holder = part.holder;
+        highlights.add(helper);
+      }
+    }
+  }
+  function syncHighlights() {
+    for (const child of highlights.children) {
+      const holder = child.userData.holder as THREE.Object3D | undefined;
+      if (holder) (child as THREE.Box3Helper).box.setFromObject(holder);
+    }
+  }
+
+  // --- Анимация ------------------------------------------------------------------
+  const ease = (current: number, target: number, dt: number, rate: number) => {
+    const next = current + (target - current) * (1 - Math.exp(-rate * dt));
+    return Math.abs(next - target) < 0.002 ? target : next;
+  };
+
+  function applyAnimated(dt: number) {
+    const wantExplode = state.exploded ? 1 : 0;
+    // Раскрытая дверца нужна, чтобы детали при разборе не упирались в стекло.
+    const wantDoor = state.doorOpen || state.exploded ? 1 : 0;
+    const wantSolid = state.caseVisible ? 1 : 0;
+    const prev = { ...shown };
+    shown.explode = ease(shown.explode, wantExplode, dt, 5);
+    shown.door = ease(shown.door, wantDoor, dt, 5);
+    shown.solid = ease(shown.solid, wantSolid, dt, 7);
+    if (caseView) {
+      if (prev.solid !== shown.solid) caseView.setSolid(shown.solid);
+      if (prev.door !== shown.door) caseView.setDoor(caseView.doorOpenAngle * smooth(shown.door));
+    }
+    if (prev.explode !== shown.explode) positionParts();
+  }
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+
+  function positionParts() {
+    const k = smooth(shown.explode);
+    for (const part of parts) {
+      part.holder.position.copy(part.base).addScaledVector(part.offset, k);
+      if (part.item.role === "hose") part.holder.visible = shown.explode < 0.05;
+    }
+    if (airflow) airflow.group.visible = state.airflow && shown.explode < 0.05;
+  }
+
   function tick(now: number) {
     raf = 0;
     if (disposed || !active) return;
     // На телефонах рисуем не чаще 30 кадров в секунду — экономим батарею.
     if (!coarse || now - last >= 33) {
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
       last = now;
-      if (!reduceMotion) for (const s of spinners) s.rotation.z += 0.18;
+      applyAnimated(dt);
+      if (!reduceMotion) {
+        for (const s of spinners) s.rotation.z += SPIN_SPEED * dt;
+        airflow?.update(dt);
+      }
+      if (idle) {
+        idleTime += dt;
+        const offset = camera.position.clone().sub(controls.target);
+        const sph = new THREE.Spherical().setFromVector3(offset);
+        sph.theta = VIEW_ANGLES.default.azimuth + 0.16 * Math.sin(idleTime * 0.45);
+        camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+      }
       controls.update();
+      syncHighlights();
       render();
     }
-    // Без движения (reduce-motion) кадры нужны только пока крутят камеру — цикл остаётся простым.
     raf = requestAnimationFrame(tick);
   }
   function start() {
@@ -181,7 +357,71 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     e.preventDefault();
     options.onContextLost();
   };
-  renderer.domElement.addEventListener("webglcontextlost", onLost);
+  canvas.addEventListener("webglcontextlost", onLost);
+
+  // --- Наведение и выбор детали -------------------------------------------------------
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  let moveQueued = false;
+  let lastEvent: PointerEvent | undefined;
+  let down: { x: number; y: number; time: number } | undefined;
+
+  function groupAt(clientX: number, clientY: number): SceneGroup | null {
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(pickables, false);
+    for (const hit of hits) {
+      let o: THREE.Object3D | null = hit.object;
+      let visible = true;
+      while (o) {
+        if (!o.visible) visible = false;
+        o = o.parent;
+      }
+      if (visible && hit.object.userData.group) return hit.object.userData.group as SceneGroup;
+    }
+    return null;
+  }
+  function setHover(group: SceneGroup | null, e?: PointerEvent) {
+    if (group !== hoverGroup) {
+      hoverGroup = group;
+      rebuildHighlights();
+      canvas.style.cursor = group ? "pointer" : "";
+    }
+    if (group && e) {
+      const rect = canvas.getBoundingClientRect();
+      options.onHover({ group, x: e.clientX - rect.left, y: e.clientY - rect.top, width: rect.width });
+    } else if (!group) options.onHover(null);
+  }
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse" || e.buttons) return;
+    lastEvent = e;
+    if (moveQueued) return;
+    moveQueued = true;
+    requestAnimationFrame(() => {
+      moveQueued = false;
+      if (disposed || !lastEvent) return;
+      setHover(groupAt(lastEvent.clientX, lastEvent.clientY), lastEvent);
+    });
+  };
+  const onLeave = () => setHover(null);
+  const onDown = (e: PointerEvent) => {
+    down = { x: e.clientX, y: e.clientY, time: performance.now() };
+    setHover(null);
+  };
+  const onUp = (e: PointerEvent) => {
+    if (!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+    const quick = performance.now() - down.time < 450;
+    down = undefined;
+    if (moved > 6 || !quick) return;
+    // короткое касание без сдвига — это выбор детали, а не поворот камеры
+    options.onSelect(groupAt(e.clientX, e.clientY));
+  };
+  canvas.addEventListener("pointermove", onMove);
+  canvas.addEventListener("pointerleave", onLeave);
+  canvas.addEventListener("pointerdown", onDown);
+  canvas.addEventListener("pointerup", onUp);
 
   // Управление с клавиатуры: стрелки вращают, + и − приближают, Home сбрасывает.
   const onKey = (e: KeyboardEvent) => {
@@ -189,7 +429,7 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     const handled = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "_", "Home"];
     if (!handled.includes(e.key)) return;
     e.preventDefault();
-    controls.autoRotate = false;
+    stopIdle();
     if (e.key === "ArrowLeft") api.rotate(-step, 0);
     else if (e.key === "ArrowRight") api.rotate(step, 0);
     else if (e.key === "ArrowUp") api.rotate(0, -step);
@@ -198,52 +438,174 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     else if (e.key === "-" || e.key === "_") api.zoom(1.18);
     else api.setView("default");
   };
-  renderer.domElement.addEventListener("keydown", onKey);
+  canvas.addEventListener("keydown", onKey);
 
-  function disposeGroup(group: THREE.Group) {
-    group.traverse((obj) => {
-      const mesh = obj as THREE.Mesh;
-      mesh.geometry?.dispose();
-      const mat = mesh.material;
-      if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
-      else mat?.dispose();
+  // --- Сборка сцены из раскладки ---------------------------------------------------
+  function buildItem(item: SceneItem, ctx: BuildContext): THREE.Object3D | undefined {
+    switch (item.role) {
+      case "motherboard":
+        return buildMotherboard(item, ctx);
+      case "cpu":
+        return buildCpu(item, ctx);
+      case "cooler":
+        return buildAirCooler(item, ctx);
+      case "pump":
+        return buildPump(item, ctx);
+      case "radiator":
+        return buildRadiator(item, ctx);
+      case "hose":
+        return buildHose(item, ctx);
+      case "ram":
+        return buildRam(item, ctx);
+      case "gpu":
+        return buildGpu(item, ctx);
+      case "psu":
+        return buildPsu(item, ctx);
+      case "storage":
+        return buildStorage(item, ctx);
+      case "fan":
+      case "radiator-fan":
+        return buildCaseFan(item, ctx);
+      case "limit-gpu":
+      case "limit-cooler":
+        return limitFrame(item, ctx.model, ctx.theme);
+      default:
+        return undefined;
+    }
+  }
+
+  /** Подкрашиваем деталь с замечанием: жёлтым — «есть замечание», красным — «не подходит». */
+  function tintStatus(holder: THREE.Object3D, item: SceneItem) {
+    if (item.status === "ok") return;
+    const color = item.status === "blocked" ? theme.c.bad : theme.c.warn;
+    const clones = new Map<THREE.Material, THREE.Material>();
+    holder.traverse((obj) => {
+      const m = obj as THREE.Mesh;
+      if (!m.isMesh || !(m.material instanceof THREE.MeshStandardMaterial)) return;
+      let copy = clones.get(m.material);
+      if (!copy) {
+        const c = m.material.clone();
+        c.userData.shared = false;
+        c.emissive = color.clone();
+        c.emissiveIntensity = 0.16;
+        clones.set(m.material, c);
+        copy = c;
+      }
+      m.material = copy;
     });
-    scene.remove(group);
+    const [sx, sy, sz] = item.size;
+    const outline = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(sx, sy, sz)),
+      new THREE.LineBasicMaterial({ color }),
+    );
+    holder.add(outline);
+  }
+
+  function explodeOffset(item: SceneItem, model: SceneModel): THREE.Vector3 {
+    const z = EXPLODE_Z[item.role];
+    if (z !== undefined) return new THREE.Vector3(0, 0, z);
+    if (item.role === "storage") return new THREE.Vector3(0, 0, item.variant === "m2" ? 45 : 110);
+    if (item.role === "fan" || item.role === "radiator-fan" || item.role === "radiator") {
+      // вентилятор отъезжает наружу от своей стенки: против потока, если воздух идёт внутрь
+      const reference = item.flow ? item : model.items.find((i) => i.role === "radiator-fan");
+      const flow = new THREE.Vector3(...(reference?.flow ?? [0, 0, 0]));
+      const outward = reference?.direction === "intake" ? flow.negate() : flow;
+      return outward.multiplyScalar(EXPLODE_FAN * (item.role === "radiator" ? 0.6 : 1));
+    }
+    return new THREE.Vector3();
+  }
+
+  function buildWorld(model: SceneModel) {
+    const { length, height, width } = model.size;
+    const next = new THREE.Group();
+    // Центрируем корпус в начале координат.
+    next.position.set(-length / 2, -height / 2, -width / 2);
+
+    caseView = buildCase(model, theme);
+    caseView.setSolid(shown.solid);
+    caseView.setDoor(caseView.doorOpenAngle * smooth(shown.door));
+    next.add(caseView.group);
+
+    const ctx: BuildContext = { theme, model, spin: [] };
+    const nextParts: Part[] = [];
+    const nextPickables: THREE.Object3D[] = [];
+    for (const item of model.items) {
+      const built = buildItem(item, ctx);
+      if (!built) continue;
+      const holder = new THREE.Group();
+      holder.position.set(...item.center);
+      holder.add(built);
+      if (!item.role.startsWith("limit")) tintStatus(holder, item);
+      next.add(holder);
+      if (item.group && !item.ghost) {
+        holder.traverse((o) => {
+          if ((o as THREE.Mesh).isMesh) {
+            o.userData.group = item.group;
+            nextPickables.push(o);
+          }
+        });
+      }
+      nextParts.push({
+        item,
+        holder,
+        base: new THREE.Vector3(...item.center),
+        offset: explodeOffset(item, model),
+      });
+    }
+
+    const nextAirflow = buildAirflow(model.items, theme, !reduceMotion);
+    next.add(nextAirflow.group);
+
+    disposeObject(world);
+    airflow?.dispose();
+    scene.remove(world);
+    world = next;
+    parts = nextParts;
+    pickables = nextPickables;
+    spinners = ctx.spin;
+    airflow = nextAirflow;
+    scene.add(world);
+    highlights = new THREE.Group();
+    world.add(highlights);
+    rebuildHighlights();
+    positionParts();
+    airflow.group.visible = state.airflow && shown.explode < 0.05;
+
+    radius = 0.5 * Math.hypot(length, height, width);
+    ground.scale.set(length * 1.7, width * 2.1, 1);
+    ground.position.set(0, -height / 2 - 12, 0);
+    // тень от света должна накрывать весь корпус
+    const span = radius * 1.15;
+    cam.left = -span;
+    cam.right = span;
+    cam.top = span;
+    cam.bottom = -span;
+    cam.updateProjectionMatrix();
   }
 
   const api: Viewer3D = {
     update(model) {
-      const colors = palette();
-      const next = new THREE.Group();
-      const spin: THREE.Object3D[] = [];
-      const { length, height, width } = model.size;
-      // Центрируем корпус в начале координат.
-      next.position.set(-length / 2, -height / 2, -width / 2);
-      for (const item of model.items) {
-        const obj = buildPart(item, model, colors, spin);
-        if (obj) next.add(obj);
-      }
-      disposeGroup(world);
-      world = next;
-      spinners = spin;
-      scene.add(world);
-      radius = 0.5 * Math.hypot(length, height, width);
-      target = new THREE.Vector3(0, 0, 0);
+      buildWorld(model);
       if (!framed) {
         framed = true;
         frame("default");
       }
       render();
     },
+    setState(patch) {
+      Object.assign(state, patch);
+      if (airflow) airflow.group.visible = state.airflow && shown.explode < 0.05;
+      if (!active) render();
+    },
     setView(view) {
-      controls.autoRotate = false;
+      stopIdle();
       frame(view);
       render();
     },
     rotate(dAz, dPolar) {
       const offset = camera.position.clone().sub(controls.target);
       const sph = new THREE.Spherical().setFromVector3(offset);
-      sph.theta -= dAz;
+      sph.theta += dAz;
       sph.phi = THREE.MathUtils.clamp(sph.phi + dPolar, controls.minPolarAngle, controls.maxPolarAngle);
       camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
       controls.update();
@@ -256,10 +618,31 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
       controls.update();
       render();
     },
+    setSelected(group) {
+      selectedGroup = group;
+      rebuildHighlights();
+      if (!active) render();
+    },
+    snapshot() {
+      render();
+      return new Promise((resolve) => {
+        const out = document.createElement("canvas");
+        out.width = canvas.width;
+        out.height = canvas.height;
+        const ctx = out.getContext("2d");
+        if (!ctx) return resolve(null);
+        ctx.fillStyle = `#${token("field", "#181c22").getHexString()}`;
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(canvas, 0, 0);
+        out.toBlob((blob) => resolve(blob), "image/png");
+      });
+    },
     setActive(on) {
       active = on;
-      if (on) start();
-      else if (raf) {
+      if (on) {
+        last = 0;
+        start();
+      } else if (raf) {
         cancelAnimationFrame(raf);
         raf = 0;
       }
@@ -269,179 +652,25 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
       if (raf) cancelAnimationFrame(raf);
       observer.disconnect();
       controls.dispose();
-      renderer.domElement.removeEventListener("keydown", onKey);
-      renderer.domElement.removeEventListener("webglcontextlost", onLost);
-      renderer.domElement.removeEventListener("focus", onFocus);
-      renderer.domElement.removeEventListener("blur", onBlur);
-      disposeGroup(world);
+      canvas.removeEventListener("keydown", onKey);
+      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("focus", onFocus);
+      canvas.removeEventListener("blur", onBlur);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerleave", onLeave);
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointerup", onUp);
+      disposeObject(world);
+      airflow?.dispose();
+      groundTexture.dispose();
+      ground.geometry.dispose();
+      (ground.material as THREE.Material).dispose();
+      environment.dispose();
+      theme.dispose();
       renderer.dispose();
-      renderer.domElement.remove();
+      canvas.remove();
     },
   };
   start();
   return api;
-}
-
-type Colors = ReturnType<typeof palette>;
-
-function tint(material: THREE.MeshStandardMaterial, status: CandidateStatus, colors: Colors) {
-  const which = STATUS_TINT[status];
-  if (!which) return;
-  material.emissive = colors[which].clone();
-  material.emissiveIntensity = 0.3;
-}
-
-function outline(mesh: THREE.Mesh, color: THREE.Color, opacity = 1): THREE.LineSegments {
-  const lines = new THREE.LineSegments(
-    new THREE.EdgesGeometry(mesh.geometry),
-    new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity }),
-  );
-  return lines;
-}
-
-/** Одна фигура сцены → объект three.js. Здесь же место, где позже подставим настоящие модели по partId. */
-function buildPart(
-  item: SceneItem,
-  model: SceneModel,
-  colors: Colors,
-  spin: THREE.Object3D[],
-): THREE.Object3D | undefined {
-  const [cx, cy, cz] = item.center;
-  const [sx, sy, sz] = item.size;
-  const status = item.status;
-
-  if (item.role === "shell") return buildShell(item, colors);
-  if (item.role === "limit-gpu" || item.role === "limit-cooler") return buildLimit(item, model, colors);
-  if (item.shape === "fan") return buildFan(item, colors, spin);
-
-  const geometry = new THREE.BoxGeometry(sx, sy, sz);
-  const transparent = item.role === "shroud";
-  const material = new THREE.MeshStandardMaterial({
-    color: colors.roles[item.role],
-    roughness: item.role === "motherboard" ? 0.8 : 0.55,
-    metalness: item.role === "cooler" || item.role === "radiator" ? 0.5 : 0.15,
-    transparent,
-    opacity: transparent ? 0.55 : 1,
-  });
-  tint(material, status, colors);
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(cx, cy, cz);
-  const edge = status === "ok" ? colors.line : colors[STATUS_TINT[status] ?? "warn"];
-  const group = new THREE.Group();
-  group.add(mesh);
-  if (item.role === "gpu") addGpuFans(group, item, colors);
-  const lines = outline(mesh, edge, status === "ok" ? 0.6 : 1);
-  lines.position.copy(mesh.position);
-  group.add(lines);
-  return group;
-}
-
-/** Вентиляторы на лицевой стороне видеокарты — чтобы карту было легко отличить от кулера процессора. */
-function addGpuFans(group: THREE.Group, item: SceneItem, colors: Colors) {
-  const [cx, cy, cz] = item.center;
-  const [sx, sy, sz] = item.size;
-  const count = Math.max(2, Math.min(3, Math.round(sx / 100)));
-  const r = Math.min(sy * 0.4, (sx / count) * 0.45);
-  const rim = new THREE.MeshStandardMaterial({ color: colors.muted, roughness: 0.5 });
-  const dark = new THREE.MeshStandardMaterial({ color: colors.shroudDark, roughness: 0.7 });
-  for (let i = 0; i < count; i++) {
-    const x = cx - sx / 2 + (sx / count) * (i + 0.5);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.07, 8, 28), rim);
-    ring.position.set(x, cy, cz + sz / 2 + 0.5);
-    const hub = new THREE.Mesh(new THREE.CircleGeometry(r * 0.93, 28), dark);
-    hub.position.set(x, cy, cz + sz / 2 + 0.6);
-    group.add(ring, hub);
-  }
-}
-
-function buildShell(item: SceneItem, colors: Colors): THREE.Object3D {
-  const [sx, sy, sz] = item.size;
-  const group = new THREE.Group();
-  const box = new THREE.Mesh(
-    new THREE.BoxGeometry(sx, sy, sz),
-    new THREE.MeshBasicMaterial({
-      color: colors.line,
-      transparent: true,
-      opacity: 0.07,
-      side: THREE.BackSide,
-      depthWrite: false,
-    }),
-  );
-  box.position.set(...item.center);
-  group.add(box);
-  const edge = item.status === "ok" ? colors.muted : colors[STATUS_TINT[item.status] ?? "warn"];
-  const lines = outline(box, edge, item.status === "ok" ? 0.55 : 1);
-  lines.position.copy(box.position);
-  group.add(lines);
-  return group;
-}
-
-/** Тонкая пунктирная рамка — предел корпуса; красная, если деталь за неё заходит. */
-function buildLimit(item: SceneItem, model: SceneModel, colors: Colors): THREE.Object3D {
-  const kind = item.role === "limit-gpu" ? "gpu" : "cooler";
-  const level = model.clearances.find((c) => c.kind === kind)?.level ?? "ok";
-  const color = level === "over" ? colors.bad : level === "tight" ? colors.warn : colors.muted;
-  const [sx, sy, sz] = item.size;
-  const plane = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz));
-  const lines = new THREE.LineSegments(
-    new THREE.EdgesGeometry(plane.geometry),
-    new THREE.LineDashedMaterial({ color, dashSize: 6, gapSize: 4, transparent: true, opacity: 0.9 }),
-  );
-  lines.computeLineDistances();
-  lines.position.set(...item.center);
-  plane.geometry.dispose();
-  return lines;
-}
-
-function buildFan(item: SceneItem, colors: Colors, spin: THREE.Object3D[]): THREE.Object3D {
-  const flow = new THREE.Vector3(...(item.flow ?? [1, 0, 0]));
-  const thickness = Math.min(...item.size);
-  const size = Math.max(...item.size);
-  const group = new THREE.Group();
-  group.position.set(...item.center);
-  // Локальная ось z вентилятора — ось потока.
-  group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), flow);
-
-  const frameShape = new THREE.Shape();
-  const h = size / 2;
-  frameShape.moveTo(-h, -h);
-  frameShape.lineTo(h, -h);
-  frameShape.lineTo(h, h);
-  frameShape.lineTo(-h, h);
-  frameShape.lineTo(-h, -h);
-  const hole = new THREE.Path();
-  hole.absarc(0, 0, h * 0.92, 0, Math.PI * 2, true);
-  frameShape.holes.push(hole);
-  const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: thickness, bevelEnabled: false });
-  frameGeo.translate(0, 0, -thickness / 2);
-  group.add(new THREE.Mesh(frameGeo, new THREE.MeshStandardMaterial({ color: colors.roles.fan, roughness: 0.6 })));
-
-  const rotor = new THREE.Group();
-  const bladeMat = new THREE.MeshStandardMaterial({ color: colors.roles["radiator-fan"], roughness: 0.5 });
-  for (let i = 0; i < 7; i++) {
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(h * 0.78, h * 0.3, thickness * 0.25), bladeMat);
-    blade.position.set(h * 0.45, 0, 0);
-    const pivot = new THREE.Group();
-    pivot.rotation.z = (i / 7) * Math.PI * 2;
-    blade.rotation.x = 0.5;
-    pivot.add(blade);
-    rotor.add(pivot);
-  }
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.22, h * 0.22, thickness * 0.7, 20), bladeMat);
-  hub.rotation.x = Math.PI / 2;
-  rotor.add(hub);
-  group.add(rotor);
-  spin.push(rotor);
-
-  // Стрелка воздуха: вдув — снаружи внутрь, выдув — изнутри наружу.
-  const color = item.direction === "intake" ? colors.flowIn : colors.flowOut;
-  const length = 70;
-  const tipOffset = item.direction === "intake" ? 15 : 60;
-  const origin = new THREE.Vector3(...item.center).add(flow.clone().multiplyScalar(tipOffset - length));
-  const arrow = new THREE.ArrowHelper(flow.clone(), origin, length, color, 22, 14);
-  const wrapper = new THREE.Group();
-  wrapper.add(group);
-  arrow.position.copy(origin);
-  wrapper.add(arrow);
-  return wrapper;
 }

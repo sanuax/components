@@ -121,6 +121,23 @@ describe("тексты 3D-обзора", () => {
       v.noWebgl,
       ...Object.values(v.views),
       ...Object.values(v.legend),
+      ...Object.values(v.toggles),
+      ...Object.values(v.toggleTitles),
+      ...Object.values(v.status),
+      v.toolbar,
+      v.togglesLabel,
+      v.zoomIn,
+      v.zoomOut,
+      v.rotateLeft,
+      v.rotateRight,
+      v.snapshot,
+      v.fullscreen,
+      v.exitFullscreen,
+      v.partsTitle,
+      v.fanGroup,
+      v.edit,
+      v.selectHint,
+      v.legendTitle,
       v.label(10, 3),
     ];
     for (const kind of ["gpu", "cooler", "psu"] as const)
@@ -129,6 +146,11 @@ describe("тексты 3D-обзора", () => {
       expect(jargonIn(t), t).toEqual([]);
       expect(t).not.toMatch(/undefined|NaN|\[object/);
     }
+  });
+  it("у каждой кнопки-переключателя есть пояснение для включённого и выключенного вида", () => {
+    const t = dict.viewer.toggleTitles;
+    for (const key of ["panel", "case", "airflow", "explode"])
+      expect(t[`${key}On` as keyof typeof t] && t[`${key}Off` as keyof typeof t], key).toBeTruthy();
   });
   it("«не влезает» и «впритык» говорят именно об этом", () => {
     expect(dict.viewer.clearance.gpu(360, 330, -30, "over")).toContain("не влезает");

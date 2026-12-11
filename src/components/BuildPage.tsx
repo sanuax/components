@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { catalog } from "@/catalog";
-import { buildProgress, hasUnverifiedParts } from "@/domain/steps";
+import { buildProgress, hasUnverifiedParts, type StepId } from "@/domain/steps";
 import { analyzeBuild, partStatuses } from "@/engine";
 import { buildScene } from "@/viewer/scene";
 import { dict } from "@/i18n";
@@ -26,6 +26,14 @@ export function BuildPage() {
   const statuses = useMemo(() => partStatuses(build, catalog), [build]);
   const scene = useMemo(() => buildScene(build, catalog, statuses), [build, statuses]);
   const testData = useMemo(() => hasUnverifiedParts(build, catalog), [build]);
+  // Шаг мастера открывается и из 3D-обзора: «Изменить» под схемой ведёт к нужной детали.
+  const [picked, setPicked] = useState<StepId | undefined>();
+  const editStep = (id: StepId) => {
+    setPicked(id);
+    requestAnimationFrame(() =>
+      document.getElementById(`step-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-12 lg:pb-12">
@@ -43,7 +51,7 @@ export function BuildPage() {
         className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}
       >
         <div className="space-y-6">
-          <Wizard statuses={statuses} />
+          <Wizard statuses={statuses} picked={picked} onPick={setPicked} />
           <ExpertDetails build={build} report={report} />
         </div>
 
@@ -52,7 +60,7 @@ export function BuildPage() {
           className="space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto"
         >
           <VerdictBanner report={report} progress={progress} />
-          <PcViewer model={scene} />
+          <PcViewer model={scene} onEdit={editStep} />
           <IssueList issues={report.issues} />
           {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}
           <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
