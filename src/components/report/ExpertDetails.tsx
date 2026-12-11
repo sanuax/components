@@ -1,20 +1,10 @@
 "use client";
-import type { BuildReport, Issue, Severity, ThermalRating, Verdict } from "@/engine";
-import { dict, issueText } from "@/i18n";
-import { Card, Stat } from "./ui";
-
-const VERDICT_STYLE: Record<Verdict, string> = {
-  incomplete: "border-line bg-panel text-muted",
-  errors: "border-bad/40 bg-bad/10 text-bad",
-  warnings: "border-warn/40 bg-warn/10 text-warn",
-  ok: "border-good/40 bg-good/10 text-good",
-};
-
-const SEVERITY_DOT: Record<Severity, string> = {
-  error: "bg-bad",
-  warning: "bg-warn",
-  info: "bg-info",
-};
+import type { Build } from "@/domain/types";
+import type { BuildReport, ThermalRating } from "@/engine";
+import { dict } from "@/i18n";
+import { useBuildStore } from "@/store/build-store";
+import { Card, NumberInput, Stat } from "../ui";
+import { FanConfigurator } from "./FanConfigurator";
 
 const RATING_TONE: Record<ThermalRating, "good" | "warn" | "bad" | undefined> = {
   excellent: "good",
@@ -24,56 +14,47 @@ const RATING_TONE: Record<ThermalRating, "good" | "warn" | "bad" | undefined> = 
   bad: "bad",
 };
 
-export function ReportPanel({ report }: { report: BuildReport }) {
+/** Всё, что нужно опытным и не нужно новичку: цифры расчётов и тонкие настройки. Закрыто по умолчанию. */
+export function ExpertDetails({ build, report }: { build: Build; report: BuildReport }) {
+  const { setAmbient, setRamKits } = useBuildStore.getState();
   return (
-    <div className="space-y-4">
-      <div className={`rounded-xl border px-5 py-4 ${VERDICT_STYLE[report.verdict]}`}>
-        <div className="text-base font-semibold">{dict.verdict[report.verdict]}</div>
-        <div className="mt-1 flex gap-3 text-xs text-muted">
-          {(["error", "warning", "info"] as const).map((s) =>
-            report.counts[s] > 0 ? (
-              <span key={s} className="flex items-center gap-1.5">
-                <span className={`size-2 rounded-full ${SEVERITY_DOT[s]}`} />
-                {dict.severity[s]}: {report.counts[s]}
-              </span>
-            ) : null,
-          )}
-        </div>
+    <details className="rounded-xl border border-line bg-panel p-5">
+      <summary className="cursor-pointer text-sm font-semibold">{dict.report.expert}</summary>
+      <p className="mt-2 text-xs text-muted">{dict.report.expertHint}</p>
+      <div className="mt-4 space-y-4">
+        <Card title={dict.settingsTitle}>
+          <div className="flex flex-wrap gap-5">
+            <label className="block text-xs font-medium text-muted">
+              {dict.ambient}
+              <NumberInput
+                label={dict.ambient}
+                value={build.ambientC}
+                min={10}
+                max={45}
+                onChange={setAmbient}
+                className="mt-1.5 block w-24"
+              />
+            </label>
+            {build.ramId && (
+              <label className="block text-xs font-medium text-muted">
+                {dict.picker.ramKits}
+                <NumberInput
+                  label={dict.picker.ramKits}
+                  value={build.ramKits}
+                  min={1}
+                  max={4}
+                  onChange={setRamKits}
+                  className="mt-1.5 block w-24"
+                />
+              </label>
+            )}
+          </div>
+        </Card>
+        <PowerCard report={report} />
+        <ThermalCard report={report} />
+        <FanConfigurator />
       </div>
-
-      <PowerCard report={report} />
-      <ThermalCard report={report} />
-
-      <Card title={dict.issuesTitle}>
-        {report.issues.length === 0 ? (
-          <p className="text-sm text-muted">{dict.noIssues}</p>
-        ) : (
-          <ul className="space-y-3">
-            {report.issues.map((issue, i) => (
-              <IssueRow key={`${issue.code}-${i}`} issue={issue} />
-            ))}
-          </ul>
-        )}
-      </Card>
-
-      <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
-    </div>
-  );
-}
-
-function IssueRow({ issue }: { issue: Issue }) {
-  const text = issueText(issue);
-  return (
-    <li className="flex gap-3">
-      <span
-        className={`mt-1.5 size-2 shrink-0 rounded-full ${SEVERITY_DOT[issue.severity]}`}
-        aria-label={dict.severity[issue.severity]}
-      />
-      <div>
-        <div className="text-sm">{text.title}</div>
-        {text.fix && <div className="mt-0.5 text-xs text-muted">{text.fix}</div>}
-      </div>
-    </li>
+    </details>
   );
 }
 
@@ -123,10 +104,13 @@ function ThermalCard({ report }: { report: BuildReport }) {
       </Card>
     );
   }
-  const tone = RATING_TONE[t.rating];
   return (
     <Card title={dict.thermal.title}>
-      <Stat label={dict.thermal.rating[t.rating]} value={`+${t.deltaTC}°C → ${t.internalAirC}°C`} tone={tone} />
+      <Stat
+        label={dict.thermal.rating[t.rating]}
+        value={`+${t.deltaTC}°C → ${t.internalAirC}°C`}
+        tone={RATING_TONE[t.rating]}
+      />
       <div className="mt-4 grid grid-cols-2 gap-3">
         <Stat label={dict.thermal.heat} value={`${t.heatInsideW} Вт`} />
         <Stat label={dict.thermal.pressureLabel} value={dict.thermal.pressure[t.pressure]} />
