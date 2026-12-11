@@ -107,3 +107,31 @@ describe("итог светофором и метки", () => {
     expect(dict.summary.incomplete(3, 8)).toBe("Выбрано 3 из 8 деталей");
   });
 });
+
+describe("тексты 3D-обзора", () => {
+  const levels = ["ok", "tight", "over"] as const;
+  it("без жаргона и без «undefined», запас и предел названы числами", () => {
+    const v = dict.viewer;
+    const texts: string[] = [
+      v.title,
+      v.hint,
+      v.empty,
+      v.approx,
+      v.loading,
+      v.noWebgl,
+      ...Object.values(v.views),
+      ...Object.values(v.legend),
+      v.label(10, 3),
+    ];
+    for (const kind of ["gpu", "cooler", "psu"] as const)
+      for (const level of levels) texts.push(v.clearance[kind](300, 330, 30, level));
+    for (const t of texts) {
+      expect(jargonIn(t), t).toEqual([]);
+      expect(t).not.toMatch(/undefined|NaN|\[object/);
+    }
+  });
+  it("«не влезает» и «впритык» говорят именно об этом", () => {
+    expect(dict.viewer.clearance.gpu(360, 330, -30, "over")).toContain("не влезает");
+    expect(dict.viewer.clearance.gpu(325, 330, 5, "tight")).toContain("впритык");
+  });
+});

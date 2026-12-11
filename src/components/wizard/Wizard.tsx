@@ -3,14 +3,14 @@ import { useMemo, useState } from "react";
 import { catalog } from "@/catalog";
 import { SINGLE_PART_FIELD } from "@/domain/build-helpers";
 import { STEP_ORDER, stepState, type StepId } from "@/domain/steps";
-import { evaluateCandidates } from "@/engine";
+import type { PartStatuses } from "@/viewer/scene";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { partLabel } from "./part-label";
 import { StepPanel } from "./StepPanel";
 
 /** Пошаговый мастер: открыт один шаг, остальные свёрнуты и показывают выбор и состояние. */
-export function Wizard() {
+export function Wizard({ statuses }: { statuses: PartStatuses }) {
   const build = useBuildStore((s) => s.build);
   const [picked, setPicked] = useState<StepId | undefined>();
 
@@ -18,18 +18,6 @@ export function Wizard() {
     () => Object.fromEntries(STEP_ORDER.map((id) => [id, stepState(id, build, catalog)])),
     [build],
   );
-  // Есть ли замечание именно к выбранной детали: смотрим, как она выглядит среди кандидатов.
-  const warned = useMemo(() => {
-    const out: Partial<Record<StepId, boolean>> = {};
-    for (const id of STEP_ORDER) {
-      if (id === "storage") continue;
-      const partId = build[SINGLE_PART_FIELD[id]];
-      if (!partId) continue;
-      const own = evaluateCandidates(id, build, catalog).find((r) => r.part.id === partId);
-      out[id] = own !== undefined && own.status !== "ok";
-    }
-    return out;
-  }, [build]);
 
   const open: StepId = picked ?? STEP_ORDER.find((id) => states[id] === "todo") ?? "storage";
 
@@ -40,7 +28,7 @@ export function Wizard() {
         const state = states[id];
         const kind = id === "storage" ? undefined : id;
         const part = kind ? catalog.get(kind, build[SINGLE_PART_FIELD[kind]]) : undefined;
-        const warn = warned[id] === true;
+        const warn = id !== "storage" && statuses[id] !== undefined && statuses[id] !== "ok";
         const next = STEP_ORDER[index + 1];
         const icon = warn ? "⚠" : state === "done" ? "✓" : "—";
         const iconTone = warn ? "text-warn" : state === "done" ? "text-good" : "text-muted";

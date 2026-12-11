@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { catalog } from "@/catalog";
 import { buildProgress, hasUnverifiedParts } from "@/domain/steps";
-import { analyzeBuild } from "@/engine";
+import { analyzeBuild, partStatuses } from "@/engine";
+import { buildScene } from "@/viewer/scene";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { ExpertDetails } from "./report/ExpertDetails";
@@ -10,6 +11,7 @@ import { IssueList } from "./report/IssueList";
 import { MobileBar } from "./report/MobileBar";
 import { VerdictBanner } from "./report/VerdictBanner";
 import { Button } from "./ui";
+import { PcViewer } from "./viewer/PcViewer";
 import { Wizard } from "./wizard/Wizard";
 
 /** Главный экран: слева мастер по шагам, справа — итог светофором; пересчитывается на каждое изменение. */
@@ -20,6 +22,9 @@ export function BuildPage() {
 
   const report = useMemo(() => analyzeBuild(build, catalog), [build]);
   const progress = useMemo(() => buildProgress(build, catalog), [build]);
+  // Как выбранные детали выглядят среди остальных: нужно и мастеру (⚠ у шага), и 3D-обзору (подсветка).
+  const statuses = useMemo(() => partStatuses(build, catalog), [build]);
+  const scene = useMemo(() => buildScene(build, catalog, statuses), [build, statuses]);
   const testData = useMemo(() => hasUnverifiedParts(build, catalog), [build]);
 
   return (
@@ -34,14 +39,20 @@ export function BuildPage() {
         </Button>
       </header>
 
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}>
+      <div
+        className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}
+      >
         <div className="space-y-6">
-          <Wizard />
+          <Wizard statuses={statuses} />
           <ExpertDetails build={build} report={report} />
         </div>
 
-        <aside id="summary" className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+        <aside
+          id="summary"
+          className="space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto"
+        >
           <VerdictBanner report={report} progress={progress} />
+          <PcViewer model={scene} />
           <IssueList issues={report.issues} />
           {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}
           <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
