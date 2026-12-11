@@ -5,9 +5,8 @@ import { analyzeBuild } from "@/engine";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { FanConfigurator } from "./FanConfigurator";
-import { PartPicker } from "./PartPicker";
 import { ReportPanel } from "./ReportPanel";
-import { StoragePicker } from "./StoragePicker";
+import { Wizard } from "./wizard/Wizard";
 import { Button, Card, NumberInput } from "./ui";
 
 /** Главный экран: слева выбор деталей, справа — отчёт, пересчитывается на каждое изменение. */
@@ -32,30 +31,18 @@ export function BuildPage() {
 
       <div className={`grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}>
         <div className="space-y-6">
+          <Wizard />
+          {/* Временно (до задачи 7): параметры, которые переедут в «Подробности для опытных». */}
           <Card>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <PartPicker kind="cpu" />
-              <PartPicker kind="motherboard" />
-              <PartPicker kind="ram" />
-              <PartPicker kind="gpu" />
-              <PartPicker kind="cooler" />
-              <PartPicker kind="psu" />
-              <PartPicker kind="case" />
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-muted">{dict.ambient}</label>
-                <NumberInput
-                  label={dict.ambient}
-                  value={build.ambientC}
-                  min={10}
-                  max={45}
-                  onChange={setAmbient}
-                  className="w-24"
-                />
-              </div>
-            </div>
-            <div className="mt-5 border-t border-line pt-5">
-              <StoragePicker />
-            </div>
+            <label className="mb-1.5 block text-xs font-medium text-muted">{dict.ambient}</label>
+            <NumberInput
+              label={dict.ambient}
+              value={build.ambientC}
+              min={10}
+              max={45}
+              onChange={setAmbient}
+              className="w-24"
+            />
           </Card>
           <FanConfigurator />
         </div>
