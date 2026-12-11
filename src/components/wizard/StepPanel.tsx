@@ -7,6 +7,7 @@ import { evaluateCandidates } from "@/engine";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { CandidateCard } from "./CandidateCard";
+import { groupCandidates } from "./group-candidates";
 import { partLabel } from "./part-label";
 import { RichText } from "./RichText";
 import { StorageStep } from "./StorageStep";
@@ -80,6 +81,8 @@ function PartList({
     (r) => showBlocked || nothingFits || r.status !== "blocked" || r.part.id === selectedId,
   );
   const hiddenCount = sorted.length - visible.length;
+  // Группы по производителям: у видеокарт — NVIDIA/AMD/Intel, у остальных — бренд.
+  const groups = groupCandidates(kind, visible);
 
   return (
     <div className="space-y-3">
@@ -90,18 +93,27 @@ function PartList({
       )}
       {ghost && <p className="rounded-lg bg-warn/10 px-3 py-2 text-xs text-warn">{dict.wizard.ghost}</p>}
       {nothingFits && <p className="rounded-lg bg-warn/10 px-3 py-2 text-xs text-warn">{dict.wizard.noneFit}</p>}
-      <div className="grid gap-3 sm:grid-cols-2">
-        {visible.map((r) => (
-          <CandidateCard
-            key={r.part.id}
-            kind={kind}
-            result={r}
-            selected={r.part.id === selectedId}
-            onSelect={() => {
-              onChoose();
-              setPart(kind, r.part.id);
-            }}
-          />
+      <div className="space-y-4">
+        {groups.map((group) => (
+          <section key={group.key} className="space-y-2">
+            {groups.length > 1 && (
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted">{group.label}</h3>
+            )}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {group.items.map((r) => (
+                <CandidateCard
+                  key={r.part.id}
+                  kind={kind}
+                  result={r}
+                  selected={r.part.id === selectedId}
+                  onSelect={() => {
+                    onChoose();
+                    setPart(kind, r.part.id);
+                  }}
+                />
+              ))}
+            </div>
+          </section>
         ))}
       </div>
       <div className="flex flex-wrap gap-3 text-xs">

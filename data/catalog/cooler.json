@@ -15,98 +15,6 @@
     }
   },
   {
-    "id": "intel-laminar-rm1",
-    "brand": "Intel",
-    "model": "Laminar RM1 (боксовый)",
-    "type": "air",
-    "sockets": ["LGA1700", "LGA1851"],
-    "heightMm": 47,
-    "tdpRatingW": 65,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "id-cooling-se-214-xt",
-    "brand": "ID-Cooling",
-    "model": "SE-214-XT",
-    "type": "air",
-    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
-    "heightMm": 150,
-    "tdpRatingW": 180,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "deepcool-ak400",
-    "brand": "DeepCool",
-    "model": "AK400",
-    "type": "air",
-    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
-    "heightMm": 155,
-    "tdpRatingW": 220,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "thermalright-peerless-assassin-120-se",
-    "brand": "Thermalright",
-    "model": "Peerless Assassin 120 SE",
-    "type": "air",
-    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
-    "heightMm": 155,
-    "tdpRatingW": 245,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "noctua-nh-d15",
-    "brand": "Noctua",
-    "model": "NH-D15",
-    "type": "air",
-    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
-    "heightMm": 165,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "deepcool-le520",
-    "brand": "DeepCool",
-    "model": "LE520",
-    "type": "aio",
-    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
-    "radiatorSizeMm": 240,
-    "fanSizeMm": 120,
-    "fanCount": 2,
-    "fanAirflowCfm": 68.99,
-    "tdpRatingW": 250,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
     "id": "arctic-liquid-freezer-iii-240",
     "brand": "Arctic",
     "model": "Liquid Freezer III 240",
@@ -137,6 +45,176 @@
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "arctic-freezer-36",
+    "brand": "Arctic",
+    "model": "Freezer 36",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 159,
+    "tdpRatingW": 200,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-ak400",
+    "brand": "DeepCool",
+    "model": "AK400",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 155,
+    "tdpRatingW": 220,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-le520",
+    "brand": "DeepCool",
+    "model": "LE520",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 240,
+    "fanSizeMm": 120,
+    "fanCount": 2,
+    "fanAirflowCfm": 68.99,
+    "tdpRatingW": 250,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-ak620",
+    "brand": "DeepCool",
+    "model": "AK620",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 160,
+    "tdpRatingW": 260,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-le720",
+    "brand": "DeepCool",
+    "model": "LE720",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 360,
+    "fanSizeMm": 120,
+    "fanCount": 3,
+    "fanAirflowCfm": 85.85,
+    "tdpRatingW": 280,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "id-cooling-se-214-xt",
+    "brand": "ID-Cooling",
+    "model": "SE-214-XT",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 150,
+    "tdpRatingW": 180,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-laminar-rm1",
+    "brand": "Intel",
+    "model": "Laminar RM1 (боксовый)",
+    "type": "air",
+    "sockets": ["LGA1700", "LGA1851"],
+    "heightMm": 47,
+    "tdpRatingW": 65,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "noctua-nh-d15",
+    "brand": "Noctua",
+    "model": "NH-D15",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 165,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "thermalright-peerless-assassin-120-se",
+    "brand": "Thermalright",
+    "model": "Peerless Assassin 120 SE",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 155,
+    "tdpRatingW": 245,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "thermalright-assassin-x-120-refined-se",
+    "brand": "Thermalright",
+    "model": "Assassin X 120 Refined SE",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 145,
+    "tdpRatingW": 180,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "thermalright-phantom-spirit-120-se",
+    "brand": "Thermalright",
+    "model": "Phantom Spirit 120 SE",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 157,
+    "tdpRatingW": 280,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   }

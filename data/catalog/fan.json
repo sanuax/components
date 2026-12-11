@@ -86,17 +86,48 @@
     }
   },
   {
-    "id": "thermalright-tl-c12c",
-    "brand": "Thermalright",
-    "model": "TL-C12C",
+    "id": "arctic-p12-max",
+    "brand": "Arctic",
+    "model": "P12 Max",
     "sizeMm": 120,
-    "airflowCfm": 66.17,
-    "staticPressureMmH2O": 1.53,
-    "maxRpm": 1500,
+    "airflowCfm": 81.04,
+    "staticPressureMmH2O": 3.3,
+    "maxRpm": 3300,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "arctic-p14-max",
+    "brand": "Arctic",
+    "model": "P14 Max",
+    "sizeMm": 140,
+    "airflowCfm": 95.65,
+    "staticPressureMmH2O": 3.85,
+    "maxRpm": 2800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "be-quiet-silent-wings-4-120",
+    "brand": "be quiet!",
+    "model": "Silent Wings 4 120",
+    "sizeMm": 120,
+    "airflowCfm": 50.5,
+    "staticPressureMmH2O": 1.79,
+    "maxRpm": 1600,
+    "noiseDba": 18.9,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
@@ -129,6 +160,36 @@
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "thermalright-tl-c12c",
+    "brand": "Thermalright",
+    "model": "TL-C12C",
+    "sizeMm": 120,
+    "airflowCfm": 66.17,
+    "staticPressureMmH2O": 1.53,
+    "maxRpm": 1500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "thermalright-tl-c14c",
+    "brand": "Thermalright",
+    "model": "TL-C14C",
+    "sizeMm": 140,
+    "airflowCfm": 73.4,
+    "staticPressureMmH2O": 1.83,
+    "maxRpm": 1500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   }
