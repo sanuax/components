@@ -590,24 +590,35 @@ function addHoses(
   const axis = wall === "front" || wall === "rear" ? 1 : 0;
   const sign = Math.sign(socket[axis] - radCenter[axis]) || 1;
   const endOffset = sign * (len / 2);
+  // Шланг выходит из торца радиатора вдоль его длинной стороны, плавно поворачивает к плате,
+  // идёт над памятью и входит в помпу сбоку. Два шланга идут рядом, не пересекаясь.
+  const pumpXY = [socket[0], socket[1]] as const;
+  const lift = pumpTop + 26; // высота «перегона» над платой, выше памяти и кулера не заходим
   const side = (s: number): Vec3[] => {
     const port: [number, number, number] = [radCenter[0], radCenter[1], radCenter[2] + s * 16];
     port[axis] += endOffset;
-    const away: [number, number, number] = [port[0], port[1], port[2]];
-    away[axis] += sign * 28;
-    const pump: [number, number, number] = [socket[0], socket[1], pumpTop - 6];
-    // шланг идёт от радиатора на высоте помпы, чтобы не цеплять память и видеокарту
-    const mid: [number, number, number] = [
-      (away[0] + pump[0]) / 2,
-      (away[1] + pump[1]) / 2,
-      pumpTop + 24 + (s > 0 ? 8 : 0),
+    const stub: [number, number, number] = [port[0], port[1], port[2]];
+    stub[axis] += sign * 30; // прямой участок у радиатора: шланг не гнётся прямо у штуцера
+    // направление «от радиатора к помпе» на плоскости платы и поперечный сдвиг, чтобы шланги шли рядом
+    const dx = pumpXY[0] - stub[0];
+    const dy = pumpXY[1] - stub[1];
+    const dl = Math.hypot(dx, dy) || 1;
+    const dir: [number, number] = [dx / dl, dy / dl];
+    const perp: [number, number] = [-dir[1], dir[0]];
+    const gap = s * 11;
+    const at = (t: number, z: number): Vec3 => [stub[0] + dx * t + perp[0] * gap, stub[1] + dy * t + perp[1] * gap, z];
+    const entry: Vec3 = [pumpXY[0] + perp[0] * gap * 1.4, pumpXY[1] + perp[1] * gap * 1.4, pumpTop - 4];
+    const above: Vec3 = [entry[0] - dir[0] * 16, entry[1] - dir[1] * 16, pumpTop + 12];
+    return [
+      port,
+      stub,
+      at(0.12, stub[2] + (lift - stub[2]) * 0.35),
+      at(0.3, lift),
+      at(0.55, lift + (s > 0 ? 4 : 0)),
+      at(Math.max(0.5, 1 - 52 / dl), lift - 6),
+      above,
+      entry,
     ];
-    const entry: [number, number, number] = [
-      pump[0] + s * (wall === "top" || wall === "bottom" ? 0 : 18),
-      pump[1] + s * (wall === "top" || wall === "bottom" ? 18 : 0),
-      pumpTop - 4,
-    ];
-    return [port, away, mid, entry];
   };
   items.push(
     {

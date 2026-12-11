@@ -276,21 +276,37 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     ];
     for (const [group, color] of wanted) {
       if (!group) continue;
+      // Одна рамка на «целую деталь»: радиатор СЖО вместе с его вентиляторами, соседние вентиляторы одной стенки.
+      // Шланги не обводим — они тянутся через весь корпус и дали бы огромную рамку.
+      const clusters = new Map<string, THREE.Object3D[]>();
       for (const part of parts) {
-        if (part.item.group !== group || part.item.ghost) continue;
+        const { item } = part;
+        if (item.group !== group || item.ghost || item.role === "hose") continue;
+        const key =
+          item.role === "radiator" || item.role === "radiator-fan"
+            ? "radiator"
+            : item.role === "fan" && item.flow
+              ? `fan:${item.flow.findIndex((v) => v !== 0)}:${Math.round(item.center[item.flow.findIndex((v) => v !== 0)] / 40)}`
+              : item.key;
+        clusters.set(key, [...(clusters.get(key) ?? []), part.holder]);
+      }
+      for (const holders of clusters.values()) {
         const helper = new THREE.Box3Helper(new THREE.Box3(), color);
         (helper.material as THREE.LineBasicMaterial).depthTest = false;
         helper.renderOrder = 8;
-        helper.userData.holder = part.holder;
+        helper.userData.holders = holders;
         highlights.add(helper);
       }
     }
   }
   function syncHighlights() {
     if (highlights.children.length) world.updateMatrixWorld(true);
+    const part = new THREE.Box3();
     for (const child of highlights.children) {
-      const holder = child.userData.holder as THREE.Object3D | undefined;
-      if (holder) (child as THREE.Box3Helper).box.setFromObject(holder);
+      const holders = child.userData.holders as THREE.Object3D[] | undefined;
+      if (!holders) continue;
+      const box = (child as THREE.Box3Helper).box.makeEmpty();
+      for (const holder of holders) box.union(part.setFromObject(holder));
     }
   }
 

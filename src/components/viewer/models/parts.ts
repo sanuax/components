@@ -311,8 +311,19 @@ export function buildHose(item: SceneItem, ctx: BuildContext): THREE.Group {
   const points = path.map(
     (p) => new THREE.Vector3(p[0] - item.center[0], p[1] - item.center[1], p[2] - item.center[2]),
   );
-  const curve = new THREE.CatmullRomCurve3(points, false, "catmullrom", 0.4);
-  group.add(mesh(new THREE.TubeGeometry(curve, 48, 6.2, 12), ctx.theme.m.rubber));
+  // «centripetal» не даёт петель и острых углов на неравных отрезках — шланг выглядит как настоящий.
+  const curve = new THREE.CatmullRomCurve3(points, false, "centripetal");
+  const radius = 6.2;
+  group.add(mesh(new THREE.TubeGeometry(curve, 120, radius, 14), ctx.theme.m.rubber));
+  // металлические фитинги на концах: у радиатора и у помпы
+  for (const t of [0.012, 0.988]) {
+    const at = curve.getPointAt(t);
+    const tangent = curve.getTangentAt(t);
+    const collar = cylinder(radius + 1.6, 9, "y", ctx.theme.m.nickel, [0, 0, 0], 16);
+    collar.position.copy(at);
+    collar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+    group.add(collar);
+  }
   return group;
 }
 
