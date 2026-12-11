@@ -83,8 +83,13 @@ describe("evaluateCandidates", () => {
   it("устаревшие id в сборке не роняют оценку ни для одной категории", () => {
     const stale = {
       ...EMPTY_BUILD,
-      cpuId: "ghost", motherboardId: "ghost", ramId: "ghost", gpuId: "ghost",
-      psuId: "ghost", caseId: "ghost", coolerId: "ghost",
+      cpuId: "ghost",
+      motherboardId: "ghost",
+      ramId: "ghost",
+      gpuId: "ghost",
+      psuId: "ghost",
+      caseId: "ghost",
+      coolerId: "ghost",
       storage: [{ id: "ghost", qty: 1 }],
       fans: [{ position: "front" as const, direction: "intake" as const, fanId: "ghost", count: 1 }],
     };

@@ -40,10 +40,21 @@ export function stepState(id: StepId, build: Build, catalog: Catalog): StepState
   return "todo";
 }
 
-export function buildProgress(
-  build: Build,
-  catalog: Catalog,
-): { done: number; total: number; remaining: StepId[] } {
+export function buildProgress(build: Build, catalog: Catalog): { done: number; total: number; remaining: StepId[] } {
   const remaining = STEP_ORDER.filter((id) => stepState(id, build, catalog) === "todo");
   return { done: STEP_ORDER.length - remaining.length, total: STEP_ORDER.length, remaining };
+}
+
+/** Проблемы для показа человеку: «деталь не выбрана» — это прогресс (см. buildProgress), а не замечание. */
+export function visibleIssues<T extends { code: IssueCode }>(issues: T[]): T[] {
+  return issues.filter((i) => !MISSING_PART_CODES.includes(i.code));
+}
+
+/** Есть ли среди выбранных деталей такие, данные по которым ещё не сверены с официальными источниками. */
+export function hasUnverifiedParts(build: Build, catalog: Catalog): boolean {
+  const single = STEP_ORDER.filter((id): id is SinglePartKind => id !== "storage").map((kind) =>
+    catalog.get(kind, build[SINGLE_PART_FIELD[kind]]),
+  );
+  const storage = build.storage.map((s) => catalog.get("storage", s.id));
+  return [...single, ...storage].some((part) => part !== undefined && !part.meta.verified);
 }

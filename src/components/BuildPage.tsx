@@ -1,24 +1,29 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { catalog } from "@/catalog";
+import { buildProgress, hasUnverifiedParts } from "@/domain/steps";
 import { analyzeBuild } from "@/engine";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
-import { FanConfigurator } from "./FanConfigurator";
-import { ReportPanel } from "./ReportPanel";
+import { ExpertDetails } from "./report/ExpertDetails";
+import { IssueList } from "./report/IssueList";
+import { MobileBar } from "./report/MobileBar";
+import { VerdictBanner } from "./report/VerdictBanner";
+import { Button } from "./ui";
 import { Wizard } from "./wizard/Wizard";
-import { Button, Card, NumberInput } from "./ui";
 
-/** Главный экран: слева выбор деталей, справа — отчёт, пересчитывается на каждое изменение. */
+/** Главный экран: слева мастер по шагам, справа — итог светофором; пересчитывается на каждое изменение. */
 export function BuildPage() {
   const build = useBuildStore((s) => s.build);
-  const { setAmbient, reset } = useBuildStore.getState();
+  const { reset } = useBuildStore.getState();
   const hydrated = useHydrateBuild();
 
   const report = useMemo(() => analyzeBuild(build, catalog), [build]);
+  const progress = useMemo(() => buildProgress(build, catalog), [build]);
+  const testData = useMemo(() => hasUnverifiedParts(build, catalog), [build]);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-12 lg:pb-12">
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{dict.app.title}</h1>
@@ -32,25 +37,17 @@ export function BuildPage() {
       <div className={`grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}>
         <div className="space-y-6">
           <Wizard />
-          {/* Временно (до задачи 7): параметры, которые переедут в «Подробности для опытных». */}
-          <Card>
-            <label className="mb-1.5 block text-xs font-medium text-muted">{dict.ambient}</label>
-            <NumberInput
-              label={dict.ambient}
-              value={build.ambientC}
-              min={10}
-              max={45}
-              onChange={setAmbient}
-              className="w-24"
-            />
-          </Card>
-          <FanConfigurator />
+          <ExpertDetails build={build} report={report} />
         </div>
 
-        <aside className="lg:sticky lg:top-6 lg:self-start">
-          <ReportPanel report={report} />
+        <aside id="summary" className="space-y-4 lg:sticky lg:top-6 lg:self-start">
+          <VerdictBanner report={report} progress={progress} />
+          <IssueList issues={report.issues} />
+          {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}
+          <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
         </aside>
       </div>
+      <MobileBar report={report} progress={progress} />
     </div>
   );
 }

@@ -7,7 +7,7 @@
 import type { PartKind } from "@/domain/schemas";
 import type { StepId } from "@/domain/steps";
 import type { AirflowDirectionT, CasePositionT, PanelTypeT } from "@/domain/types";
-import type { IssueCode, IssueParams, PowerItemKey, Pressure, Severity, ThermalRating, Verdict } from "@/engine";
+import type { IssueCode, IssueParams, PowerItemKey, Pressure, Severity, ThermalRating } from "@/engine";
 
 export interface IssueText {
   /** Что не так. */
@@ -387,12 +387,6 @@ export const ru = {
     selectCaseFirst: "Сначала выберите корпус.",
   },
   ambient: "Температура в комнате, °C",
-  verdict: {
-    incomplete: "Сборка не завершена",
-    errors: "Есть ошибки — так собрать нельзя",
-    warnings: "Соберётся, но есть что улучшить",
-    ok: "Всё отлично",
-  } satisfies Record<Verdict, string>,
   severity: { error: "Не заработает", warning: "Лучше исправить", info: "Совет" } satisfies Record<Severity, string>,
   power: {
     title: "Питание",
@@ -445,6 +439,13 @@ export const ru = {
     catalogNote: "Каталог пока тестовый: характеристики деталей ещё не сверены с официальными источниками.",
   },
   steps,
+  settingsTitle: "Настройки расчёта",
+  report: {
+    counts: { error: "Не заработает", warning: "Лучше исправить", info: "Советов" },
+    more: "Подробнее",
+    expert: "Подробности для опытных",
+    expertHint: "Расчёт питания и продува, вентиляторы, температура в комнате, число комплектов памяти.",
+  },
   issuesTitle: "Что проверили",
   noIssues: "Замечаний нет.",
   disclaimer:

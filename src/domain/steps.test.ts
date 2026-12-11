@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { analyzeBuild } from "@/engine";
 import * as fx from "@/engine/__tests__/fixtures";
 import { EMPTY_BUILD } from "./types";
-import { buildProgress, MISSING_PART_CODES, STEP_ORDER, stepState } from "./steps";
+import { buildProgress, hasUnverifiedParts, MISSING_PART_CODES, STEP_ORDER, stepState, visibleIssues } from "./steps";
 
 const state = (id: (typeof STEP_ORDER)[number], overrides: Parameters<typeof fx.goodBuild>[0] = {}) =>
   stepState(id, { ...EMPTY_BUILD, ...overrides }, fx.testCatalog);
@@ -59,5 +59,37 @@ describe("коды «деталь не выбрана»", () => {
       .filter((c) => c.startsWith("missing-"));
     for (const code of reported) expect(MISSING_PART_CODES).toContain(code);
     expect(MISSING_PART_CODES).not.toContain("missing-radiator-position");
+  });
+});
+
+describe("что показывать в списке проблем", () => {
+  it("пустая сборка — «не завершена», и красных пунктов в списке нет", () => {
+    const report = analyzeBuild(EMPTY_BUILD, fx.testCatalog);
+    expect(report.verdict).toBe("incomplete");
+    const shown = visibleIssues(report.issues);
+    expect(shown.filter((i) => i.severity === "error")).toEqual([]);
+    expect(shown.some((i) => i.code.startsWith("missing-"))).toBe(false);
+  });
+
+  it("деталь, которой нет в каталоге, даёт проблему «unknown-part», а не падение", () => {
+    const report = analyzeBuild(fx.goodBuild({ coolerId: "ghost" }), fx.testCatalog);
+    expect(visibleIssues(report.issues).map((i) => i.code)).toContain("unknown-part");
+  });
+
+  it("настоящие проблемы (не «не выбрано») из списка не пропадают", () => {
+    const report = analyzeBuild(fx.goodBuild({ gpuId: fx.gpuHuge.id }), fx.testCatalog);
+    expect(visibleIssues(report.issues).length).toBe(
+      report.issues.filter((i) => !i.code.startsWith("missing-")).length,
+    );
+  });
+});
+
+describe("тестовые данные каталога", () => {
+  it("предупреждаем, только если среди выбранных деталей есть несверенная", () => {
+    const unverified = { ...fx.cpu65, id: "cpu-unverified", meta: { ...fx.cpu65.meta, verified: false } };
+    const custom = fx.createCustom({ cpu: unverified });
+    expect(hasUnverifiedParts(fx.goodBuild(), fx.testCatalog)).toBe(false);
+    expect(hasUnverifiedParts(fx.goodBuild({ cpuId: "cpu-unverified" }), custom)).toBe(true);
+    expect(hasUnverifiedParts(EMPTY_BUILD, fx.testCatalog)).toBe(false);
   });
 });

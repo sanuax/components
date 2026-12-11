@@ -4,8 +4,8 @@ import { AIRFLOW_DIRECTIONS, CASE_POSITIONS } from "@/domain/schemas";
 import type { AirflowDirectionT, CasePositionT } from "@/domain/types";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
-import { partLabel, sortParts } from "./part-format";
-import { Button, Card, NumberInput, Select } from "./ui";
+import { Button, Card, NumberInput, Select } from "../ui";
+import { partLabel, sortParts } from "../wizard/part-label";
 
 /** Настройка вентиляторов корпуса и радиатора СЖО. */
 export function FanConfigurator() {
