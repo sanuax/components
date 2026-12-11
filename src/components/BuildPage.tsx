@@ -34,7 +34,7 @@ export function BuildPage() {
         </Button>
       </header>
 
-      <div className={`grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}>
+      <div className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}>
         <div className="space-y-6">
           <Wizard />
           <ExpertDetails build={build} report={report} />

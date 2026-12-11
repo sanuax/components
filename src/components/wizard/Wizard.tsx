@@ -64,7 +64,7 @@ export function Wizard() {
                 <span className="text-sm font-semibold">
                   {index + 1}. {dict.steps[id].title}
                 </span>
-                <span className="ml-auto truncate text-xs text-muted">
+                <span className="ml-auto min-w-0 truncate text-xs text-muted">
                   {part ? partLabel(part) : state === "skippable" ? dict.wizard.stepSkip : ""}
                 </span>
               </button>
