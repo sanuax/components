@@ -64,4 +64,26 @@ docs/                  как считаем продув и питание, а�
 - `main` всегда рабочий. Новая фича — отдельная ветка: `git switch -c feature/share-link`.
 - Перед коммитом: `npm run check`.
 - Слияние через Pull Request — второй смотрит изменения (особенно в `data/catalog` и `src/engine`).
-- Правила для ИИ-ассистента — в [CLAUDE.md](CLAUDE.md). Он читает их автоматически.
+- Правила для ИИ-ассистента — в [CLAUDE.md](CLAUDE.md). Claude Code читает их автоматически, OpenCode — через `opencode.json`.
+- Перед работой — `git pull`, чтобы не ловить конфликты.
+
+### Вайбкодить через OpenCode
+
+1. Получить доступ к репозиторию (владелец добавляет в GitHub: Settings → Collaborators) и склонировать:
+
+   ```powershell
+   git clone https://github.com/sanuax/components.git
+   cd components
+   npm install
+   ```
+
+2. Задать своё имя и почту для коммитов (в этой папке):
+
+   ```powershell
+   git config user.name "Ваше имя"
+   git config user.email "you@example.com"
+   ```
+
+3. Поставить [OpenCode](https://opencode.ai) по их инструкции, запустить `opencode` в папке проекта и подключить свою модель командой `/connect`. Ключи и подписки — личные, в репозиторий их не класть.
+4. Файл `opencode.json` в корне подключает к OpenCode правила из `CLAUDE.md` (он сам читает только `AGENTS.md`, а там лишь заметка про Next.js).
+5. Работать в своей ветке (`git switch -c feature/что-делаем`), перед пушем — `npm run check`, в `main` — через Pull Request: пуш в `main` сразу перевыкладывает сайт.
