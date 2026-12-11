@@ -39,10 +39,31 @@ describe("жаргон вне подсказок", () => {
 
 describe("словарь терминов", () => {
   const REQUIRED = [
-    "socket", "chipset", "form-factor", "ddr", "memory-kit", "integrated-graphics", "psu-power",
-    "psu-efficiency", "atx3", "gpu-power-connector", "adapter", "air-cooler", "liquid-cooler", "radiator",
-    "case-fan", "intake", "exhaust", "airflow", "pressure", "m2", "sata", "max-power", "gpu-length",
-    "cooler-height", "box-cooler",
+    "socket",
+    "chipset",
+    "form-factor",
+    "ddr",
+    "memory-kit",
+    "integrated-graphics",
+    "psu-power",
+    "psu-efficiency",
+    "atx3",
+    "gpu-power-connector",
+    "adapter",
+    "air-cooler",
+    "liquid-cooler",
+    "radiator",
+    "case-fan",
+    "intake",
+    "exhaust",
+    "airflow",
+    "pressure",
+    "m2",
+    "sata",
+    "max-power",
+    "gpu-length",
+    "cooler-height",
+    "box-cooler",
   ];
 
   it("есть все нужные термины", () => {
