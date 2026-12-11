@@ -1,0 +1,135 @@
+[
+  {
+    "id": "generic-92",
+    "brand": "—",
+    "model": "Штатный 92 мм",
+    "sizeMm": 92,
+    "airflowCfm": 30,
+    "staticPressureMmH2O": 1,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Усреднённый штатный вентилятор корпуса — используется для комплектных вентиляторов.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "generic-120",
+    "brand": "—",
+    "model": "Штатный 120 мм",
+    "sizeMm": 120,
+    "airflowCfm": 45,
+    "staticPressureMmH2O": 1.2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Усреднённый штатный вентилятор корпуса — используется для комплектных вентиляторов.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "generic-140",
+    "brand": "—",
+    "model": "Штатный 140 мм",
+    "sizeMm": 140,
+    "airflowCfm": 60,
+    "staticPressureMmH2O": 1,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Усреднённый штатный вентилятор корпуса — используется для комплектных вентиляторов.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "generic-160",
+    "brand": "—",
+    "model": "Штатный 160 мм",
+    "sizeMm": 160,
+    "airflowCfm": 70,
+    "staticPressureMmH2O": 1.2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Усреднённый штатный вентилятор корпуса — используется для комплектных вентиляторов.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "arctic-p12-pwm-pst",
+    "brand": "Arctic",
+    "model": "P12 PWM PST",
+    "sizeMm": 120,
+    "airflowCfm": 56.3,
+    "staticPressureMmH2O": 2.2,
+    "maxRpm": 1800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "arctic-p14-pwm-pst",
+    "brand": "Arctic",
+    "model": "P14 PWM PST",
+    "sizeMm": 140,
+    "airflowCfm": 72.8,
+    "staticPressureMmH2O": 2.4,
+    "maxRpm": 1700,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "thermalright-tl-c12c",
+    "brand": "Thermalright",
+    "model": "TL-C12C",
+    "sizeMm": 120,
+    "airflowCfm": 66.17,
+    "staticPressureMmH2O": 1.53,
+    "maxRpm": 1500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "noctua-nf-a12x25-pwm",
+    "brand": "Noctua",
+    "model": "NF-A12x25 PWM",
+    "sizeMm": 120,
+    "airflowCfm": 60.1,
+    "staticPressureMmH2O": 2.34,
+    "maxRpm": 2000,
+    "noiseDba": 22.6,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "noctua-nf-a14-pwm",
+    "brand": "Noctua",
+    "model": "NF-A14 PWM",
+    "sizeMm": 140,
+    "airflowCfm": 82.5,
+    "staticPressureMmH2O": 2.08,
+    "maxRpm": 1500,
+    "noiseDba": 24.6,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  }
+]

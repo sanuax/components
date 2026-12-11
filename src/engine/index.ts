@@ -1,0 +1,5 @@
+export { analyzeBuild, type BuildReport, type Verdict } from "./analyze";
+export { ISSUE_CODES, type Issue, type IssueCategory, type IssueCode, type IssueParams, type Severity } from "./issues";
+export type { PowerItemKey, PowerReport } from "./checks/power";
+export type { AirflowSource, Pressure, ThermalRating, ThermalReport } from "./checks/thermal";
+export { radiatorFootprint } from "./checks/compatibility";

@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/*
+ * Цветовые токены. Меняешь палитру — меняешь только здесь.
+ * В классах используются как bg-panel, text-muted, border-line, text-good и т.д.
+ */
+@theme {
+  --color-bg: #0b0d10;
+  --color-panel: #12151a;
+  --color-field: #181c22;
+  --color-line: #252a33;
+  --color-line-strong: #353c48;
+  --color-fg: #e6e9ee;
+  --color-muted: #8b93a1;
+  --color-accent: #4cc2ff;
+  --color-good: #3ecf8e;
+  --color-warn: #f5b74e;
+  --color-bad: #f06a6a;
+  --color-info: #6aa8f0;
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+select option {
+  background: var(--color-field);
+}

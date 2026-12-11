@@ -1,0 +1,77 @@
+[
+  {
+    "id": "kingston-fury-beast-ddr4-3200-2x8",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR4-3200 16 ГБ (2×8)",
+    "type": "DDR4",
+    "speedMts": 3200,
+    "modules": 2,
+    "moduleSizeGb": 8,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "kingston-fury-beast-ddr4-3200-2x16",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR4-3200 32 ГБ (2×16)",
+    "type": "DDR4",
+    "speedMts": 3200,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "kingston-fury-beast-ddr5-6000-2x16",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR5-6000 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "gskill-flare-x5-ddr5-6000-2x16",
+    "brand": "G.Skill",
+    "model": "Flare X5 DDR5-6000 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "corsair-vengeance-ddr5-6000-2x32",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5-6000 64 ГБ (2×32)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 32,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  }
+]

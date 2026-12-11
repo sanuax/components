@@ -1,0 +1,266 @@
+[
+  {
+    "id": "asus-dual-rtx-4060-oc",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4060 OC",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4060",
+    "tbpW": 115,
+    "lengthMm": 227,
+    "slots": 2.5,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-rtx-4060-ventus-2x",
+    "brand": "MSI",
+    "model": "GeForce RTX 4060 Ventus 2X",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4060",
+    "tbpW": 115,
+    "lengthMm": 199,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4070-super-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4070 Super Founders Edition",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4070 Super",
+    "tbpW": 220,
+    "lengthMm": 244,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4080-super-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4080 Super Founders Edition",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4080 Super",
+    "tbpW": 320,
+    "lengthMm": 304,
+    "slots": 3,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4090-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4090 Founders Edition",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4090",
+    "tbpW": 450,
+    "lengthMm": 304,
+    "slots": 3,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 850,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-rtx-5070-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 5070 Founders Edition",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 5070",
+    "tbpW": 250,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-rtx-5080-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 5080 Founders Edition",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 5080",
+    "tbpW": 360,
+    "lengthMm": 304,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 850,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-rtx-5090-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 5090 Founders Edition",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 5090",
+    "tbpW": 575,
+    "lengthMm": 304,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 1000,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-7600",
+    "brand": "AMD",
+    "model": "Radeon RX 7600 (референс)",
+    "vendor": "amd",
+    "chip": "Radeon RX 7600",
+    "tbpW": 165,
+    "lengthMm": 204,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "sapphire-pulse-rx-7800-xt",
+    "brand": "Sapphire",
+    "model": "Pulse Radeon RX 7800 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 7800 XT",
+    "tbpW": 263,
+    "lengthMm": 280,
+    "slots": 2.7,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 700,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "sapphire-pulse-rx-9070-xt",
+    "brand": "Sapphire",
+    "model": "Pulse Radeon RX 9070 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 9070 XT",
+    "tbpW": 304,
+    "lengthMm": 284,
+    "slots": 3,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  }
+]

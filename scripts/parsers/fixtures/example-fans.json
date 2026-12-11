@@ -1,0 +1,18 @@
+[
+  {
+    "vendor": "Noctua",
+    "name": "NF-P12 redux-1700 PWM",
+    "diameter_mm": 120,
+    "airflow_m3h": 120.2,
+    "pressure_pa": 22.4,
+    "url": "https://example.com/noctua-nf-p12-redux-1700"
+  },
+  {
+    "vendor": "Example",
+    "name": "Broken fan",
+    "diameter_mm": 125,
+    "airflow_m3h": 90,
+    "pressure_pa": 15,
+    "url": "https://example.com/broken"
+  }
+]

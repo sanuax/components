@@ -1,0 +1,142 @@
+[
+  {
+    "id": "deepcool-pf500",
+    "brand": "DeepCool",
+    "model": "PF500",
+    "wattage": 500,
+    "efficiency": "80+",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-pk650d",
+    "brand": "DeepCool",
+    "model": "PK650D",
+    "wattage": 650,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 150,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-mag-a750gl-pcie5",
+    "brand": "MSI",
+    "model": "MAG A750GL PCIE5",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "be-quiet-pure-power-12-m-750",
+    "brand": "be quiet!",
+    "model": "Pure Power 12 M 750W",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 160,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 1
+    },
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "corsair-rm850e-2023",
+    "brand": "Corsair",
+    "model": "RM850e (2023)",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 4,
+      "pcie12v2x6": 1
+    },
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "seasonic-vertex-gx-1000",
+    "brand": "Seasonic",
+    "model": "Vertex GX-1000",
+    "wattage": 1000,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 160,
+    "connectors": {
+      "pcie8pin": 4,
+      "pcie12v2x6": 1
+    },
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "corsair-sf750-2024",
+    "brand": "Corsair",
+    "model": "SF750 (2024)",
+    "wattage": 750,
+    "efficiency": "Platinum",
+    "formFactor": "SFX",
+    "atxVersion": "3.1",
+    "lengthMm": 100,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 1
+    },
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  }
+]

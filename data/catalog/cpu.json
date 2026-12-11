@@ -1,0 +1,211 @@
+[
+  {
+    "id": "amd-ryzen-5-5600",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600",
+    "socket": "AM4",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-7600",
+    "brand": "AMD",
+    "model": "Ryzen 5 7600",
+    "socket": "AM5",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": true,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-7800x3d",
+    "brand": "AMD",
+    "model": "Ryzen 7 7800X3D",
+    "socket": "AM5",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 120,
+    "maxPowerW": 162,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-9700x",
+    "brand": "AMD",
+    "model": "Ryzen 7 9700X",
+    "socket": "AM5",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-9800x3d",
+    "brand": "AMD",
+    "model": "Ryzen 7 9800X3D",
+    "socket": "AM5",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 120,
+    "maxPowerW": 162,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-9-9950x",
+    "brand": "AMD",
+    "model": "Ryzen 9 9950X",
+    "socket": "AM5",
+    "cores": 16,
+    "threads": 32,
+    "tdpW": 170,
+    "maxPowerW": 230,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i5-12400f",
+    "brand": "Intel",
+    "model": "Core i5-12400F",
+    "socket": "LGA1700",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 117,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i5-13400f",
+    "brand": "Intel",
+    "model": "Core i5-13400F",
+    "socket": "LGA1700",
+    "cores": 10,
+    "threads": 16,
+    "tdpW": 65,
+    "maxPowerW": 148,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i5-14600k",
+    "brand": "Intel",
+    "model": "Core i5-14600K",
+    "socket": "LGA1700",
+    "cores": 14,
+    "threads": 20,
+    "tdpW": 125,
+    "maxPowerW": 181,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i7-14700k",
+    "brand": "Intel",
+    "model": "Core i7-14700K",
+    "socket": "LGA1700",
+    "cores": 20,
+    "threads": 28,
+    "tdpW": 125,
+    "maxPowerW": 253,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-ultra-7-265k",
+    "brand": "Intel",
+    "model": "Core Ultra 7 265K",
+    "socket": "LGA1851",
+    "cores": 20,
+    "threads": 20,
+    "tdpW": 125,
+    "maxPowerW": 250,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  }
+]

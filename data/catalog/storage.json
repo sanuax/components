@@ -1,0 +1,72 @@
+[
+  {
+    "id": "kingston-nv2-1tb",
+    "brand": "Kingston",
+    "model": "NV2 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "wd-black-sn770-1tb",
+    "brand": "WD",
+    "model": "Black SN770 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 6,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "samsung-990-pro-2tb",
+    "brand": "Samsung",
+    "model": "990 Pro 2 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 2000,
+    "powerW": 8,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "samsung-870-evo-1tb",
+    "brand": "Samsung",
+    "model": "870 EVO 1 ТБ",
+    "interface": "sata-2.5",
+    "capacityGb": 1000,
+    "powerW": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "seagate-barracuda-2tb",
+    "brand": "Seagate",
+    "model": "BarraCuda 2 ТБ (HDD)",
+    "interface": "sata-3.5",
+    "capacityGb": 2000,
+    "powerW": 8,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  }
+]
