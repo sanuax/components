@@ -3,3 +3,4 @@ export { ISSUE_CODES, type Issue, type IssueCategory, type IssueCode, type Issue
 export type { PowerItemKey, PowerReport } from "./checks/power";
 export type { AirflowSource, Pressure, ThermalRating, ThermalReport } from "./checks/thermal";
 export { radiatorFootprint } from "./checks/compatibility";
+export { evaluateCandidates, type CandidateKind, type CandidateResult, type CandidateStatus } from "./candidates";
