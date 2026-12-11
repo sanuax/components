@@ -42,3 +42,6 @@ next-env.d.ts
 
 # claude code (личные настройки)
 .claude/settings.local.json
+
+# superpowers (рабочие файлы исполнителя плана)
+.superpowers/

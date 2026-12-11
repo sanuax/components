@@ -6,21 +6,8 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { catalog } from "@/catalog";
-import { defaultRadiatorPlacement, stockFans } from "@/domain/build-helpers";
+import { applyPart, stockFans, type SinglePartKind } from "@/domain/build-helpers";
 import { EMPTY_BUILD, type Build, type FanGroup } from "@/domain/types";
-
-/** Категории, где выбирается одна деталь. */
-export type SinglePartKind = "cpu" | "motherboard" | "ram" | "gpu" | "psu" | "case" | "cooler";
-
-export const SINGLE_PART_FIELD = {
-  cpu: "cpuId",
-  motherboard: "motherboardId",
-  ram: "ramId",
-  gpu: "gpuId",
-  psu: "psuId",
-  case: "caseId",
-  cooler: "coolerId",
-} as const satisfies Record<SinglePartKind, keyof Build>;
 
 interface BuildActions {
   setPart(kind: SinglePartKind, id: string | undefined): void;
@@ -47,18 +34,7 @@ export const useBuildStore = create<BuildStore>()(
       return {
         build: EMPTY_BUILD,
 
-        setPart(kind, id) {
-          update((b) => {
-            const next: Build = { ...b, [SINGLE_PART_FIELD[kind]]: id };
-            const pcCase = catalog.get("case", next.caseId);
-            const cooler = catalog.get("cooler", next.coolerId);
-            // Новый корпус → его комплектные вентиляторы.
-            if (kind === "case") next.fans = stockFans(pcCase);
-            // Сменили корпус или кулер → переставляем радиатор СЖО.
-            if (kind === "case" || kind === "cooler") next.radiator = defaultRadiatorPlacement(pcCase, cooler);
-            return next;
-          });
-        },
+        setPart: (kind, id) => update((b) => applyPart(b, kind, id, catalog)),
         setRamKits: (kits) => update((b) => ({ ...b, ramKits: Math.max(1, Math.round(kits)) })),
         addStorage: (id) => update((b) => ({ ...b, storage: [...b.storage, { id, qty: 1 }] })),
         setStorageQty: (index, qty) =>

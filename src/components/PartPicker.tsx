@@ -1,7 +1,8 @@
 "use client";
 import { catalog } from "@/catalog";
 import { dict } from "@/i18n";
-import { SINGLE_PART_FIELD, useBuildStore, type SinglePartKind } from "@/store/build-store";
+import { SINGLE_PART_FIELD, type SinglePartKind } from "@/domain/build-helpers";
+import { useBuildStore } from "@/store/build-store";
 import { partLabel, partSpecs, sortParts } from "./part-format";
 import { Chips, NumberInput, Select } from "./ui";
 
