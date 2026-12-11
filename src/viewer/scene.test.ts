@@ -248,6 +248,20 @@ describe("кулер", () => {
     for (const f of radFans) expect(f.flow).toEqual([0, 1, 0]);
     expect(s.clearances.some((c) => c.kind === "cooler")).toBe(false);
   });
+  it("СЖО: шланги целиком внутри корпуса при любой стенке радиатора", () => {
+    for (const position of ["top", "front", "rear"] as const) {
+      const s = scene({ coolerId: fx.coolerAio240.id, radiator: { position, direction: "exhaust" } });
+      for (const h of all(s, "hose"))
+        for (const [x, y, z] of h.path!) {
+          expect(x, position).toBeGreaterThan(0);
+          expect(x, position).toBeLessThan(s.size.length);
+          expect(y, position).toBeGreaterThan(0);
+          expect(y, position).toBeLessThan(s.size.height);
+          expect(z, position).toBeGreaterThan(0);
+          expect(z, position).toBeLessThan(s.size.width);
+        }
+    }
+  });
   it("СЖО: два шланга идут от радиатора к помпе", () => {
     const s = scene({ coolerId: fx.coolerAio240.id, radiator: { position: "top", direction: "exhaust" } });
     const hoses = all(s, "hose");
