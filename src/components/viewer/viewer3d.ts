@@ -205,8 +205,9 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
   let spinners: THREE.Object3D[] = [];
   let caseView: CaseView | undefined;
   let airflow: Airflow | undefined;
+  // Рамки подсветки считаются в мировых координатах, поэтому лежат в корне сцены, а не внутри сдвинутой группы world.
   let highlights = new THREE.Group();
-  world.add(highlights);
+  scene.add(highlights);
   let radius = 600;
   let framed = false;
   let active = true;
@@ -266,9 +267,9 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
   // --- Подсветка выбранной и наведённой категории ------------------------------
   function rebuildHighlights() {
     disposeObject(highlights);
-    world.remove(highlights);
+    scene.remove(highlights);
     highlights = new THREE.Group();
-    world.add(highlights);
+    scene.add(highlights);
     const wanted: [SceneGroup | null, THREE.Color][] = [
       [selectedGroup, theme.c.accent],
       [hoverGroup && hoverGroup !== selectedGroup ? hoverGroup : null, theme.c.fg],
@@ -286,6 +287,7 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     }
   }
   function syncHighlights() {
+    if (highlights.children.length) world.updateMatrixWorld(true);
     for (const child of highlights.children) {
       const holder = child.userData.holder as THREE.Object3D | undefined;
       if (holder) (child as THREE.Box3Helper).box.setFromObject(holder);
@@ -565,8 +567,6 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
     spinners = ctx.spin;
     airflow = nextAirflow;
     scene.add(world);
-    highlights = new THREE.Group();
-    world.add(highlights);
     rebuildHighlights();
     positionParts();
     airflow.group.visible = state.airflow && shown.explode < 0.05;
@@ -661,6 +661,7 @@ export function createViewer(container: HTMLElement, options: Options): Viewer3D
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerup", onUp);
       disposeObject(world);
+      disposeObject(highlights);
       airflow?.dispose();
       groundTexture.dispose();
       ground.geometry.dispose();
