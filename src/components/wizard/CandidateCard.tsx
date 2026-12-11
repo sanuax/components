@@ -1,6 +1,5 @@
 "use client";
-import type { SinglePartKind } from "@/domain/build-helpers";
-import type { CandidateResult } from "@/engine";
+import type { CandidateKind, CandidateResult } from "@/engine";
 import { dict, issueText } from "@/i18n";
 import { partFacts } from "@/i18n/facts";
 import { partLabel } from "./part-label";
@@ -21,11 +20,14 @@ export function CandidateCard({
   result,
   selected,
   onSelect,
+  actionLabel = dict.wizard.choose,
 }: {
-  kind: SinglePartKind;
-  result: CandidateResult<SinglePartKind>;
+  kind: CandidateKind;
+  result: CandidateResult<CandidateKind>;
   selected: boolean;
   onSelect: () => void;
+  /** Подпись кнопки; по умолчанию «Выбрать» (для накопителей — «Добавить»). */
+  actionLabel?: string;
 }) {
   const { part, status, reasons } = result;
   const facts = partFacts(kind, part as never);
@@ -66,7 +68,7 @@ export function CandidateCard({
             onClick={onSelect}
             className="rounded-md bg-white/10 px-3 py-1.5 text-xs font-medium hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-accent"
           >
-            {dict.wizard.choose}
+            {actionLabel}
           </button>
         )}
       </div>

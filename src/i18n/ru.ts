@@ -342,6 +342,11 @@ export const ru = {
   wizard: {
     candidate: { ok: "Подходит", warn: "Подойдёт, но…", blocked: "Не подходит", selected: "Выбрано" },
     choose: "Выбрать",
+    add: "Добавить",
+    added: "Уже добавлено",
+    qtyLess: "Меньше",
+    qtyMore: "Больше",
+    remove: "Убрать",
     clear: "Убрать выбор",
     next: "Дальше →",
     showBlocked: "Показать и неподходящие",

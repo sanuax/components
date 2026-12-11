@@ -6,10 +6,10 @@ import type { StepId } from "@/domain/steps";
 import { evaluateCandidates } from "@/engine";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
-import { StoragePicker } from "../StoragePicker";
 import { CandidateCard } from "./CandidateCard";
 import { partLabel } from "./part-label";
 import { RichText } from "./RichText";
+import { StorageStep } from "./StorageStep";
 
 const RANK = { ok: 0, warn: 1, blocked: 2 } as const;
 
@@ -35,7 +35,7 @@ export function StepPanel({
           <RichText text={text.lookFor} />
         </p>
       )}
-      {step === "storage" ? <StoragePicker /> : <PartList kind={step} skippable={text.skippable} onChoose={onChoose} />}
+      {step === "storage" ? <StorageStep /> : <PartList kind={step} skippable={text.skippable} onChoose={onChoose} />}
       {onNext && (
         <button
           type="button"
