@@ -17,6 +17,7 @@
     "recommendedPsuW": 550,
     "coolerType": "open-air",
     "priceRub": 30000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -42,6 +43,7 @@
     "recommendedPsuW": 550,
     "coolerType": "open-air",
     "priceRub": 29000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -67,6 +69,7 @@
     "recommendedPsuW": 650,
     "coolerType": "open-air",
     "priceRub": 62000,
+    "gamingTier": 4,
     "meta": {
       "verified": false,
       "sources": [],
@@ -92,6 +95,7 @@
     "recommendedPsuW": 750,
     "coolerType": "open-air",
     "priceRub": 105000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -117,6 +121,7 @@
     "recommendedPsuW": 850,
     "coolerType": "open-air",
     "priceRub": 190000,
+    "gamingTier": 6,
     "meta": {
       "verified": false,
       "sources": [],
@@ -142,6 +147,7 @@
     "recommendedPsuW": 650,
     "coolerType": "open-air",
     "priceRub": 62000,
+    "gamingTier": 4,
     "meta": {
       "verified": true,
       "sources": ["https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/"],
@@ -167,6 +173,7 @@
     "recommendedPsuW": 850,
     "coolerType": "open-air",
     "priceRub": 115000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -192,6 +199,7 @@
     "recommendedPsuW": 1000,
     "coolerType": "open-air",
     "priceRub": 245000,
+    "gamingTier": 6,
     "meta": {
       "verified": false,
       "sources": [],
@@ -217,6 +225,7 @@
     "recommendedPsuW": 550,
     "coolerType": "open-air",
     "priceRub": 27000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -242,6 +251,7 @@
     "recommendedPsuW": 650,
     "coolerType": "open-air",
     "priceRub": 52000,
+    "gamingTier": 4,
     "meta": {
       "verified": true,
       "sources": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"],
@@ -267,6 +277,7 @@
     "recommendedPsuW": 550,
     "coolerType": "open-air",
     "priceRub": 38000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -292,6 +303,7 @@
     "recommendedPsuW": 750,
     "coolerType": "open-air",
     "priceRub": 85000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -312,6 +324,7 @@
     "recommendedPsuW": 300,
     "coolerType": "open-air",
     "priceRub": 9000,
+    "gamingTier": 1,
     "meta": {
       "verified": false,
       "sources": [],
@@ -337,6 +350,7 @@
     "recommendedPsuW": 450,
     "coolerType": "open-air",
     "priceRub": 14000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -362,6 +376,7 @@
     "recommendedPsuW": 500,
     "coolerType": "open-air",
     "priceRub": 16000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -387,6 +402,7 @@
     "recommendedPsuW": 450,
     "coolerType": "open-air",
     "priceRub": 20000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -412,6 +428,7 @@
     "recommendedPsuW": 550,
     "coolerType": "open-air",
     "priceRub": 24000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -437,6 +454,7 @@
     "recommendedPsuW": 600,
     "coolerType": "open-air",
     "priceRub": 30000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -462,6 +480,7 @@
     "recommendedPsuW": 650,
     "coolerType": "open-air",
     "priceRub": 34000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -487,6 +506,7 @@
     "recommendedPsuW": 550,
     "coolerType": "open-air",
     "priceRub": 26000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -512,6 +532,7 @@
     "recommendedPsuW": 700,
     "coolerType": "open-air",
     "priceRub": 52000,
+    "gamingTier": 4,
     "meta": {
       "verified": true,
       "sources": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6"],
@@ -537,6 +558,7 @@
     "recommendedPsuW": 750,
     "coolerType": "open-air",
     "priceRub": 68000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -562,6 +584,7 @@
     "recommendedPsuW": 450,
     "coolerType": "open-air",
     "priceRub": 17000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": ["https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html"],
@@ -587,6 +610,7 @@
     "recommendedPsuW": 700,
     "coolerType": "open-air",
     "priceRub": 42000,
+    "gamingTier": 4,
     "meta": {
       "verified": false,
       "sources": [],
@@ -612,6 +636,7 @@
     "recommendedPsuW": 450,
     "coolerType": "open-air",
     "priceRub": 42000,
+    "gamingTier": 4,
     "meta": {
       "verified": false,
       "sources": [],
@@ -637,6 +662,7 @@
     "recommendedPsuW": 400,
     "coolerType": "open-air",
     "priceRub": 14000,
+    "gamingTier": 1,
     "meta": {
       "verified": false,
       "sources": [],
@@ -662,6 +688,7 @@
     "recommendedPsuW": 600,
     "coolerType": "open-air",
     "priceRub": 32000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -691,6 +718,7 @@
     "recommendedPsuW": 600,
     "coolerType": "open-air",
     "priceRub": 22000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -716,6 +744,7 @@
     "recommendedPsuW": 350,
     "coolerType": "open-air",
     "priceRub": 13000,
+    "gamingTier": 1,
     "meta": {
       "verified": false,
       "sources": [],

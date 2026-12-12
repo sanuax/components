@@ -5,6 +5,7 @@
  */
 import type { Catalog } from "@/catalog/catalog";
 import type { Build } from "@/domain/types";
+import { checkBalance } from "./checks/balance";
 import { checkCompatibility } from "./checks/compatibility";
 import { checkCompleteness } from "./checks/completeness";
 import { checkPower, type PowerReport } from "./checks/power";
@@ -37,6 +38,7 @@ export function analyzeBuild(build: Build, catalog: Catalog): BuildReport {
     ...resolveIssues,
     ...checkCompleteness(resolved),
     ...checkCompatibility(resolved),
+    ...checkBalance(resolved),
     ...power.issues,
     ...thermal.issues,
   ].sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]);

@@ -40,10 +40,12 @@ const FACTS: { [K in PartKind]: FactFn<K> } = {
     `[[ddr|${r.type}]]`,
     `${r.modules * r.moduleSizeGb} ГБ: ${r.modules} ${plural(r.modules, "планка", "планки", "планок")} по ${r.moduleSizeGb} ГБ`,
     `Скорость ${r.speedMts} МТ/с`,
+    r.heightMm && `[[ram-height|Высота]] ${r.heightMm} мм`,
   ],
   gpu: (g) => [
     `[[max-power|Потребляет]] до ${g.tbpW} Вт`,
     `[[gpu-length|Длина]] ${g.lengthMm} мм`,
+    `[[gpu-thickness|Толщина]] ${String(g.slots).replace(".", ",")} ${Number.isInteger(g.slots) ? plural(g.slots, "слот", "слота", "слотов") : "слота"}`,
     `[[gpu-power-connector|Питание]]: ${g.powerConnectors
       .map((c) => (c.type === "12v-2x6" ? `${c.count} × новый 12-контактный` : `${c.count} × 8 контактов`))
       .join(" + ")}`,
@@ -58,6 +60,7 @@ const FACTS: { [K in PartKind]: FactFn<K> } = {
     `Платы [[form-factor|${c.motherboardFormFactors.join(" / ")}]]`,
     `[[gpu-length|Видеокарта]] до ${c.maxGpuLengthMm} мм`,
     `[[cooler-height|Кулер]] до ${c.maxCpuCoolerHeightMm} мм`,
+    c.maxGpuSlots && `[[gpu-thickness|Видеокарта]] толщиной до ${String(c.maxGpuSlots).replace(".", ",")} слота`,
     c.includedFans.length > 0 &&
       `[[case-fan|Вентиляторов]] в комплекте: ${c.includedFans.reduce((n, g) => n + g.count, 0)}`,
   ],
@@ -66,6 +69,7 @@ const FACTS: { [K in PartKind]: FactFn<K> } = {
       ? [
           "[[air-cooler|Воздушный кулер]]",
           `[[cooler-height|Высота]] ${c.heightMm} мм`,
+          c.ramClearanceMm && `[[ram-height|Память]] под ним до ${c.ramClearanceMm} мм`,
           c.tdpRatingW && `Рассчитан на процессоры до ${c.tdpRatingW} Вт`,
         ]
       : [

@@ -55,6 +55,9 @@ export function checkCompatibility(rb: ResolvedBuild): Issue[] {
     const spare = pcCase.maxGpuLengthMm - gpu.lengthMm;
     if (spare < 0) out.push(err("gpu-too-long", { gpuMm: gpu.lengthMm, maxMm: pcCase.maxGpuLengthMm }));
     else if (spare < CLEARANCE.gpuTightMm) out.push(warn("gpu-length-tight", { spareMm: spare }));
+    if (pcCase.maxGpuSlots !== undefined && gpu.slots > pcCase.maxGpuSlots) {
+      out.push(err("gpu-too-thick", { gpuSlots: gpu.slots, maxSlots: pcCase.maxGpuSlots }));
+    }
   }
   if (pcCase && psu) {
     if (!pcCase.psuFormFactors.includes(psu.formFactor)) {
@@ -81,6 +84,13 @@ export function checkCompatibility(rb: ResolvedBuild): Issue[] {
     const spare = pcCase.maxCpuCoolerHeightMm - cooler.heightMm;
     if (spare < 0) out.push(err("cooler-too-tall", { coolerMm: cooler.heightMm, maxMm: pcCase.maxCpuCoolerHeightMm }));
     else if (spare < CLEARANCE.coolerTightMm) out.push(warn("cooler-height-tight", { spareMm: spare }));
+  }
+  // Башенный кулер нависает над памятью: высокие радиаторы на планках могут упереться в него.
+  // Это предупреждение, а не ошибка: обычно вентилятор кулера можно сдвинуть чуть выше.
+  if (cooler?.type === "air" && cooler.ramClearanceMm !== undefined && ram?.heightMm !== undefined) {
+    if (ram.heightMm > cooler.ramClearanceMm) {
+      out.push(warn("ram-under-cooler", { ramMm: ram.heightMm, clearanceMm: cooler.ramClearanceMm }));
+    }
   }
 
   // --- Крепления вентиляторов и радиатора ----------------------------------

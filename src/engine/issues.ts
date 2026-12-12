@@ -40,6 +40,8 @@ export const ISSUE_CODES = [
   "fan-mount-unavailable",
   "fan-mount-overfilled",
   "radiator-not-supported",
+  "ram-under-cooler",
+  "gpu-too-thick",
 
   // Питание
   "psu-overloaded",
@@ -64,6 +66,10 @@ export const ISSUE_CODES = [
   "cooler-underpowered",
   "aio-small-radiator",
   "aio-front-intake",
+
+  // Баланс процессора и видеокарты
+  "cpu-bottleneck",
+  "cpu-overkill",
 ] as const;
 
 export type IssueCode = (typeof ISSUE_CODES)[number];
@@ -71,7 +77,7 @@ export type IssueCode = (typeof ISSUE_CODES)[number];
 /** error — так собрать нельзя / сломается; warning — будет работать, но плохо; info — совет. */
 export type Severity = "error" | "warning" | "info";
 
-export type IssueCategory = "completeness" | "compatibility" | "power" | "thermal";
+export type IssueCategory = "completeness" | "compatibility" | "power" | "thermal" | "balance";
 
 export type IssueParams = Record<string, string | number>;
 

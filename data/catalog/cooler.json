@@ -111,11 +111,14 @@
     "heightMm": 160,
     "tdpRatingW": 260,
     "priceRub": 5500,
+    "ramClearanceMm": 43,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": [
+        "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml"
+      ],
+      "notes": "12.12.2026 сверено с сайтом DeepCool: высота 160 мм, рассеивает до 260 Вт, память до 43 мм (59 мм с одним вентилятором), сокеты AM4/AM5/LGA1700. LGA1851 в списке на сайте нет (крепление как у LGA1700, но производитель не пишет) — поэтому сверено не полностью.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -207,13 +210,17 @@
     "model": "NH-D15",
     "type": "air",
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
-    "heightMm": 165,
+    "heightMm": 168,
     "priceRub": 14000,
+    "ramClearanceMm": 32,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": [
+        "https://www.noctua.at/en/products/nh-d15/specifications",
+        "https://www.noctua.at/en/products/nh-d15"
+      ],
+      "notes": "12.12.2026 сверено с сайтом Noctua: высота 168 мм (было 165), сокеты AM4/AM5/LGA1700/LGA1851, память до 32 мм с двумя вентиляторами (66 мм с одним). Рейтинг в ваттах Noctua не публикует — у кулера в каталоге его и нет, но позиция без него сверена не полностью.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -254,14 +261,14 @@
     "model": "Phantom Spirit 120 SE",
     "type": "air",
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
-    "heightMm": 157,
+    "heightMm": 154,
     "tdpRatingW": 280,
     "priceRub": 4500,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": ["https://www.thermalright.com/product/phantom-spirit-120-se/"],
+      "notes": "12.12.2026 сверено с сайтом Thermalright: высота 154 мм (было 157 — это высота обычного Phantom Spirit 120), сокеты AM4/AM5/LGA1700/LGA1851. Рейтинг 280 Вт производитель не публикует — это оценка.",
+      "updatedAt": "2026-12-12"
     }
   },
   {

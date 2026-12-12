@@ -148,26 +148,21 @@
     "fanMounts": [
       {
         "position": "top",
-        "size": 140,
-        "count": 2
-      },
-      {
-        "position": "top",
-        "size": 120,
-        "count": 2
-      },
-      {
-        "position": "bottom",
-        "size": 140,
-        "count": 2
-      },
-      {
-        "position": "bottom",
         "size": 120,
         "count": 2
       },
       {
         "position": "side",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "side",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "bottom",
         "size": 120,
         "count": 2
       },
@@ -179,12 +174,12 @@
     ],
     "radiatorMounts": [
       {
-        "position": "top",
-        "sizes": [240, 280]
+        "position": "side",
+        "sizes": [120, 140, 240, 280]
       },
       {
-        "position": "side",
-        "sizes": [240]
+        "position": "bottom",
+        "sizes": [120, 240]
       }
     ],
     "panels": {
@@ -195,18 +190,19 @@
     },
     "includedFans": [
       {
-        "position": "bottom",
-        "direction": "intake",
+        "position": "top",
+        "direction": "exhaust",
         "fanId": "generic-120",
         "count": 2
       }
     ],
     "priceRub": 9000,
+    "maxGpuSlots": 3,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": ["https://www.coolermaster.com/en-global/products/masterbox-nr200p.html"],
+      "notes": "12.12.2026 сверено с сайтом Cooler Master: видеокарта до 330 мм и 3 слотов (60 мм), кулер до 153 мм со стеклом (155 с сетчатой панелью), блок питания SFX/SFX-L до 130 мм, места под вентиляторы и радиаторы, 2×120 мм сверху в комплекте. Исправлено: вентиляторы в комплекте стоят сверху, а не снизу; сверху нет 140 мм и радиатора. Направление комплектных вентиляторов на сайте не указано (поставили выдув), поэтому позиция сверена не полностью.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
