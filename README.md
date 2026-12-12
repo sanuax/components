@@ -65,7 +65,7 @@ docs/                  как считаем продув и питание, а�
 
 - `main` всегда рабочий. Новая фича — отдельная ветка: `git switch -c feature/share-link`.
 - Перед коммитом: `npm run check`.
-- Слияние через Pull Request — второй смотрит изменения (особенно в `data/catalog` и `src/engine`).
+- Слияние через Pull Request — второй смотрит изменения (особенно в `data/catalog` и `src/engine`). Проверки на PR запускаются сами (`.github/workflows/check.yml`).
 - Правила для ИИ-ассистента — в [CLAUDE.md](CLAUDE.md). Claude Code читает их автоматически, OpenCode — через `opencode.json`.
 - Перед работой — `git pull`, чтобы не ловить конфликты.
 
