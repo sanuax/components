@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { catalog } from "@/catalog";
+import { buildCost } from "@/domain/build-price";
 import { buildProgress, hasUnverifiedParts, type StepId } from "@/domain/steps";
 import { analyzeBuild, partStatuses } from "@/engine";
 import { buildScene } from "@/viewer/scene";
@@ -9,6 +10,7 @@ import { useBuildStore } from "@/store/build-store";
 import { ExpertDetails } from "./report/ExpertDetails";
 import { IssueList } from "./report/IssueList";
 import { MobileBar } from "./report/MobileBar";
+import { TotalPrice } from "./report/TotalPrice";
 import { VerdictBanner } from "./report/VerdictBanner";
 import { Button } from "./ui";
 import { PcViewer } from "./viewer/PcViewer";
@@ -26,6 +28,7 @@ export function BuildPage() {
   const statuses = useMemo(() => partStatuses(build, catalog), [build]);
   const scene = useMemo(() => buildScene(build, catalog, statuses), [build, statuses]);
   const testData = useMemo(() => hasUnverifiedParts(build, catalog), [build]);
+  const cost = useMemo(() => buildCost(build, catalog), [build]);
   // Шаг мастера открывается и из 3D-обзора: «Изменить» под схемой ведёт к нужной детали.
   const [picked, setPicked] = useState<StepId | undefined>();
   const editStep = (id: StepId) => {
@@ -60,6 +63,7 @@ export function BuildPage() {
           className="space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto"
         >
           <VerdictBanner report={report} progress={progress} />
+          <TotalPrice cost={cost} />
           <PcViewer model={scene} onEdit={editStep} />
           <IssueList issues={report.issues} />
           {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}

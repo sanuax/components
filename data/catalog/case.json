@@ -1,30 +1,15 @@
 [
   {
-    "id": "lian-li-lancool-216",
-    "brand": "Lian Li",
-    "model": "Lancool 216",
-    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
-    "psuFormFactors": ["ATX"],
-    "maxGpuLengthMm": 392,
-    "maxCpuCoolerHeightMm": 180,
-    "maxPsuLengthMm": 220,
+    "id": "asus-prime-ap201",
+    "brand": "ASUS",
+    "model": "Prime AP201",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX", "SFX", "SFX-L"],
+    "maxGpuLengthMm": 338,
+    "maxCpuCoolerHeightMm": 170,
+    "maxPsuLengthMm": 180,
     "fanMounts": [
       {
-        "position": "front",
-        "size": 160,
-        "count": 2
-      },
-      {
-        "position": "front",
-        "size": 140,
-        "count": 2
-      },
-      {
-        "position": "front",
-        "size": 120,
-        "count": 3
-      },
-      {
         "position": "top",
         "size": 140,
         "count": 2
@@ -32,12 +17,7 @@
       {
         "position": "top",
         "size": 120,
-        "count": 3
-      },
-      {
-        "position": "rear",
-        "size": 140,
-        "count": 1
+        "count": 2
       },
       {
         "position": "rear",
@@ -52,50 +32,41 @@
     ],
     "radiatorMounts": [
       {
-        "position": "front",
-        "sizes": [240, 280, 360]
-      },
-      {
         "position": "top",
-        "sizes": [240, 280, 360]
+        "sizes": [240, 280]
       }
     ],
     "panels": {
-      "front": "mesh",
+      "side": "mesh",
       "top": "mesh",
-      "rear": "open",
-      "bottom": "filtered-mesh"
+      "bottom": "filtered-mesh",
+      "rear": "open"
     },
     "includedFans": [
       {
-        "position": "front",
-        "direction": "intake",
-        "fanId": "generic-160",
-        "count": 2
-      },
-      {
         "position": "rear",
         "direction": "exhaust",
-        "fanId": "generic-140",
+        "fanId": "generic-120",
         "count": 1
       }
     ],
+    "priceRub": 6500,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
   {
-    "id": "fractal-design-north",
-    "brand": "Fractal Design",
-    "model": "North",
+    "id": "be-quiet-pure-base-500dx",
+    "brand": "be quiet!",
+    "model": "Pure Base 500DX",
     "motherboardFormFactors": ["ATX", "mATX", "ITX"],
     "psuFormFactors": ["ATX"],
-    "maxGpuLengthMm": 355,
-    "maxCpuCoolerHeightMm": 170,
-    "maxPsuLengthMm": 255,
+    "maxGpuLengthMm": 369,
+    "maxCpuCoolerHeightMm": 190,
+    "maxPsuLengthMm": 250,
     "fanMounts": [
       {
         "position": "front",
@@ -115,7 +86,7 @@
       {
         "position": "top",
         "size": 120,
-        "count": 3
+        "count": 2
       },
       {
         "position": "rear",
@@ -140,231 +111,28 @@
     ],
     "panels": {
       "front": "mesh",
-      "top": "filtered-mesh",
-      "rear": "open"
-    },
-    "includedFans": [
-      {
-        "position": "front",
-        "direction": "intake",
-        "fanId": "generic-140",
-        "count": 2
-      }
-    ],
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Фронт — деревянные рейки с сеткой за ними; принят как mesh. Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "corsair-4000d-airflow",
-    "brand": "Corsair",
-    "model": "4000D Airflow",
-    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
-    "psuFormFactors": ["ATX"],
-    "maxGpuLengthMm": 360,
-    "maxCpuCoolerHeightMm": 170,
-    "maxPsuLengthMm": 220,
-    "fanMounts": [
-      {
-        "position": "front",
-        "size": 140,
-        "count": 2
-      },
-      {
-        "position": "front",
-        "size": 120,
-        "count": 3
-      },
-      {
-        "position": "top",
-        "size": 140,
-        "count": 2
-      },
-      {
-        "position": "top",
-        "size": 120,
-        "count": 3
-      },
-      {
-        "position": "rear",
-        "size": 120,
-        "count": 1
-      }
-    ],
-    "radiatorMounts": [
-      {
-        "position": "front",
-        "sizes": [240, 280, 360]
-      },
-      {
-        "position": "top",
-        "sizes": [240, 280]
-      }
-    ],
-    "panels": {
-      "front": "mesh",
-      "top": "filtered-mesh",
-      "rear": "open"
-    },
-    "includedFans": [
-      {
-        "position": "front",
-        "direction": "intake",
-        "fanId": "generic-120",
-        "count": 1
-      },
-      {
-        "position": "rear",
-        "direction": "exhaust",
-        "fanId": "generic-120",
-        "count": 1
-      }
-    ],
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "deepcool-ch560",
-    "brand": "DeepCool",
-    "model": "CH560",
-    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
-    "psuFormFactors": ["ATX"],
-    "maxGpuLengthMm": 380,
-    "maxCpuCoolerHeightMm": 175,
-    "fanMounts": [
-      {
-        "position": "front",
-        "size": 140,
-        "count": 3
-      },
-      {
-        "position": "front",
-        "size": 120,
-        "count": 3
-      },
-      {
-        "position": "top",
-        "size": 140,
-        "count": 2
-      },
-      {
-        "position": "top",
-        "size": 120,
-        "count": 3
-      },
-      {
-        "position": "rear",
-        "size": 120,
-        "count": 1
-      }
-    ],
-    "radiatorMounts": [
-      {
-        "position": "front",
-        "sizes": [240, 280, 360]
-      },
-      {
-        "position": "top",
-        "sizes": [240, 280, 360]
-      }
-    ],
-    "panels": {
-      "front": "mesh",
-      "top": "filtered-mesh",
-      "rear": "open"
-    },
-    "includedFans": [
-      {
-        "position": "front",
-        "direction": "intake",
-        "fanId": "generic-140",
-        "count": 3
-      },
-      {
-        "position": "rear",
-        "direction": "exhaust",
-        "fanId": "generic-120",
-        "count": 1
-      }
-    ],
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "nzxt-h510",
-    "brand": "NZXT",
-    "model": "H510",
-    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
-    "psuFormFactors": ["ATX"],
-    "maxGpuLengthMm": 381,
-    "maxCpuCoolerHeightMm": 165,
-    "fanMounts": [
-      {
-        "position": "front",
-        "size": 140,
-        "count": 2
-      },
-      {
-        "position": "front",
-        "size": 120,
-        "count": 2
-      },
-      {
-        "position": "top",
-        "size": 140,
-        "count": 1
-      },
-      {
-        "position": "top",
-        "size": 120,
-        "count": 1
-      },
-      {
-        "position": "rear",
-        "size": 120,
-        "count": 1
-      }
-    ],
-    "radiatorMounts": [
-      {
-        "position": "front",
-        "sizes": [240, 280]
-      }
-    ],
-    "panels": {
-      "front": "restricted",
       "top": "vented",
       "rear": "open"
     },
     "includedFans": [
       {
-        "position": "top",
-        "direction": "exhaust",
-        "fanId": "generic-120",
-        "count": 1
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 2
       },
       {
         "position": "rear",
         "direction": "exhaust",
-        "fanId": "generic-120",
+        "fanId": "generic-140",
         "count": 1
       }
     ],
+    "priceRub": 9500,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Глухая передняя панель — пример корпуса с плохим продувом. Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
@@ -433,11 +201,862 @@
         "count": 2
       }
     ],
+    "priceRub": 9000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "corsair-4000d-airflow",
+    "brand": "Corsair",
+    "model": "4000D Airflow",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 360,
+    "maxCpuCoolerHeightMm": 170,
+    "maxPsuLengthMm": 220,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 8500,
+    "meta": {
+      "verified": true,
+      "sources": [
+        "https://www.corsair.com/us/en/p/case/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww"
+      ],
+      "notes": "Сверено с сайтом Corsair 12.12.2026: видеокарта до 360 мм, кулер до 170 мм, блок питания до 220 мм, радиаторы 360/280 спереди и сверху, в комплекте 2× 120 мм.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "deepcool-ch560",
+    "brand": "DeepCool",
+    "model": "CH560",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 380,
+    "maxCpuCoolerHeightMm": 175,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280, 360]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 6800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-cc560",
+    "brand": "DeepCool",
+    "model": "CC560",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 370,
+    "maxCpuCoolerHeightMm": 163,
+    "maxPsuLengthMm": 170,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 5000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "fractal-design-north",
+    "brand": "Fractal Design",
+    "model": "North",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 355,
+    "maxCpuCoolerHeightMm": 170,
+    "maxPsuLengthMm": 255,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "size": 140,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 2
+      }
+    ],
+    "priceRub": 15000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Фронт — деревянные рейки с сеткой за ними; принят как mesh. Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "fractal-design-pop-air",
+    "brand": "Fractal Design",
+    "model": "Pop Air",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 405,
+    "maxCpuCoolerHeightMm": 170,
+    "maxPsuLengthMm": 170,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      }
+    ],
+    "priceRub": 8500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "lian-li-lancool-216",
+    "brand": "Lian Li",
+    "model": "Lancool 216",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 392,
+    "maxCpuCoolerHeightMm": 180.5,
+    "maxPsuLengthMm": 220,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 160,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "size": 140,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "bottom",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "bottom",
+        "size": 140,
+        "count": 2
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "bottom",
+        "sizes": [240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-160",
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-140",
+        "count": 1
+      }
+    ],
+    "priceRub": 8500,
+    "meta": {
+      "verified": true,
+      "sources": ["https://lian-li.com/product/lancool-216/"],
+      "notes": "Сверено с сайтом Lian Li 12.12.2026: видеокарта до 392 мм, кулер до 180,5 мм, блок питания до 220 мм, радиаторы 360 спереди и сверху плюс 240 снизу, в комплекте 2× 160 мм спереди и 1× 140 мм сзади.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "lian-li-a3-matx",
+    "brand": "Lian Li",
+    "model": "A3-mATX",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX", "SFX", "SFX-L"],
+    "maxGpuLengthMm": 415,
+    "maxCpuCoolerHeightMm": 165,
+    "maxPsuLengthMm": 150,
+    "fanMounts": [
+      {
+        "position": "side",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "side",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "bottom",
+        "size": 120,
+        "count": 2
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "side",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "side": "mesh",
+      "top": "mesh",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [],
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "montech-air-903-base",
+    "brand": "Montech",
+    "model": "AIR 903 Base",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 400,
+    "maxCpuCoolerHeightMm": 170,
+    "maxPsuLengthMm": 220,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "size": 140,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280, 360]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-140",
+        "count": 1
+      }
+    ],
+    "priceRub": 5800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "montech-x3-mesh",
+    "brand": "Montech",
+    "model": "X3 Mesh",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 320,
+    "maxCpuCoolerHeightMm": 165,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "nzxt-h510",
+    "brand": "NZXT",
+    "model": "H510",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 381,
+    "maxCpuCoolerHeightMm": 165,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 1
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "restricted",
+      "top": "vented",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "top",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Глухая передняя панель — пример корпуса с плохим продувом. Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nzxt-h5-flow-2024",
+    "brand": "NZXT",
+    "model": "H5 Flow (2024)",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 410,
+    "maxCpuCoolerHeightMm": 165,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "bottom",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "bottom": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      }
+    ],
+    "priceRub": 8500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "zalman-i3-neo",
+    "brand": "Zalman",
+    "model": "i3 Neo",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 350,
+    "maxCpuCoolerHeightMm": 160,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 3500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

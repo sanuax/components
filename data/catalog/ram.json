@@ -1,5 +1,149 @@
 [
   {
+    "id": "adata-xpg-lancer-ddr5-6000-2x16",
+    "brand": "ADATA",
+    "model": "XPG Lancer DDR5-6000 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "priceRub": 7500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "adata-xpg-gammix-d20-ddr4-3200-2x8",
+    "brand": "ADATA",
+    "model": "XPG Gammix D20 DDR4-3200 16 ГБ (2×8)",
+    "type": "DDR4",
+    "speedMts": 3200,
+    "modules": 2,
+    "moduleSizeGb": 8,
+    "priceRub": 3200,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "corsair-vengeance-ddr5-6000-2x32",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5-6000 64 ГБ (2×32)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 32,
+    "priceRub": 14000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "corsair-vengeance-ddr4-3200-2x16",
+    "brand": "Corsair",
+    "model": "Vengeance DDR4-3200 32 ГБ (2×16)",
+    "type": "DDR4",
+    "speedMts": 3200,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "priceRub": 5000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "crucial-pro-ddr5-5600-2x16",
+    "brand": "Crucial",
+    "model": "Pro DDR5-5600 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 5600,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "crucial-ddr4-3200-2x8",
+    "brand": "Crucial",
+    "model": "DDR4-3200 16 ГБ (2×8)",
+    "type": "DDR4",
+    "speedMts": 3200,
+    "modules": 2,
+    "moduleSizeGb": 8,
+    "priceRub": 3000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "crucial-ddr5-4800-2x8",
+    "brand": "Crucial",
+    "model": "DDR5-4800 16 ГБ (2×8)",
+    "type": "DDR5",
+    "speedMts": 4800,
+    "modules": 2,
+    "moduleSizeGb": 8,
+    "priceRub": 5000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "gskill-flare-x5-ddr5-6000-2x16",
+    "brand": "G.Skill",
+    "model": "Flare X5 DDR5-6000 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "priceRub": 7000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Сайт G.Skill не отвечает на автоматические запросы. Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "gskill-ripjaws-s5-ddr5-6000-2x16",
+    "brand": "G.Skill",
+    "model": "Ripjaws S5 DDR5-6000 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "priceRub": 7000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
     "id": "kingston-fury-beast-ddr4-3200-2x8",
     "brand": "Kingston",
     "model": "Fury Beast DDR4-3200 16 ГБ (2×8)",
@@ -7,6 +151,7 @@
     "speedMts": 3200,
     "modules": 2,
     "moduleSizeGb": 8,
+    "priceRub": 3200,
     "meta": {
       "verified": false,
       "sources": [],
@@ -22,11 +167,12 @@
     "speedMts": 3200,
     "modules": 2,
     "moduleSizeGb": 16,
+    "priceRub": 5200,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "notes": "Сайт Kingston закрыт защитой от ботов (Cloudflare). Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -37,6 +183,7 @@
     "speedMts": 6000,
     "modules": 2,
     "moduleSizeGb": 16,
+    "priceRub": 7200,
     "meta": {
       "verified": false,
       "sources": [],
@@ -45,32 +192,34 @@
     }
   },
   {
-    "id": "gskill-flare-x5-ddr5-6000-2x16",
-    "brand": "G.Skill",
-    "model": "Flare X5 DDR5-6000 32 ГБ (2×16)",
+    "id": "kingston-fury-beast-ddr5-5600-2x8",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR5-5600 16 ГБ (2×8)",
     "type": "DDR5",
-    "speedMts": 6000,
+    "speedMts": 5600,
     "modules": 2,
-    "moduleSizeGb": 16,
+    "moduleSizeGb": 8,
+    "priceRub": 4300,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
   {
-    "id": "corsair-vengeance-ddr5-6000-2x32",
-    "brand": "Corsair",
-    "model": "Vengeance DDR5-6000 64 ГБ (2×32)",
-    "type": "DDR5",
-    "speedMts": 6000,
+    "id": "patriot-viper-steel-ddr4-3600-2x8",
+    "brand": "Patriot",
+    "model": "Viper Steel DDR4-3600 16 ГБ (2×8)",
+    "type": "DDR4",
+    "speedMts": 3600,
     "modules": 2,
-    "moduleSizeGb": 32,
+    "moduleSizeGb": 8,
+    "priceRub": 3500,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   }

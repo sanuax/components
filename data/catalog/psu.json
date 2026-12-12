@@ -1,5 +1,154 @@
 [
   {
+    "id": "be-quiet-pure-power-12-m-750",
+    "brand": "be quiet!",
+    "model": "Pure Power 12 M 750W",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 160,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 12000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "be-quiet-system-power-10-650",
+    "brand": "be quiet!",
+    "model": "System Power 10 650W",
+    "wattage": 650,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "be-quiet-system-power-9-500",
+    "brand": "be quiet!",
+    "model": "System Power 9 500W",
+    "wattage": 500,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 4800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "corsair-rm850e-2023",
+    "brand": "Corsair",
+    "model": "RM850e (2023)",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.1",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 13000,
+    "meta": {
+      "verified": true,
+      "sources": [
+        "https://www.corsair.com/us/en/p/psu/cp-9020263-na/rm850e-fully-modular-low-noise-atx-power-supply-cp-9020263-na"
+      ],
+      "notes": "Сверено с сайтом Corsair 12.12.2026: 850 Вт, 80 PLUS Gold, ATX 3.1, длина 140 мм, 3× PCIe 8-pin + 1× 12V-2x6.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "corsair-sf750-2024",
+    "brand": "Corsair",
+    "model": "SF750 (2024)",
+    "wattage": 750,
+    "efficiency": "Platinum",
+    "formFactor": "SFX",
+    "atxVersion": "3.1",
+    "lengthMm": 100,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 18000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "corsair-rm750e-2023",
+    "brand": "Corsair",
+    "model": "RM750e (2023)",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 4,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 11500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "cougar-vte-x2-600",
+    "brand": "Cougar",
+    "model": "VTE X2 600W",
+    "wattage": 600,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 3800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
     "id": "deepcool-pf500",
     "brand": "DeepCool",
     "model": "PF500",
@@ -12,6 +161,7 @@
       "pcie8pin": 2,
       "pcie12v2x6": 0
     },
+    "priceRub": 3500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -32,10 +182,32 @@
       "pcie8pin": 2,
       "pcie12v2x6": 0
     },
+    "priceRub": 5500,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-pf700",
+    "brand": "DeepCool",
+    "model": "PF700",
+    "wattage": 700,
+    "efficiency": "80+",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 5000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
@@ -52,51 +224,54 @@
       "pcie8pin": 3,
       "pcie12v2x6": 1
     },
+    "priceRub": 9500,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "notes": "Сайт MSI блокирует автоматическую проверку (ответ 403). Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
-    "id": "be-quiet-pure-power-12-m-750",
-    "brand": "be quiet!",
-    "model": "Pure Power 12 M 750W",
-    "wattage": 750,
-    "efficiency": "Gold",
+    "id": "msi-mag-a650bn",
+    "brand": "MSI",
+    "model": "MAG A650BN",
+    "wattage": 650,
+    "efficiency": "Bronze",
     "formFactor": "ATX",
-    "atxVersion": "3.0",
-    "lengthMm": 160,
-    "connectors": {
-      "pcie8pin": 2,
-      "pcie12v2x6": 1
-    },
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "corsair-rm850e-2023",
-    "brand": "Corsair",
-    "model": "RM850e (2023)",
-    "wattage": 850,
-    "efficiency": "Gold",
-    "formFactor": "ATX",
-    "atxVersion": "3.0",
+    "atxVersion": "2.x",
     "lengthMm": 140,
     "connectors": {
-      "pcie8pin": 4,
-      "pcie12v2x6": 1
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
     },
+    "priceRub": 5000,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-mag-a550bn",
+    "brand": "MSI",
+    "model": "MAG A550BN",
+    "wattage": 550,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 4300,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -106,37 +281,60 @@
     "wattage": 1000,
     "efficiency": "Gold",
     "formFactor": "ATX",
-    "atxVersion": "3.0",
+    "atxVersion": "3.1",
     "lengthMm": 160,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 18000,
+    "meta": {
+      "verified": true,
+      "sources": ["https://seasonic.com/vertex-gx/"],
+      "notes": "Сверено с сайтом Seasonic 12.12.2026: 1000 Вт, 80 PLUS Gold, ATX 3.1 / PCIe 5.1, длина 160 мм, 3× PCIe 8-pin + 1× 12V-2x6.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "thermaltake-toughpower-gf3-850",
+    "brand": "Thermaltake",
+    "model": "Toughpower GF3 850W",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
     "connectors": {
       "pcie8pin": 4,
       "pcie12v2x6": 1
     },
+    "priceRub": 12000,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
   {
-    "id": "corsair-sf750-2024",
-    "brand": "Corsair",
-    "model": "SF750 (2024)",
-    "wattage": 750,
-    "efficiency": "Platinum",
-    "formFactor": "SFX",
-    "atxVersion": "3.1",
-    "lengthMm": 100,
+    "id": "aerocool-vx-plus-600",
+    "brand": "AeroCool",
+    "model": "VX Plus 600W",
+    "wattage": 600,
+    "efficiency": "80+",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
     "connectors": {
       "pcie8pin": 2,
-      "pcie12v2x6": 1
+      "pcie12v2x6": 0
     },
+    "priceRub": 2900,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

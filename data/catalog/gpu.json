@@ -16,6 +16,7 @@
     ],
     "recommendedPsuW": 550,
     "coolerType": "open-air",
+    "priceRub": 30000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -40,6 +41,7 @@
     ],
     "recommendedPsuW": 550,
     "coolerType": "open-air",
+    "priceRub": 29000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -64,6 +66,7 @@
     ],
     "recommendedPsuW": 650,
     "coolerType": "open-air",
+    "priceRub": 62000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -88,6 +91,7 @@
     ],
     "recommendedPsuW": 750,
     "coolerType": "open-air",
+    "priceRub": 105000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -112,6 +116,7 @@
     ],
     "recommendedPsuW": 850,
     "coolerType": "open-air",
+    "priceRub": 190000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -136,11 +141,12 @@
     ],
     "recommendedPsuW": 650,
     "coolerType": "open-air",
+    "priceRub": 62000,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/"],
+      "notes": "Сверено с сайтом NVIDIA 12.12.2026: 250 Вт, 242 мм, 2 слота, блок питания от 650 Вт, разъём 12V-2x6.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -160,6 +166,7 @@
     ],
     "recommendedPsuW": 850,
     "coolerType": "open-air",
+    "priceRub": 115000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -184,11 +191,282 @@
     ],
     "recommendedPsuW": 1000,
     "coolerType": "open-air",
+    "priceRub": 245000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-rtx-3060-ventus-2x-12g",
+    "brand": "MSI",
+    "model": "GeForce RTX 3060 Ventus 2X 12G OC",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3060",
+    "tbpW": 170,
+    "lengthMm": 235,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 27000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4070-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4070 Founders Edition",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4070",
+    "tbpW": 200,
+    "lengthMm": 244,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 52000,
+    "meta": {
+      "verified": true,
+      "sources": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"],
+      "notes": "Сверено с сайтом NVIDIA 12.12.2026: 200 Вт, 244 мм, 2 слота, блок питания от 650 Вт, разъём 12V-2x6 (в комплекте переходник на 2×8-pin).",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "msi-rtx-4060-ti-ventus-2x",
+    "brand": "MSI",
+    "model": "GeForce RTX 4060 Ti Ventus 2X Black 8G OC",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4060 Ti",
+    "tbpW": 160,
+    "lengthMm": 199,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 38000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-rtx-5070-ti-ventus-3x",
+    "brand": "MSI",
+    "model": "GeForce RTX 5070 Ti Ventus 3X OC",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 5070 Ti",
+    "tbpW": 300,
+    "lengthMm": 303,
+    "slots": 3,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "priceRub": 85000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1650",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1650",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1650",
+    "tbpW": 75,
+    "lengthMm": 170,
+    "slots": 2,
+    "powerConnectors": [],
+    "recommendedPsuW": 300,
+    "coolerType": "open-air",
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1660-super",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1660 Super",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1660 Super",
+    "tbpW": 125,
+    "lengthMm": 229,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 14000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "nvidia-rtx-2060-6gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2060 (6 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 2060",
+    "tbpW": 160,
+    "lengthMm": 229,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 500,
+    "coolerType": "open-air",
+    "priceRub": 16000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3050-8gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3050 (8 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3050",
+    "tbpW": 130,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 20000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3060-8gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3060 (8 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3060",
+    "tbpW": 170,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 24000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3060-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3060 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3060 Ti",
+    "tbpW": 200,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 30000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3070",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3070",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3070",
+    "tbpW": 220,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 34000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -208,6 +486,7 @@
     ],
     "recommendedPsuW": 550,
     "coolerType": "open-air",
+    "priceRub": 26000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -221,9 +500,9 @@
     "model": "Pulse Radeon RX 7800 XT",
     "vendor": "amd",
     "chip": "Radeon RX 7800 XT",
-    "tbpW": 263,
+    "tbpW": 266,
     "lengthMm": 280,
-    "slots": 2.7,
+    "slots": 2.5,
     "powerConnectors": [
       {
         "type": "8pin",
@@ -232,11 +511,12 @@
     ],
     "recommendedPsuW": 700,
     "coolerType": "open-air",
+    "priceRub": 52000,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6"],
+      "notes": "Сверено с сайтом Sapphire 12.12.2026: 266 Вт, длина 280 мм, 2,5 слота, 2×8-pin, блок питания от 700 Вт.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -256,11 +536,191 @@
     ],
     "recommendedPsuW": 750,
     "coolerType": "open-air",
+    "priceRub": 68000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6600",
+    "brand": "AMD",
+    "model": "Radeon RX 6600 (референс)",
+    "vendor": "amd",
+    "chip": "Radeon RX 6600",
+    "tbpW": 132,
+    "lengthMm": 204,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 17000,
+    "meta": {
+      "verified": false,
+      "sources": ["https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html"],
+      "notes": "12.12.2026 с AMD сверены 132 Вт, разъём 1×8-pin и блок питания от 450 Вт. Длину и число слотов AMD не публикует (своей карты у AMD нет) — 204 мм и 2 слота ориентировочные, зависят от производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "sapphire-pulse-rx-7700-xt",
+    "brand": "Sapphire",
+    "model": "Pulse Radeon RX 7700 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 7700 XT",
+    "tbpW": 245,
+    "lengthMm": 267,
+    "slots": 2.7,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 700,
+    "coolerType": "open-air",
+    "priceRub": 42000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "sapphire-pulse-rx-9060-xt-16g",
+    "brand": "Sapphire",
+    "model": "Pulse Radeon RX 9060 XT 16 ГБ",
+    "vendor": "amd",
+    "chip": "Radeon RX 9060 XT",
+    "tbpW": 160,
+    "lengthMm": 240,
+    "slots": 2.3,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 42000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6500-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6500 XT (референс)",
+    "vendor": "amd",
+    "chip": "Radeon RX 6500 XT",
+    "tbpW": 107,
+    "lengthMm": 200,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 400,
+    "coolerType": "open-air",
+    "priceRub": 14000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "intel-arc-b580",
+    "brand": "Intel",
+    "model": "Arc B580 Limited Edition",
+    "vendor": "intel",
+    "chip": "Arc B580",
+    "tbpW": 190,
+    "lengthMm": 272,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 32000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-arc-a750",
+    "brand": "Intel",
+    "model": "Arc A750 Limited Edition",
+    "vendor": "intel",
+    "chip": "Arc A750",
+    "tbpW": 225,
+    "lengthMm": 268,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 22000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-arc-a380",
+    "brand": "Intel",
+    "model": "Arc A380",
+    "vendor": "intel",
+    "chip": "Intel Arc A380",
+    "tbpW": 75,
+    "lengthMm": 172,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 350,
+    "coolerType": "open-air",
+    "priceRub": 13000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

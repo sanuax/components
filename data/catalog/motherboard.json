@@ -1,21 +1,42 @@
 [
   {
-    "id": "msi-mag-b550-tomahawk",
-    "brand": "MSI",
-    "model": "MAG B550 Tomahawk",
-    "socket": "AM4",
-    "chipset": "B550",
-    "formFactor": "ATX",
-    "memoryType": "DDR4",
+    "id": "asrock-b650m-pro-rs",
+    "brand": "ASRock",
+    "model": "B650M Pro RS",
+    "socket": "AM5",
+    "chipset": "B650",
+    "formFactor": "mATX",
+    "memoryType": "DDR5",
     "memorySlots": 4,
-    "maxMemoryGb": 128,
-    "m2Slots": 2,
-    "sataPorts": 6,
+    "maxMemoryGb": 256,
+    "m2Slots": 3,
+    "sataPorts": 4,
+    "priceRub": 14000,
+    "meta": {
+      "verified": true,
+      "sources": ["https://www.asrock.com/mb/AMD/B650M%20Pro%20RS/index.asp"],
+      "notes": "Сверено с сайтом ASRock 12.12.2026: mATX, B650, AM5, 4 слота DDR5 до 256 ГБ, 3× M.2, 4× SATA.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "asrock-a520m-hdv",
+    "brand": "ASRock",
+    "model": "A520M-HDV",
+    "socket": "AM4",
+    "chipset": "A520",
+    "formFactor": "mATX",
+    "memoryType": "DDR4",
+    "memorySlots": 2,
+    "maxMemoryGb": 64,
+    "m2Slots": 1,
+    "sataPorts": 4,
+    "priceRub": 5500,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -27,52 +48,17 @@
     "formFactor": "ATX",
     "memoryType": "DDR5",
     "memorySlots": 4,
-    "maxMemoryGb": 192,
+    "maxMemoryGb": 256,
     "m2Slots": 3,
     "sataPorts": 4,
+    "priceRub": 19000,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "msi-mag-b650-tomahawk-wifi",
-    "brand": "MSI",
-    "model": "MAG B650 Tomahawk WiFi",
-    "socket": "AM5",
-    "chipset": "B650",
-    "formFactor": "ATX",
-    "memoryType": "DDR5",
-    "memorySlots": 4,
-    "maxMemoryGb": 192,
-    "m2Slots": 3,
-    "sataPorts": 6,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
-    }
-  },
-  {
-    "id": "asrock-b650m-pro-rs",
-    "brand": "ASRock",
-    "model": "B650M Pro RS",
-    "socket": "AM5",
-    "chipset": "B650",
-    "formFactor": "mATX",
-    "memoryType": "DDR5",
-    "memorySlots": 4,
-    "maxMemoryGb": 192,
-    "m2Slots": 3,
-    "sataPorts": 4,
-    "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": [
+        "https://www.asus.com/ru/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/"
+      ],
+      "notes": "Сверено с сайтом ASUS 12.12.2026: ATX, B650, AM5, 4 слота DDR5 до 256 ГБ, 3× M.2, 4× SATA.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -87,10 +73,71 @@
     "maxMemoryGb": 96,
     "m2Slots": 2,
     "sataPorts": 2,
+    "priceRub": 30000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "asus-prime-b760m-a-wifi",
+    "brand": "ASUS",
+    "model": "Prime B760M-A WiFi",
+    "socket": "LGA1700",
+    "chipset": "B760",
+    "formFactor": "mATX",
+    "memoryType": "DDR5",
+    "memorySlots": 4,
+    "maxMemoryGb": 192,
+    "m2Slots": 3,
+    "sataPorts": 4,
+    "priceRub": 15000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "asus-prime-h610m-k-ddr4",
+    "brand": "ASUS",
+    "model": "Prime H610M-K D4",
+    "socket": "LGA1700",
+    "chipset": "H610",
+    "formFactor": "mATX",
+    "memoryType": "DDR4",
+    "memorySlots": 2,
+    "maxMemoryGb": 64,
+    "m2Slots": 1,
+    "sataPorts": 4,
+    "priceRub": 7500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "asus-prime-z890-p-wifi",
+    "brand": "ASUS",
+    "model": "Prime Z890-P WiFi",
+    "socket": "LGA1851",
+    "chipset": "Z890",
+    "formFactor": "ATX",
+    "memoryType": "DDR5",
+    "memorySlots": 4,
+    "maxMemoryGb": 256,
+    "m2Slots": 4,
+    "sataPorts": 4,
+    "priceRub": 24000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
@@ -106,6 +153,107 @@
     "maxMemoryGb": 128,
     "m2Slots": 2,
     "sataPorts": 4,
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Сайт Gigabyte блокирует автоматическую проверку. Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "gigabyte-b650-eagle-ax",
+    "brand": "Gigabyte",
+    "model": "B650 Eagle AX",
+    "socket": "AM5",
+    "chipset": "B650",
+    "formFactor": "ATX",
+    "memoryType": "DDR5",
+    "memorySlots": 4,
+    "maxMemoryGb": 192,
+    "m2Slots": 3,
+    "sataPorts": 4,
+    "priceRub": 15000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "gigabyte-b650m-ds3h",
+    "brand": "Gigabyte",
+    "model": "B650M DS3H",
+    "socket": "AM5",
+    "chipset": "B650",
+    "formFactor": "mATX",
+    "memoryType": "DDR5",
+    "memorySlots": 4,
+    "maxMemoryGb": 192,
+    "m2Slots": 2,
+    "sataPorts": 4,
+    "priceRub": 13000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "gigabyte-b760-gaming-x-ax-ddr4",
+    "brand": "Gigabyte",
+    "model": "B760 Gaming X AX DDR4",
+    "socket": "LGA1700",
+    "chipset": "B760",
+    "formFactor": "ATX",
+    "memoryType": "DDR4",
+    "memorySlots": 4,
+    "maxMemoryGb": 128,
+    "m2Slots": 2,
+    "sataPorts": 4,
+    "priceRub": 20000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-mag-b550-tomahawk",
+    "brand": "MSI",
+    "model": "MAG B550 Tomahawk",
+    "socket": "AM4",
+    "chipset": "B550",
+    "formFactor": "ATX",
+    "memoryType": "DDR4",
+    "memorySlots": 4,
+    "maxMemoryGb": 128,
+    "m2Slots": 2,
+    "sataPorts": 6,
+    "priceRub": 12000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Сайт MSI блокирует автоматическую проверку (ответ 403). Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "msi-mag-b650-tomahawk-wifi",
+    "brand": "MSI",
+    "model": "MAG B650 Tomahawk WiFi",
+    "socket": "AM5",
+    "chipset": "B650",
+    "formFactor": "ATX",
+    "memoryType": "DDR5",
+    "memorySlots": 4,
+    "maxMemoryGb": 192,
+    "m2Slots": 3,
+    "sataPorts": 6,
+    "priceRub": 22000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -125,6 +273,7 @@
     "maxMemoryGb": 192,
     "m2Slots": 2,
     "sataPorts": 4,
+    "priceRub": 14000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -144,11 +293,52 @@
     "maxMemoryGb": 256,
     "m2Slots": 4,
     "sataPorts": 4,
+    "priceRub": 22000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-mag-b550m-bazooka",
+    "brand": "MSI",
+    "model": "MAG B550M Bazooka",
+    "socket": "AM4",
+    "chipset": "B550",
+    "formFactor": "mATX",
+    "memoryType": "DDR4",
+    "memorySlots": 4,
+    "maxMemoryGb": 128,
+    "m2Slots": 2,
+    "sataPorts": 6,
+    "priceRub": 8500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-b550m-pro-vdh-wifi",
+    "brand": "MSI",
+    "model": "B550M PRO-VDH WiFi",
+    "socket": "AM4",
+    "chipset": "B550",
+    "formFactor": "mATX",
+    "memoryType": "DDR4",
+    "memorySlots": 4,
+    "maxMemoryGb": 128,
+    "m2Slots": 1,
+    "sataPorts": 4,
+    "priceRub": 9500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

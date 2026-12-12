@@ -11,6 +11,7 @@
     "memoryTypes": ["DDR4"],
     "integratedGraphics": false,
     "boxedCooler": true,
+    "priceRub": 8500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -30,11 +31,12 @@
     "memoryTypes": ["DDR5"],
     "integratedGraphics": true,
     "boxedCooler": true,
+    "priceRub": 18000,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 6 ядер / 12 потоков, 65 Вт, AM5, DDR5, встроенная графика, кулер Wraith Stealth в комплекте.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -49,11 +51,12 @@
     "memoryTypes": ["DDR5"],
     "integratedGraphics": true,
     "boxedCooler": false,
+    "priceRub": 32000,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 8 ядер / 16 потоков, 120 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -68,6 +71,7 @@
     "memoryTypes": ["DDR5"],
     "integratedGraphics": true,
     "boxedCooler": false,
+    "priceRub": 28000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -87,11 +91,12 @@
     "memoryTypes": ["DDR5"],
     "integratedGraphics": true,
     "boxedCooler": false,
+    "priceRub": 48000,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 8 ядер / 16 потоков, 120 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -106,11 +111,212 @@
     "memoryTypes": ["DDR5"],
     "integratedGraphics": true,
     "boxedCooler": false,
+    "priceRub": 62000,
+    "meta": {
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 16 ядер / 32 потока, 170 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-5500",
+    "brand": "AMD",
+    "model": "Ryzen 5 5500",
+    "socket": "AM4",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 7000,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-7500f",
+    "brand": "AMD",
+    "model": "Ryzen 5 7500F",
+    "socket": "AM5",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": false,
+    "priceRub": 14500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-9600x",
+    "brand": "AMD",
+    "model": "Ryzen 5 9600X",
+    "socket": "AM5",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 21000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-5700x3d",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700X3D",
+    "socket": "AM4",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 105,
+    "maxPowerW": 142,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": false,
+    "priceRub": 15000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-7700",
+    "brand": "AMD",
+    "model": "Ryzen 7 7700",
+    "socket": "AM5",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": true,
+    "priceRub": 24000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-9-7900x",
+    "brand": "AMD",
+    "model": "Ryzen 9 7900X",
+    "socket": "AM5",
+    "cores": 12,
+    "threads": 24,
+    "tdpW": 170,
+    "maxPowerW": 230,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 34000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-3600",
+    "brand": "AMD",
+    "model": "Ryzen 5 3600",
+    "socket": "AM4",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-4500",
+    "brand": "AMD",
+    "model": "Ryzen 5 4500",
+    "socket": "AM4",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 6000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "amd-ryzen-3-4100",
+    "brand": "AMD",
+    "model": "Ryzen 3 4100",
+    "socket": "AM4",
+    "cores": 4,
+    "threads": 8,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-5600g",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600G",
+    "socket": "AM4",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": true,
+    "boxedCooler": true,
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -125,6 +331,7 @@
     "memoryTypes": ["DDR4", "DDR5"],
     "integratedGraphics": false,
     "boxedCooler": true,
+    "priceRub": 9500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -144,6 +351,7 @@
     "memoryTypes": ["DDR4", "DDR5"],
     "integratedGraphics": false,
     "boxedCooler": true,
+    "priceRub": 13500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -163,6 +371,7 @@
     "memoryTypes": ["DDR4", "DDR5"],
     "integratedGraphics": true,
     "boxedCooler": false,
+    "priceRub": 23000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -182,6 +391,7 @@
     "memoryTypes": ["DDR4", "DDR5"],
     "integratedGraphics": true,
     "boxedCooler": false,
+    "priceRub": 35000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -201,11 +411,132 @@
     "memoryTypes": ["DDR5"],
     "integratedGraphics": true,
     "boxedCooler": false,
+    "priceRub": 38000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i3-12100f",
+    "brand": "Intel",
+    "model": "Core i3-12100F",
+    "socket": "LGA1700",
+    "cores": 4,
+    "threads": 8,
+    "tdpW": 58,
+    "maxPowerW": 89,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i5-14400f",
+    "brand": "Intel",
+    "model": "Core i5-14400F",
+    "socket": "LGA1700",
+    "cores": 10,
+    "threads": 16,
+    "tdpW": 65,
+    "maxPowerW": 148,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 15000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i9-14900k",
+    "brand": "Intel",
+    "model": "Core i9-14900K",
+    "socket": "LGA1700",
+    "cores": 24,
+    "threads": 32,
+    "tdpW": 125,
+    "maxPowerW": 253,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 52000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-ultra-5-245k",
+    "brand": "Intel",
+    "model": "Core Ultra 5 245K",
+    "socket": "LGA1851",
+    "cores": 14,
+    "threads": 14,
+    "tdpW": 125,
+    "maxPowerW": 159,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 26000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "intel-core-i3-13100f",
+    "brand": "Intel",
+    "model": "Core i3-13100F",
+    "socket": "LGA1700",
+    "cores": 4,
+    "threads": 8,
+    "tdpW": 58,
+    "maxPowerW": 89,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "intel-core-i3-14100f",
+    "brand": "Intel",
+    "model": "Core i3-14100F",
+    "socket": "LGA1700",
+    "cores": 4,
+    "threads": 8,
+    "tdpW": 58,
+    "maxPowerW": 110,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 11500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

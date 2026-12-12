@@ -69,6 +69,11 @@ const baseItem = {
   id,
   brand: z.string().min(1),
   model: z.string().min(1),
+  /**
+   * Примерная цена в рублях — розница в России, декабрь 2026.
+   * Это только ориентир для человека, движок её не использует.
+   */
+  priceRub: z.int().positive().optional(),
   meta: ItemMeta,
 };
 

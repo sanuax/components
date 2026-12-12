@@ -5,6 +5,7 @@ import { evaluateCandidates } from "@/engine";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { CandidateCard } from "./CandidateCard";
+import { groupCandidates } from "./group-candidates";
 import { partLabel } from "./part-label";
 
 const RANK = { ok: 0, warn: 1, blocked: 2 } as const;
@@ -27,6 +28,8 @@ export function StorageStep() {
   const nothingFits = fitting.length === 0;
   const visible = results.filter((r) => showBlocked || nothingFits || r.status !== "blocked");
   const hiddenCount = results.length - visible.length;
+  // Группы по бренду: Kingston, Samsung, WD и т.д.
+  const groups = groupCandidates("storage", visible);
 
   return (
     <div className="space-y-4">
@@ -70,16 +73,25 @@ export function StorageStep() {
         </ul>
       )}
       {nothingFits && <p className="rounded-lg bg-warn/10 px-3 py-2 text-xs text-warn">{dict.wizard.noneFit}</p>}
-      <div className="grid gap-3 sm:grid-cols-2">
-        {visible.map((r) => (
-          <CandidateCard
-            key={r.part.id}
-            kind="storage"
-            result={r}
-            selected={false}
-            actionLabel={dict.wizard.add}
-            onSelect={() => addStorage(r.part.id)}
-          />
+      <div className="space-y-4">
+        {groups.map((group) => (
+          <section key={group.key} className="space-y-2">
+            {groups.length > 1 && (
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted">{group.label}</h3>
+            )}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {group.items.map((r) => (
+                <CandidateCard
+                  key={r.part.id}
+                  kind="storage"
+                  result={r}
+                  selected={false}
+                  actionLabel={dict.wizard.add}
+                  onSelect={() => addStorage(r.part.id)}
+                />
+              ))}
+            </div>
+          </section>
         ))}
       </div>
       {!nothingFits && (hiddenCount > 0 || showBlocked) && (
@@ -87,6 +99,7 @@ export function StorageStep() {
           {showBlocked ? dict.wizard.hideBlocked : `${dict.wizard.showBlocked} (${hiddenCount})`}
         </button>
       )}
+      <p className="text-[11px] text-muted">{dict.wizard.priceNote}</p>
     </div>
   );
 }

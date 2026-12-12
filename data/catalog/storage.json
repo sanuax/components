@@ -1,11 +1,42 @@
 [
   {
+    "id": "crucial-p3-plus-1tb",
+    "brand": "Crucial",
+    "model": "P3 Plus 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 5,
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "crucial-bx500-480gb",
+    "brand": "Crucial",
+    "model": "BX500 480 ГБ",
+    "interface": "sata-2.5",
+    "capacityGb": 480,
+    "powerW": 2.5,
+    "priceRub": 3400,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
     "id": "kingston-nv2-1tb",
     "brand": "Kingston",
     "model": "NV2 1 ТБ",
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 4,
+    "priceRub": 5500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -14,16 +45,32 @@
     }
   },
   {
-    "id": "wd-black-sn770-1tb",
-    "brand": "WD",
-    "model": "Black SN770 1 ТБ",
+    "id": "kingston-kc3000-1tb",
+    "brand": "Kingston",
+    "model": "KC3000 1 ТБ",
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 6,
+    "priceRub": 9000,
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "kingston-a400-480gb",
+    "brand": "Kingston",
+    "model": "A400 480 ГБ",
+    "interface": "sata-2.5",
+    "capacityGb": 480,
+    "powerW": 3,
+    "priceRub": 3200,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
@@ -34,6 +81,7 @@
     "interface": "m2-nvme",
     "capacityGb": 2000,
     "powerW": 8,
+    "priceRub": 19000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -48,10 +96,26 @@
     "interface": "sata-2.5",
     "capacityGb": 1000,
     "powerW": 4,
+    "priceRub": 9000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "samsung-990-evo-1tb",
+    "brand": "Samsung",
+    "model": "990 EVO 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 5,
+    "priceRub": 9500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
   },
@@ -62,11 +126,57 @@
     "interface": "sata-3.5",
     "capacityGb": 2000,
     "powerW": 8,
+    "priceRub": 6500,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "wd-black-sn770-1tb",
+    "brand": "WD",
+    "model": "Black SN770 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 6,
+    "priceRub": 7500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "wd-black-sn850x-1tb",
+    "brand": "WD",
+    "model": "Black SN850X 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 7,
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "wd-green-sn350-480gb",
+    "brand": "WD",
+    "model": "Green SN350 480 ГБ",
+    "interface": "m2-nvme",
+    "capacityGb": 480,
+    "powerW": 3.5,
+    "priceRub": 3500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

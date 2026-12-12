@@ -3,6 +3,7 @@ import type { CandidateKind, CandidateResult } from "@/engine";
 import { dict, issueText } from "@/i18n";
 import { partFacts } from "@/i18n/facts";
 import { partLabel } from "./part-label";
+import { formatPriceRub } from "./price";
 import { RichText } from "./RichText";
 
 const BADGE = {
@@ -39,9 +40,16 @@ export function CandidateCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-sm font-semibold">{partLabel(part)}</h3>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${BADGE[status]}`}>
-          {dict.wizard.candidate[status]}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${BADGE[status]}`}>
+            {dict.wizard.candidate[status]}
+          </span>
+          {part.priceRub !== undefined && (
+            <span className="text-xs tabular-nums text-muted" title={dict.wizard.priceNote}>
+              {formatPriceRub(part.priceRub)}
+            </span>
+          )}
+        </div>
       </div>
       <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
         {facts.map((fact) => (
