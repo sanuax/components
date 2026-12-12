@@ -54,26 +54,29 @@ export function BuildPage() {
         </Button>
       </header>
 
-      <div
-        className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}
-      >
-        <div className="space-y-6">
-          <Wizard statuses={statuses} openStep={openStep} onOpenStep={setOpenStep} sheet={sheet} onSheet={setSheet} />
-          <ExpertDetails build={build} report={report} />
-        </div>
-
-        <aside
-          id="summary"
-          className="space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto"
+      {/* id="main" — цель ссылки «Перейти к содержимому» в layout. tabIndex нужен, чтобы фокус реально переехал. */}
+      <main id="main" tabIndex={-1} className="focus:outline-none">
+        <div
+          className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}
         >
-          <VerdictBanner report={report} progress={progress} />
-          <TotalPrice cost={cost} />
-          <PcViewer model={scene} onEdit={editStep} />
-          <IssueList issues={report.issues} />
-          {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}
-          <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
-        </aside>
-      </div>
+          <div className="space-y-6">
+            <Wizard statuses={statuses} openStep={openStep} onOpenStep={setOpenStep} sheet={sheet} onSheet={setSheet} />
+            <ExpertDetails build={build} report={report} />
+          </div>
+
+          <aside
+            id="summary"
+            className="space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto"
+          >
+            <VerdictBanner report={report} progress={progress} />
+            <TotalPrice cost={cost} />
+            <PcViewer model={scene} onEdit={editStep} />
+            <IssueList issues={report.issues} />
+            {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}
+            <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
+          </aside>
+        </div>
+      </main>
       <MobileBar report={report} progress={progress} />
     </div>
   );
