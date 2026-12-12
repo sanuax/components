@@ -137,10 +137,10 @@
     "recommendedPsuW": 650,
     "coolerType": "open-air",
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/"],
+      "notes": "Сверено с сайтом NVIDIA 12.12.2026: 250 Вт, 242 мм, 2 слота, блок питания от 650 Вт, разъём 12V-2x6.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -233,10 +233,10 @@
     "recommendedPsuW": 650,
     "coolerType": "open-air",
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"],
+      "notes": "Сверено с сайтом NVIDIA 12.12.2026: 200 Вт, 244 мм, 2 слота, блок питания от 650 Вт, разъём 12V-2x6 (в комплекте переходник на 2×8-pin).",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -317,9 +317,9 @@
     "model": "Pulse Radeon RX 7800 XT",
     "vendor": "amd",
     "chip": "Radeon RX 7800 XT",
-    "tbpW": 263,
+    "tbpW": 266,
     "lengthMm": 280,
-    "slots": 2.7,
+    "slots": 2.5,
     "powerConnectors": [
       {
         "type": "8pin",
@@ -329,10 +329,10 @@
     "recommendedPsuW": 700,
     "coolerType": "open-air",
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6"],
+      "notes": "Сверено с сайтом Sapphire 12.12.2026: 266 Вт, длина 280 мм, 2,5 слота, 2×8-pin, блок питания от 700 Вт.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -378,9 +378,9 @@
     "coolerType": "open-air",
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": ["https://www.amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html"],
+      "notes": "12.12.2026 с AMD сверены 132 Вт, разъём 1×8-pin и блок питания от 450 Вт. Длину и число слотов AMD не публикует (своей карты у AMD нет) — 204 мм и 2 слота ориентировочные, зависят от производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {

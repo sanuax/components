@@ -8,14 +8,14 @@
     "formFactor": "mATX",
     "memoryType": "DDR5",
     "memorySlots": 4,
-    "maxMemoryGb": 192,
+    "maxMemoryGb": 256,
     "m2Slots": 3,
     "sataPorts": 4,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.asrock.com/mb/AMD/B650M%20Pro%20RS/index.asp"],
+      "notes": "Сверено с сайтом ASRock 12.12.2026: mATX, B650, AM5, 4 слота DDR5 до 256 ГБ, 3× M.2, 4× SATA.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -27,14 +27,16 @@
     "formFactor": "ATX",
     "memoryType": "DDR5",
     "memorySlots": 4,
-    "maxMemoryGb": 192,
+    "maxMemoryGb": 256,
     "m2Slots": 3,
     "sataPorts": 4,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": [
+        "https://www.asus.com/ru/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/"
+      ],
+      "notes": "Сверено с сайтом ASUS 12.12.2026: ATX, B650, AM5, 4 слота DDR5 до 256 ГБ, 3× M.2, 4× SATA.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -109,8 +111,8 @@
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "notes": "Сайт Gigabyte блокирует автоматическую проверку. Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -185,8 +187,8 @@
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "notes": "Сайт MSI блокирует автоматическую проверку (ответ 403). Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
     }
   },
   {

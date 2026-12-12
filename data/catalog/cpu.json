@@ -31,10 +31,10 @@
     "integratedGraphics": true,
     "boxedCooler": true,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 6 ядер / 12 потоков, 65 Вт, AM5, DDR5, встроенная графика, кулер Wraith Stealth в комплекте.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -50,10 +50,10 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 8 ядер / 16 потоков, 120 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -88,10 +88,10 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 8 ядер / 16 потоков, 120 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -107,10 +107,10 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"],
+      "notes": "Сверено с сайтом AMD 12.12.2026: 16 ядер / 32 потока, 170 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект.",
+      "updatedAt": "2026-12-12"
     }
   },
   {

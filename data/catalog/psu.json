@@ -46,17 +46,19 @@
     "wattage": 850,
     "efficiency": "Gold",
     "formFactor": "ATX",
-    "atxVersion": "3.0",
+    "atxVersion": "3.1",
     "lengthMm": 140,
     "connectors": {
-      "pcie8pin": 4,
+      "pcie8pin": 3,
       "pcie12v2x6": 1
     },
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": [
+        "https://www.corsair.com/us/en/p/psu/cp-9020263-na/rm850e-fully-modular-low-noise-atx-power-supply-cp-9020263-na"
+      ],
+      "notes": "Сверено с сайтом Corsair 12.12.2026: 850 Вт, 80 PLUS Gold, ATX 3.1, длина 140 мм, 3× PCIe 8-pin + 1× 12V-2x6.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -195,8 +197,8 @@
     "meta": {
       "verified": false,
       "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "notes": "Сайт MSI блокирует автоматическую проверку (ответ 403). Данные вбиты по памяти — сверить вручную в браузере.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -226,17 +228,17 @@
     "wattage": 1000,
     "efficiency": "Gold",
     "formFactor": "ATX",
-    "atxVersion": "3.0",
+    "atxVersion": "3.1",
     "lengthMm": 160,
     "connectors": {
-      "pcie8pin": 4,
+      "pcie8pin": 3,
       "pcie12v2x6": 1
     },
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://seasonic.com/vertex-gx/"],
+      "notes": "Сверено с сайтом Seasonic 12.12.2026: 1000 Вт, 80 PLUS Gold, ATX 3.1 / PCIe 5.1, длина 160 мм, 3× PCIe 8-pin + 1× 12V-2x6.",
+      "updatedAt": "2026-12-12"
     }
   },
   {

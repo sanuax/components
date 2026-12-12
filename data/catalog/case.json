@@ -272,10 +272,12 @@
       }
     ],
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": [
+        "https://www.corsair.com/us/en/p/case/cc-9011200-ww/4000d-airflow-tempered-glass-mid-tower-atx-case-black-cc-9011200-ww"
+      ],
+      "notes": "Сверено с сайтом Corsair 12.12.2026: видеокарта до 360 мм, кулер до 170 мм, блок питания до 220 мм, радиаторы 360/280 спереди и сверху, в комплекте 2× 120 мм.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -493,7 +495,7 @@
     "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
     "psuFormFactors": ["ATX"],
     "maxGpuLengthMm": 392,
-    "maxCpuCoolerHeightMm": 180,
+    "maxCpuCoolerHeightMm": 180.5,
     "maxPsuLengthMm": 220,
     "fanMounts": [
       {
@@ -535,6 +537,11 @@
         "position": "bottom",
         "size": 120,
         "count": 2
+      },
+      {
+        "position": "bottom",
+        "size": 140,
+        "count": 2
       }
     ],
     "radiatorMounts": [
@@ -545,6 +552,10 @@
       {
         "position": "top",
         "sizes": [240, 280, 360]
+      },
+      {
+        "position": "bottom",
+        "sizes": [240]
       }
     ],
     "panels": {
@@ -568,10 +579,10 @@
       }
     ],
     "meta": {
-      "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "verified": true,
+      "sources": ["https://lian-li.com/product/lancool-216/"],
+      "notes": "Сверено с сайтом Lian Li 12.12.2026: видеокарта до 392 мм, кулер до 180,5 мм, блок питания до 220 мм, радиаторы 360 спереди и сверху плюс 240 снизу, в комплекте 2× 160 мм спереди и 1× 140 мм сзади.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
