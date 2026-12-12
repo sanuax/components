@@ -42,7 +42,7 @@ export function BuildPage() {
     <div className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-12 lg:pb-12">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <BrandMark className="size-12 shrink-0 shadow-lg shadow-accent/20 sm:size-14" />
+          <BrandMark className="size-12 shrink-0 rounded-[22.5%] shadow-lg shadow-accent/15 sm:size-14" />
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">{dict.app.brand}</p>
             <h1 className="mt-0.5 text-2xl font-semibold tracking-tight sm:text-3xl">{dict.app.title}</h1>
