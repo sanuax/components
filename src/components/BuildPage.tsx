@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { catalog } from "@/catalog";
+import { buildCost } from "@/domain/build-price";
 import { buildProgress, hasUnverifiedParts } from "@/domain/steps";
 import { analyzeBuild } from "@/engine";
 import { dict } from "@/i18n";
@@ -8,6 +9,7 @@ import { useBuildStore } from "@/store/build-store";
 import { ExpertDetails } from "./report/ExpertDetails";
 import { IssueList } from "./report/IssueList";
 import { MobileBar } from "./report/MobileBar";
+import { TotalPrice } from "./report/TotalPrice";
 import { VerdictBanner } from "./report/VerdictBanner";
 import { Button } from "./ui";
 import { Wizard } from "./wizard/Wizard";
@@ -21,6 +23,7 @@ export function BuildPage() {
   const report = useMemo(() => analyzeBuild(build, catalog), [build]);
   const progress = useMemo(() => buildProgress(build, catalog), [build]);
   const testData = useMemo(() => hasUnverifiedParts(build, catalog), [build]);
+  const cost = useMemo(() => buildCost(build, catalog), [build]);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-12 lg:pb-12">
@@ -34,7 +37,9 @@ export function BuildPage() {
         </Button>
       </header>
 
-      <div className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}>
+      <div
+        className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}
+      >
         <div className="space-y-6">
           <Wizard />
           <ExpertDetails build={build} report={report} />
@@ -42,6 +47,7 @@ export function BuildPage() {
 
         <aside id="summary" className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           <VerdictBanner report={report} progress={progress} />
+          <TotalPrice cost={cost} />
           <IssueList issues={report.issues} />
           {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}
           <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
