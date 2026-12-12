@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_BUILD } from "@/domain/types";
-import { evaluateCandidates, type CandidateKind } from "../candidates";
+import { evaluateCandidates, partStatuses, type CandidateKind } from "../candidates";
 import * as fx from "./fixtures";
 
 const byId = <K extends CandidateKind>(results: ReturnType<typeof evaluateCandidates<K>>, id: string) => {
@@ -96,5 +96,41 @@ describe("evaluateCandidates", () => {
     for (const kind of ["cpu", "motherboard", "ram", "gpu", "psu", "case", "cooler", "storage"] as const) {
       expect(() => evaluateCandidates(kind, stale, fx.testCatalog)).not.toThrow();
     }
+  });
+});
+
+describe("partStatuses — как выбранные детали выглядят среди остальных", () => {
+  it("хорошая сборка — у всех выбранных деталей «подходит»", () => {
+    const s = partStatuses(fx.goodBuild(), fx.testCatalog);
+    expect(Object.values(s).every((v) => v === "ok")).toBe(true);
+    expect(Object.keys(s).sort()).toEqual(["case", "cooler", "cpu", "gpu", "motherboard", "psu", "ram"]);
+  });
+
+  it("не выбранных деталей в результате нет", () => {
+    expect(partStatuses({ ...fx.goodBuild(), gpuId: undefined }, fx.testCatalog)).not.toHaveProperty("gpu");
+    expect(partStatuses(EMPTY_BUILD, fx.testCatalog)).toEqual({});
+  });
+
+  it("деталь, не влезающая в корпус, помечена «не подходит», остальные — нет", () => {
+    const s = partStatuses(fx.goodBuild({ gpuId: fx.gpuHuge.id }), fx.testCatalog);
+    expect(s.gpu).toBe("blocked");
+    expect(s.cpu).toBe("ok");
+  });
+
+  it("устаревший id не падает и не попадает в результат", () => {
+    const s = partStatuses(fx.goodBuild({ gpuId: "ghost" }), fx.testCatalog);
+    expect(s).not.toHaveProperty("gpu");
+  });
+});
+
+describe("уже выбранная деталь оценивается в сборке как есть", () => {
+  it("выбранный корпус не теряет вентиляторы пользователя при оценке", () => {
+    // У корпуса из фикстуры нет комплектных вентиляторов; вентиляторы пользователя закрывают продув.
+    const result = byId(evaluateCandidates("case", fx.goodBuild(), fx.testCatalog), fx.caseMesh.id);
+    expect(result.status).toBe("ok");
+  });
+  it("другой корпус при подстановке приносит свои (здесь — нулевые) комплектные вентиляторы", () => {
+    const result = byId(evaluateCandidates("case", fx.goodBuild(), fx.testCatalog), fx.caseSolid.id);
+    expect(codes(result)).toContain("no-case-fans");
   });
 });

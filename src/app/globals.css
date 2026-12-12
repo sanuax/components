@@ -3,8 +3,9 @@
 /*
  * Цветовые токены. Меняешь палитру — меняешь только здесь.
  * В классах используются как bg-panel, text-muted, border-line, text-good и т.д.
+ * `static` — переменные есть на странице всегда (3D-обзор читает их из JS, а не из классов).
  */
-@theme {
+@theme static {
   --color-bg: #0b0d10;
   --color-panel: #12151a;
   --color-field: #181c22;
@@ -17,6 +18,9 @@
   --color-warn: #f5b74e;
   --color-bad: #f06a6a;
   --color-info: #6aa8f0;
+  /* Стрелки воздуха в 3D-обзоре: внутрь корпуса / наружу. Не совпадают с цветами предупреждений. */
+  --color-flow-in: #4cc2ff;
+  --color-flow-out: #ff9f6b;
 
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
