@@ -324,6 +324,7 @@ const steps: Record<StepId, StepText> = {
 
 export const ru = {
   app: {
+    brand: "components",
     title: "Сборка ПК",
     subtitle: "Проверка совместимости, блока питания и продува корпуса",
     reset: "Очистить сборку",
