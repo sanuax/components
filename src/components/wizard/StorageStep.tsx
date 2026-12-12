@@ -99,6 +99,7 @@ export function StorageStep() {
           {showBlocked ? dict.wizard.hideBlocked : `${dict.wizard.showBlocked} (${hiddenCount})`}
         </button>
       )}
+      <p className="text-[11px] text-muted">{dict.wizard.priceNote}</p>
     </div>
   );
 }

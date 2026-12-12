@@ -13,7 +13,10 @@ async function main() {
   for (const kind of PART_KINDS) {
     const items = data[kind];
     const unverified = items.filter((i) => !i.meta.verified).length;
-    console.log(`${kind.padEnd(12)} ${String(items.length).padStart(3)} шт.  не сверено: ${unverified}`);
+    const withoutPrice = items.filter((i) => i.priceRub === undefined).length;
+    console.log(
+      `${kind.padEnd(12)} ${String(items.length).padStart(3)} шт.  не сверено: ${unverified}  без цены: ${withoutPrice}`,
+    );
   }
 
   if (problems.length > 0) {

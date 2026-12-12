@@ -6,6 +6,7 @@
     "sizeMm": 92,
     "airflowCfm": 30,
     "staticPressureMmH2O": 1,
+    "priceRub": 400,
     "meta": {
       "verified": false,
       "sources": [],
@@ -20,6 +21,7 @@
     "sizeMm": 120,
     "airflowCfm": 45,
     "staticPressureMmH2O": 1.2,
+    "priceRub": 500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -34,6 +36,7 @@
     "sizeMm": 140,
     "airflowCfm": 60,
     "staticPressureMmH2O": 1,
+    "priceRub": 700,
     "meta": {
       "verified": false,
       "sources": [],
@@ -48,6 +51,7 @@
     "sizeMm": 160,
     "airflowCfm": 70,
     "staticPressureMmH2O": 1.2,
+    "priceRub": 900,
     "meta": {
       "verified": false,
       "sources": [],
@@ -63,6 +67,7 @@
     "airflowCfm": 56.3,
     "staticPressureMmH2O": 2.2,
     "maxRpm": 1800,
+    "priceRub": 700,
     "meta": {
       "verified": false,
       "sources": [],
@@ -78,6 +83,7 @@
     "airflowCfm": 72.8,
     "staticPressureMmH2O": 2.4,
     "maxRpm": 1700,
+    "priceRub": 900,
     "meta": {
       "verified": false,
       "sources": [],
@@ -93,6 +99,7 @@
     "airflowCfm": 81.04,
     "staticPressureMmH2O": 3.3,
     "maxRpm": 3300,
+    "priceRub": 1100,
     "meta": {
       "verified": false,
       "sources": [],
@@ -108,6 +115,7 @@
     "airflowCfm": 95.65,
     "staticPressureMmH2O": 3.85,
     "maxRpm": 2800,
+    "priceRub": 1300,
     "meta": {
       "verified": false,
       "sources": [],
@@ -124,6 +132,7 @@
     "staticPressureMmH2O": 1.79,
     "maxRpm": 1600,
     "noiseDba": 18.9,
+    "priceRub": 2200,
     "meta": {
       "verified": false,
       "sources": [],
@@ -140,6 +149,7 @@
     "staticPressureMmH2O": 2.34,
     "maxRpm": 2000,
     "noiseDba": 22.6,
+    "priceRub": 3500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -156,6 +166,7 @@
     "staticPressureMmH2O": 2.08,
     "maxRpm": 1500,
     "noiseDba": 24.6,
+    "priceRub": 3800,
     "meta": {
       "verified": false,
       "sources": [],
@@ -171,6 +182,7 @@
     "airflowCfm": 66.17,
     "staticPressureMmH2O": 1.53,
     "maxRpm": 1500,
+    "priceRub": 500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -186,6 +198,7 @@
     "airflowCfm": 73.4,
     "staticPressureMmH2O": 1.83,
     "maxRpm": 1500,
+    "priceRub": 700,
     "meta": {
       "verified": false,
       "sources": [],

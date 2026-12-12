@@ -7,6 +7,7 @@
     "sockets": ["AM4", "AM5"],
     "heightMm": 54,
     "tdpRatingW": 65,
+    "priceRub": 1000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -24,6 +25,7 @@
     "fanSizeMm": 120,
     "fanCount": 2,
     "fanAirflowCfm": 56.3,
+    "priceRub": 9000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -41,6 +43,7 @@
     "fanSizeMm": 120,
     "fanCount": 3,
     "fanAirflowCfm": 56.3,
+    "priceRub": 11500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -56,6 +59,7 @@
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 159,
     "tdpRatingW": 200,
+    "priceRub": 3200,
     "meta": {
       "verified": false,
       "sources": ["https://www.arctic.de/en/Freezer-36/ACFRE00121A"],
@@ -71,6 +75,7 @@
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 155,
     "tdpRatingW": 220,
+    "priceRub": 2800,
     "meta": {
       "verified": false,
       "sources": [],
@@ -89,6 +94,7 @@
     "fanCount": 2,
     "fanAirflowCfm": 68.99,
     "tdpRatingW": 250,
+    "priceRub": 5000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -104,6 +110,7 @@
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 160,
     "tdpRatingW": 260,
+    "priceRub": 5500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -122,11 +129,28 @@
     "fanCount": 3,
     "fanAirflowCfm": 85.85,
     "tdpRatingW": 280,
+    "priceRub": 7000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-ag400",
+    "brand": "DeepCool",
+    "model": "AG400",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700"],
+    "heightMm": 150,
+    "tdpRatingW": 220,
+    "priceRub": 2400,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -137,11 +161,28 @@
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 150,
     "tdpRatingW": 180,
+    "priceRub": 2300,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "id-cooling-se-224-xt",
+    "brand": "ID-Cooling",
+    "model": "SE-224-XT",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700"],
+    "heightMm": 154,
+    "tdpRatingW": 220,
+    "priceRub": 2800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -152,6 +193,7 @@
     "sockets": ["LGA1700", "LGA1851"],
     "heightMm": 47,
     "tdpRatingW": 65,
+    "priceRub": 1200,
     "meta": {
       "verified": false,
       "sources": [],
@@ -166,6 +208,7 @@
     "type": "air",
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 165,
+    "priceRub": 14000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -181,6 +224,7 @@
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 155,
     "tdpRatingW": 245,
+    "priceRub": 3500,
     "meta": {
       "verified": false,
       "sources": ["https://www.thermalright.com/product/peerless-assassin-120-se/"],
@@ -196,6 +240,7 @@
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 145,
     "tdpRatingW": 180,
+    "priceRub": 2200,
     "meta": {
       "verified": false,
       "sources": [],
@@ -211,11 +256,28 @@
     "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
     "heightMm": 157,
     "tdpRatingW": 280,
+    "priceRub": 4500,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "thermalright-assassin-king-120-se",
+    "brand": "Thermalright",
+    "model": "Assassin King 120 SE",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 148,
+    "tdpRatingW": 245,
+    "priceRub": 2900,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

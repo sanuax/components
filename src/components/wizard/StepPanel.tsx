@@ -135,6 +135,7 @@ function PartList({
           </button>
         )}
       </div>
+      <p className="text-[11px] text-muted">{dict.wizard.priceNote}</p>
     </div>
   );
 }

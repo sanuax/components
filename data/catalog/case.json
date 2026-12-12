@@ -50,6 +50,7 @@
         "count": 1
       }
     ],
+    "priceRub": 6500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -127,6 +128,7 @@
         "count": 1
       }
     ],
+    "priceRub": 9500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -199,6 +201,7 @@
         "count": 2
       }
     ],
+    "priceRub": 9000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -271,6 +274,7 @@
         "count": 1
       }
     ],
+    "priceRub": 8500,
     "meta": {
       "verified": true,
       "sources": [
@@ -344,11 +348,81 @@
         "count": 1
       }
     ],
+    "priceRub": 6800,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "deepcool-cc560",
+    "brand": "DeepCool",
+    "model": "CC560",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 370,
+    "maxCpuCoolerHeightMm": 163,
+    "maxPsuLengthMm": 170,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 5000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -415,6 +489,7 @@
         "count": 2
       }
     ],
+    "priceRub": 15000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -481,6 +556,7 @@
         "count": 2
       }
     ],
+    "priceRub": 8500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -578,6 +654,7 @@
         "count": 1
       }
     ],
+    "priceRub": 8500,
     "meta": {
       "verified": true,
       "sources": ["https://lian-li.com/product/lancool-216/"],
@@ -628,6 +705,7 @@
       "bottom": "filtered-mesh"
     },
     "includedFans": [],
+    "priceRub": 11000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -706,11 +784,75 @@
         "count": 1
       }
     ],
+    "priceRub": 5800,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "montech-x3-mesh",
+    "brand": "Montech",
+    "model": "X3 Mesh",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 320,
+    "maxCpuCoolerHeightMm": 165,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -773,6 +915,7 @@
         "count": 1
       }
     ],
+    "priceRub": 6500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -845,11 +988,75 @@
         "count": 2
       }
     ],
+    "priceRub": 8500,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "zalman-i3-neo",
+    "brand": "Zalman",
+    "model": "i3 Neo",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 350,
+    "maxCpuCoolerHeightMm": 160,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 3500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

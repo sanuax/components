@@ -6,11 +6,27 @@
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 5,
+    "priceRub": 6500,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "crucial-bx500-480gb",
+    "brand": "Crucial",
+    "model": "BX500 480 ГБ",
+    "interface": "sata-2.5",
+    "capacityGb": 480,
+    "powerW": 2.5,
+    "priceRub": 3400,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -20,6 +36,7 @@
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 4,
+    "priceRub": 5500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -34,6 +51,7 @@
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 6,
+    "priceRub": 9000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -48,6 +66,7 @@
     "interface": "sata-2.5",
     "capacityGb": 480,
     "powerW": 3,
+    "priceRub": 3200,
     "meta": {
       "verified": false,
       "sources": [],
@@ -62,6 +81,7 @@
     "interface": "m2-nvme",
     "capacityGb": 2000,
     "powerW": 8,
+    "priceRub": 19000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -76,6 +96,7 @@
     "interface": "sata-2.5",
     "capacityGb": 1000,
     "powerW": 4,
+    "priceRub": 9000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -90,6 +111,7 @@
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 5,
+    "priceRub": 9500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -104,6 +126,7 @@
     "interface": "sata-3.5",
     "capacityGb": 2000,
     "powerW": 8,
+    "priceRub": 6500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -118,6 +141,7 @@
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 6,
+    "priceRub": 7500,
     "meta": {
       "verified": false,
       "sources": [],
@@ -132,11 +156,27 @@
     "interface": "m2-nvme",
     "capacityGb": 1000,
     "powerW": 7,
+    "priceRub": 11000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "wd-green-sn350-480gb",
+    "brand": "WD",
+    "model": "Green SN350 480 ГБ",
+    "interface": "m2-nvme",
+    "capacityGb": 480,
+    "powerW": 3.5,
+    "priceRub": 3500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]

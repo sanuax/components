@@ -11,10 +11,31 @@
     "maxMemoryGb": 256,
     "m2Slots": 3,
     "sataPorts": 4,
+    "priceRub": 14000,
     "meta": {
       "verified": true,
       "sources": ["https://www.asrock.com/mb/AMD/B650M%20Pro%20RS/index.asp"],
       "notes": "Сверено с сайтом ASRock 12.12.2026: mATX, B650, AM5, 4 слота DDR5 до 256 ГБ, 3× M.2, 4× SATA.",
+      "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "asrock-a520m-hdv",
+    "brand": "ASRock",
+    "model": "A520M-HDV",
+    "socket": "AM4",
+    "chipset": "A520",
+    "formFactor": "mATX",
+    "memoryType": "DDR4",
+    "memorySlots": 2,
+    "maxMemoryGb": 64,
+    "m2Slots": 1,
+    "sataPorts": 4,
+    "priceRub": 5500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-12"
     }
   },
@@ -30,6 +51,7 @@
     "maxMemoryGb": 256,
     "m2Slots": 3,
     "sataPorts": 4,
+    "priceRub": 19000,
     "meta": {
       "verified": true,
       "sources": [
@@ -51,6 +73,7 @@
     "maxMemoryGb": 96,
     "m2Slots": 2,
     "sataPorts": 2,
+    "priceRub": 30000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -70,11 +93,32 @@
     "maxMemoryGb": 192,
     "m2Slots": 3,
     "sataPorts": 4,
+    "priceRub": 15000,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "asus-prime-h610m-k-ddr4",
+    "brand": "ASUS",
+    "model": "Prime H610M-K D4",
+    "socket": "LGA1700",
+    "chipset": "H610",
+    "formFactor": "mATX",
+    "memoryType": "DDR4",
+    "memorySlots": 2,
+    "maxMemoryGb": 64,
+    "m2Slots": 1,
+    "sataPorts": 4,
+    "priceRub": 7500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -89,6 +133,7 @@
     "maxMemoryGb": 256,
     "m2Slots": 4,
     "sataPorts": 4,
+    "priceRub": 24000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -108,6 +153,7 @@
     "maxMemoryGb": 128,
     "m2Slots": 2,
     "sataPorts": 4,
+    "priceRub": 11000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -127,6 +173,7 @@
     "maxMemoryGb": 192,
     "m2Slots": 3,
     "sataPorts": 4,
+    "priceRub": 15000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -146,6 +193,7 @@
     "maxMemoryGb": 192,
     "m2Slots": 2,
     "sataPorts": 4,
+    "priceRub": 13000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -165,6 +213,7 @@
     "maxMemoryGb": 128,
     "m2Slots": 2,
     "sataPorts": 4,
+    "priceRub": 20000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -184,6 +233,7 @@
     "maxMemoryGb": 128,
     "m2Slots": 2,
     "sataPorts": 6,
+    "priceRub": 12000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -203,6 +253,7 @@
     "maxMemoryGb": 192,
     "m2Slots": 3,
     "sataPorts": 6,
+    "priceRub": 22000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -222,6 +273,7 @@
     "maxMemoryGb": 192,
     "m2Slots": 2,
     "sataPorts": 4,
+    "priceRub": 14000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -241,6 +293,7 @@
     "maxMemoryGb": 256,
     "m2Slots": 4,
     "sataPorts": 4,
+    "priceRub": 22000,
     "meta": {
       "verified": false,
       "sources": [],
@@ -260,11 +313,32 @@
     "maxMemoryGb": 128,
     "m2Slots": 2,
     "sataPorts": 6,
+    "priceRub": 8500,
     "meta": {
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
+    }
+  },
+  {
+    "id": "msi-b550m-pro-vdh-wifi",
+    "brand": "MSI",
+    "model": "B550M PRO-VDH WiFi",
+    "socket": "AM4",
+    "chipset": "B550",
+    "formFactor": "mATX",
+    "memoryType": "DDR4",
+    "memorySlots": 4,
+    "maxMemoryGb": 128,
+    "m2Slots": 1,
+    "sataPorts": 4,
+    "priceRub": 9500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-12"
     }
   }
 ]
