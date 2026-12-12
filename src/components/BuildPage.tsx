@@ -6,6 +6,7 @@ import { buildProgress, hasUnverifiedParts } from "@/domain/steps";
 import { analyzeBuild } from "@/engine";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
+import { BrandMark } from "./BrandMark";
 import { ExpertDetails } from "./report/ExpertDetails";
 import { IssueList } from "./report/IssueList";
 import { MobileBar } from "./report/MobileBar";
@@ -27,10 +28,14 @@ export function BuildPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-12 lg:pb-12">
-      <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{dict.app.title}</h1>
-          <p className="mt-1 text-sm text-muted">{dict.app.subtitle}</p>
+      <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <BrandMark className="size-12 shrink-0 shadow-lg shadow-accent/20 sm:size-14" />
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">{dict.app.brand}</p>
+            <h1 className="mt-0.5 text-2xl font-semibold tracking-tight sm:text-3xl">{dict.app.title}</h1>
+            <p className="mt-1 text-sm text-muted">{dict.app.subtitle}</p>
+          </div>
         </div>
         <Button variant="danger" onClick={reset}>
           {dict.app.reset}
