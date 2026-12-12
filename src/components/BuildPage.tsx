@@ -14,7 +14,7 @@ import { TotalPrice } from "./report/TotalPrice";
 import { VerdictBanner } from "./report/VerdictBanner";
 import { Button } from "./ui";
 import { PcViewer } from "./viewer/PcViewer";
-import { Wizard } from "./wizard/Wizard";
+import { Wizard, type SheetState } from "./wizard/Wizard";
 
 /** Главный экран: слева мастер по шагам, справа — итог светофором; пересчитывается на каждое изменение. */
 export function BuildPage() {
@@ -29,13 +29,12 @@ export function BuildPage() {
   const scene = useMemo(() => buildScene(build, catalog, statuses), [build, statuses]);
   const testData = useMemo(() => hasUnverifiedParts(build, catalog), [build]);
   const cost = useMemo(() => buildCost(build, catalog), [build]);
-  // Шаг мастера открывается и из 3D-обзора: «Изменить» под схемой ведёт к нужной детали.
-  const [picked, setPicked] = useState<StepId | undefined>();
+  // Какой шаг раскрыт и какая панель выбора открыта. «Изменить» в 3D-обзоре сразу открывает панель нужной детали.
+  const [openStep, setOpenStep] = useState<StepId | null | undefined>();
+  const [sheet, setSheet] = useState<SheetState>(null);
   const editStep = (id: StepId) => {
-    setPicked(id);
-    requestAnimationFrame(() =>
-      document.getElementById(`step-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }),
-    );
+    setOpenStep(id);
+    setSheet({ step: id, open: true });
   };
 
   return (
@@ -54,7 +53,7 @@ export function BuildPage() {
         className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}
       >
         <div className="space-y-6">
-          <Wizard statuses={statuses} picked={picked} onPick={setPicked} />
+          <Wizard statuses={statuses} openStep={openStep} onOpenStep={setOpenStep} sheet={sheet} onSheet={setSheet} />
           <ExpertDetails build={build} report={report} />
         </div>
 

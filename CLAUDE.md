@@ -38,6 +38,7 @@ src/viewer/scene.ts        раскладка 3D-сцены: Build → спис�
 src/components/viewer/     3D-обзор: viewer3d.ts (сцена, камера, выбор), models/ (модели деталей и корпуса), PcViewer.tsx (кнопки, ленивая загрузка)
 src/store/build-store.ts   состояние сборки в браузере (zustand + localStorage)
 src/components/            React-компоненты: wizard/ (шаги, карточки, подсказки), report/ (итог, проблемы, для опытных)
+  wizard/Sheet.tsx         выезжающая панель (справа на компьютере, снизу на телефоне); PartPicker.tsx — список деталей в ней
 scripts/                   CLI: проверка каталога, парсеры
 docs/                      модели расчётов, архитектура, план
 ```

@@ -28,6 +28,8 @@
 
 html {
   color-scheme: dark;
+  /* Место под полосу прокрутки занято всегда: когда открывается панель и прокрутка выключается, страница не дёргается вбок. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -38,4 +40,122 @@ body {
 
 select option {
   background: var(--color-field);
+}
+
+/*
+ * Выезжающая панель выбора детали (в духе iOS): на компьютере плавающая справа, на телефоне — снизу.
+ * Анимируем только transform и opacity. Открытие чуть дольше, закрытие быстрее — так интерфейс кажется отзывчивым.
+ * Кривая — как у iOS-шторки (Ionic): резкий старт, мягкая посадка.
+ */
+:root {
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  color: inherit;
+}
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.sheet[data-state="open"]::backdrop {
+  opacity: 1;
+  transition-duration: 420ms;
+}
+
+.sheet-panel {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: min(34rem, calc(100vw - 1.5rem));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-panel);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.55);
+  transform: translateX(calc(100% + 1rem));
+  transition: transform 240ms var(--ease-drawer);
+  will-change: transform;
+}
+.sheet[data-state="open"] .sheet-panel {
+  transform: none;
+  transition-duration: 420ms;
+}
+/* Пока тянут пальцем — без анимации, панель идёт за пальцем. */
+.sheet-panel[data-dragging] {
+  transition: none;
+}
+
+@media (max-width: 639px) {
+  .sheet-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 92dvh;
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-panel,
+  .sheet[data-state="open"] .sheet-panel {
+    transform: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .sheet[data-state="open"] .sheet-panel {
+    opacity: 1;
+  }
+}
+
+/* Пока панель открыта, страница под ней не прокручивается. */
+html:has(.sheet[open]) {
+  overflow: hidden;
+}
+
+/* Содержимое раскрытого шага мягко появляется. Сворачивание — мгновенное: его делают часто. */
+.step-body {
+  transition:
+    opacity 200ms var(--ease-out-strong),
+    transform 200ms var(--ease-out-strong);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-body {
+    transform: none;
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
+/* Нажатие чувствуется: кнопка чуть «проседает». */
+.press {
+  transition: transform 150ms ease-out;
+}
+.press:active {
+  transform: scale(0.97);
 }
