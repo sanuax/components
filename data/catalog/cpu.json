@@ -12,6 +12,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 8500,
+    "gamingTier": 4,
     "meta": {
       "verified": false,
       "sources": [],
@@ -32,6 +33,7 @@
     "integratedGraphics": true,
     "boxedCooler": true,
     "priceRub": 18000,
+    "gamingTier": 5,
     "meta": {
       "verified": true,
       "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html"],
@@ -52,6 +54,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 32000,
+    "gamingTier": 6,
     "meta": {
       "verified": true,
       "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"],
@@ -72,6 +75,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 28000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -92,6 +96,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 48000,
+    "gamingTier": 6,
     "meta": {
       "verified": true,
       "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"],
@@ -112,6 +117,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 62000,
+    "gamingTier": 5,
     "meta": {
       "verified": true,
       "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"],
@@ -132,6 +138,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 7000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -152,6 +159,7 @@
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 14500,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -172,6 +180,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 21000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -192,6 +201,7 @@
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 15000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -212,6 +222,7 @@
     "integratedGraphics": true,
     "boxedCooler": true,
     "priceRub": 24000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -232,6 +243,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 34000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -252,6 +264,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 6500,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -272,6 +285,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 6000,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -292,6 +306,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 4500,
+    "gamingTier": 2,
     "meta": {
       "verified": false,
       "sources": [],
@@ -312,6 +327,7 @@
     "integratedGraphics": true,
     "boxedCooler": true,
     "priceRub": 11000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -332,6 +348,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 9500,
+    "gamingTier": 4,
     "meta": {
       "verified": false,
       "sources": [],
@@ -352,6 +369,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 13500,
+    "gamingTier": 4,
     "meta": {
       "verified": false,
       "sources": [],
@@ -372,6 +390,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 23000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -392,6 +411,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 35000,
+    "gamingTier": 6,
     "meta": {
       "verified": false,
       "sources": [],
@@ -412,6 +432,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 38000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -432,6 +453,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 6500,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -452,6 +474,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 15000,
+    "gamingTier": 4,
     "meta": {
       "verified": false,
       "sources": [],
@@ -472,6 +495,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 52000,
+    "gamingTier": 6,
     "meta": {
       "verified": false,
       "sources": [],
@@ -492,6 +516,7 @@
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 26000,
+    "gamingTier": 5,
     "meta": {
       "verified": false,
       "sources": [],
@@ -512,6 +537,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 9000,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],
@@ -532,6 +558,7 @@
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 11500,
+    "gamingTier": 3,
     "meta": {
       "verified": false,
       "sources": [],

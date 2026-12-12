@@ -65,7 +65,33 @@
 | Kingston Fury Beast DDR4-3200 (2×16) | kingston.com | Cloudflare, страница проверки бота     |
 | G.Skill Flare X5 DDR5-6000 (2×16)    | gskill.com   | не отвечает вне браузера               |
 
+## Данные для новых проверок (12.12.2026)
+
+Новые проверки («память упирается в кулер», «видеокарта толще, чем влезает в корпус») работают,
+только если в каталоге есть нужная цифра. Нет цифры — проверка молчит. Сверено:
+
+| Позиция                                  | Источник                                                                                                                        | Что взяли                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Cooler Master NR200P                     | [Cooler Master](https://www.coolermaster.com/en-global/products/masterbox-nr200p.html)                                          | видеокарта до 3 слотов, все места под вентиляторы и радиаторы |
+| Noctua NH-D15                            | [Noctua](https://www.noctua.at/en/products/nh-d15)                                                                              | память под кулером до 32 мм (с одним вентилятором — 66 мм)    |
+| DeepCool AK620                           | [DeepCool](https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml) | память под кулером до 43 мм (с одним вентилятором — 59 мм)    |
+| Thermalright Phantom Spirit 120 SE       | [Thermalright](https://www.thermalright.com/product/phantom-spirit-120-se/)                                                     | высота 154 мм, сокеты                                         |
+| Kingston Fury Beast DDR5 (оба комплекта) | [Kingston](https://www.kingston.com/datasheets/KF560C36BBEK2-32.pdf)                                                            | высота 34,9 мм                                                |
+| G.Skill Flare X5, Ripjaws S5             | [G.Skill](https://gskill.com/faq)                                                                                               | высота 33 мм                                                  |
+| Corsair Vengeance DDR5                   | [Corsair](https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/)                             | высота 35 мм                                                  |
+
+Все эти позиции остались `verified: false`: у каждой одно поле производитель не публикует
+(направление комплектных вентиляторов, рейтинг кулера в ваттах, остальные поля памяти пока не сверялись).
+
+Thermalright не пишет, какая память помещается под его кулерами, — у них зазор не заполнен.
+У остальных комплектов памяти высоту пока не нашли на сайтах производителей.
+
 ## Что исправлено по итогам сверки
+
+- **Cooler Master NR200P**: комплектные вентиляторы стоят **сверху** (было «снизу»), сверху нет мест
+  под 140 мм и радиатор; добавлены радиаторы сбоку (до 280 мм) и снизу (до 240 мм), видеокарта до **3 слотов**.
+- **Noctua NH-D15**: высота 165 → **168 мм**.
+- **Thermalright Phantom Spirit 120 SE**: высота 157 → **154 мм** (157 — у обычного Phantom Spirit 120).
 
 - **Sapphire Pulse RX 7800 XT**: 263 → **266 Вт**, 2,7 → **2,5 слота**.
 - **ASUS TUF Gaming B650-Plus WiFi** и **ASRock B650M Pro RS**: максимум памяти 192 → **256 ГБ**

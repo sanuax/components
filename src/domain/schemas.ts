@@ -94,6 +94,11 @@ export const CpuSchema = z.object({
   integratedGraphics: z.boolean(),
   /** Идёт ли в коробке штатный кулер (BOX-версия). */
   boxedCooler: z.boolean().default(false),
+  /**
+   * Примерный игровой уровень 1–6 (см. docs/BALANCE_MODEL.md). Это наша оценка по обзорам,
+   * а не цифра производителя: нужна только чтобы заметить сильный перекос процессор ↔ видеокарта.
+   */
+  gamingTier: z.int().min(1).max(6).optional(),
 });
 
 export const MotherboardSchema = z.object({
@@ -115,6 +120,8 @@ export const RamSchema = z.object({
   /** Сколько планок в комплекте. */
   modules: z.int().positive(),
   moduleSizeGb: z.int().positive(),
+  /** Высота планки вместе с радиатором. Высокая память может упереться в башенный кулер. */
+  heightMm: z.number().positive().optional(),
 });
 
 export const GPU_POWER_CONNECTORS = ["6pin", "8pin", "12v-2x6"] as const;
@@ -135,6 +142,11 @@ export const GpuSchema = z.object({
   recommendedPsuW: z.number().positive().optional(),
   /** open-air — греет воздух внутри корпуса; blower — выдувает большую часть тепла наружу. */
   coolerType: z.enum(["open-air", "blower"]).default("open-air"),
+  /**
+   * Примерный игровой уровень 1–6 (см. docs/BALANCE_MODEL.md). Это наша оценка по обзорам,
+   * а не цифра производителя: нужна только чтобы заметить сильный перекос процессор ↔ видеокарта.
+   */
+  gamingTier: z.int().min(1).max(6).optional(),
 });
 
 export const PsuSchema = z.object({
@@ -178,6 +190,11 @@ export const CaseSchema = z.object({
   psuFormFactors: z.array(PsuFormFactor).min(1),
   maxGpuLengthMm: z.number().positive(),
   maxCpuCoolerHeightMm: z.number().positive(),
+  /**
+   * Самая толстая видеокарта, которая влезет, в слотах. Нет поля — ограничения на практике нет
+   * (обычный корпус с 7 слотами расширения). Важно для маленьких корпусов.
+   */
+  maxGpuSlots: z.number().positive().optional(),
   maxPsuLengthMm: z.number().positive().optional(),
   fanMounts: z.array(FanMountSchema).min(1),
   radiatorMounts: z.array(RadiatorMountSchema).default([]),
@@ -193,6 +210,11 @@ export const CoolerSchema = z.discriminatedUnion("type", [
     type: z.literal("air"),
     sockets: z.array(Socket).min(1),
     heightMm: z.number().positive(),
+    /**
+     * Какой высоты память помещается под радиатором (вентиляторы в обычном положении).
+     * Нет поля — кулер не нависает над памятью или производитель не публикует цифру.
+     */
+    ramClearanceMm: z.number().positive().optional(),
     /** Заявленный производителем теплоотвод. Маркетинговая цифра — используем с запасом. */
     tdpRatingW: z.number().positive().optional(),
   }),

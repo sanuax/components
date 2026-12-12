@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { catalog } from "@/catalog";
 import { buildCost } from "@/domain/build-price";
 import { buildProgress, hasUnverifiedParts, type StepId } from "@/domain/steps";
-import { analyzeBuild, partStatuses } from "@/engine";
+import { analyzeBuild, partStatuses, suggestFixes } from "@/engine";
 import { buildScene } from "@/viewer/scene";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
@@ -30,6 +30,8 @@ export function BuildPage() {
   const scene = useMemo(() => buildScene(build, catalog, statuses), [build, statuses]);
   const testData = useMemo(() => hasUnverifiedParts(build, catalog), [build]);
   const cost = useMemo(() => buildCost(build, catalog), [build]);
+  // «Что заменить»: подходящие детали для каждой проблемы (перебор каталога, поэтому только при изменении сборки).
+  const fixes = useMemo(() => suggestFixes(build, catalog), [build]);
   // Какой шаг раскрыт и какая панель выбора открыта. «Изменить» в 3D-обзоре сразу открывает панель нужной детали.
   const [openStep, setOpenStep] = useState<StepId | null | undefined>();
   const [sheet, setSheet] = useState<SheetState>(null);
@@ -42,7 +44,7 @@ export function BuildPage() {
     <div className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-12 lg:pb-12">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <BrandMark className="size-12 shrink-0 shadow-lg shadow-accent/20 sm:size-14" />
+          <BrandMark className="size-12 shrink-0 rounded-[22.5%] shadow-lg shadow-accent/15 sm:size-14" />
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">{dict.app.brand}</p>
             <h1 className="mt-0.5 text-2xl font-semibold tracking-tight sm:text-3xl">{dict.app.title}</h1>
@@ -69,7 +71,7 @@ export function BuildPage() {
           <VerdictBanner report={report} progress={progress} />
           <TotalPrice cost={cost} />
           <PcViewer model={scene} onEdit={editStep} />
-          <IssueList issues={report.issues} />
+          <IssueList issues={report.issues} fixes={fixes} />
           {testData && <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.summary.catalogNote}</p>}
           <p className="px-1 text-[11px] leading-relaxed text-muted">{dict.disclaimer}</p>
         </aside>

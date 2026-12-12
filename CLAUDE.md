@@ -26,7 +26,8 @@ src/domain/schemas.ts      zod-схемы — ЕДИНЫЙ ИСТОЧНИК ПР
 src/domain/types.ts        типы, выведенные из схем + тип Build (сборка пользователя)
 src/catalog/               загрузка и проверка каталога, поиск по id
 src/engine/                движок проверок: Build → BuildReport (чистые функции)
-  checks/                  completeness, compatibility, power, thermal
+  checks/                  completeness, compatibility, power, thermal, balance (процессор/видеокарта, docs/BALANCE_MODEL.md)
+  fixes.ts                 «Можно заменить»: какие детали из каталога убирают проблему, не добавляя ошибок
   constants.ts             все коэффициенты и пороги
   issues.ts                коды проблем
 src/i18n/ru.ts             ВСЕ тексты интерфейса и проблем (простым языком)

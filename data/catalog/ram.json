@@ -40,11 +40,12 @@
     "modules": 2,
     "moduleSizeGb": 32,
     "priceRub": 14000,
+    "heightMm": 35,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": ["https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/"],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя. 12.12.2026: высота 35 мм — с сайта Corsair.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -120,10 +121,11 @@
     "modules": 2,
     "moduleSizeGb": 16,
     "priceRub": 7000,
+    "heightMm": 33,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Сайт G.Skill не отвечает на автоматические запросы. Данные вбиты по памяти — сверить вручную в браузере.",
+      "sources": ["https://www.gskill.com/product/165/396/1662622664/F5-6000J3636F16GX2-FX5"],
+      "notes": "Сайт G.Skill не отвечает на автоматические запросы. Данные вбиты по памяти — сверить вручную в браузере. 12.12.2026: высота 33 мм — с сайта G.Skill.",
       "updatedAt": "2026-12-12"
     }
   },
@@ -136,11 +138,12 @@
     "modules": 2,
     "moduleSizeGb": 16,
     "priceRub": 7000,
+    "heightMm": 33,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": ["https://gskill.com/faq"],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя. 12.12.2026: высота 33 мм — с сайта G.Skill.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -184,11 +187,12 @@
     "modules": 2,
     "moduleSizeGb": 16,
     "priceRub": 7200,
+    "heightMm": 34.9,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": ["https://www.kingston.com/datasheets/KF560C36BBEK2-32.pdf"],
+      "notes": "Стартовые данные, вбиты по памяти. Сверить с сайтом производителя. 12.12.2026: высота 34,9 мм — с сайта Kingston.",
+      "updatedAt": "2026-12-12"
     }
   },
   {
@@ -200,11 +204,12 @@
     "modules": 2,
     "moduleSizeGb": 8,
     "priceRub": 4300,
+    "heightMm": 34.9,
     "meta": {
       "verified": false,
-      "sources": [],
-      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
-      "updatedAt": "2026-12-11"
+      "sources": ["https://www.kingston.com/en/memory/gaming/kingston-fury-beast-ddr5-memory"],
+      "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя. 12.12.2026: высота 34,9 мм — с сайта Kingston.",
+      "updatedAt": "2026-12-12"
     }
   },
   {

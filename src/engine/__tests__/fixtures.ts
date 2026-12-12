@@ -219,3 +219,13 @@ export function goodBuild(overrides: Partial<Build> = {}): Build {
     ...overrides,
   };
 }
+
+/** Как createCustom, но можно добавить несколько позиций в одну категорию. */
+export function createCustomMany(extra: { [K in keyof CatalogData]?: CatalogData[K] }) {
+  const data = { ...baseData } as CatalogData;
+  for (const [kind, items] of Object.entries(extra)) {
+    const k = kind as keyof CatalogData;
+    (data as Record<string, unknown[]>)[k] = [...data[k], ...(items as unknown[])];
+  }
+  return createCatalog(data);
+}

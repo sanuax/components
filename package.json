@@ -13,7 +13,8 @@
     "catalog:check": "tsx scripts/validate-catalog.ts",
     "parse": "tsx scripts/parse.ts",
     "format": "prettier --write .",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run catalog:check"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run catalog:check",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

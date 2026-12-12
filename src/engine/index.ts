@@ -10,3 +10,4 @@ export {
   type CandidateResult,
   type CandidateStatus,
 } from "./candidates";
+export { issueKey, suggestFixes, type FixOption, type FixSuggestion } from "./fixes";
