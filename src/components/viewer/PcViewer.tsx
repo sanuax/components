@@ -173,7 +173,7 @@ export function PcViewer({ model, onEdit }: { model: SceneModel; onEdit: (step: 
 
   return (
     <Card title={t.title}>
-      <div ref={fsRoot} className={fullscreen ? "flex h-full flex-col gap-3 overflow-y-auto bg-panel p-4" : ""}>
+      <div ref={fsRoot} className={`flex flex-col gap-4 ${fullscreen ? "h-full overflow-y-auto bg-panel p-4" : ""}`}>
         <div
           className={`relative w-full overflow-hidden rounded-lg border border-line bg-field ${
             fullscreen ? "min-h-0 flex-1" : "aspect-[4/3]"
@@ -236,7 +236,11 @@ export function PcViewer({ model, onEdit }: { model: SceneModel; onEdit: (step: 
 
         {ready && (
           <>
-            <div role="group" aria-label={t.togglesLabel} className="flex flex-wrap gap-1.5">
+            <div
+              role="group"
+              aria-label={t.togglesLabel}
+              className={`grid gap-2 ${fullscreen ? "grid-cols-4" : "grid-cols-2"}`}
+            >
               <ToolButton
                 pressed={view.doorOpen}
                 title={view.doorOpen ? t.toggleTitles.panelOn : t.toggleTitles.panelOff}
@@ -266,7 +270,7 @@ export function PcViewer({ model, onEdit }: { model: SceneModel; onEdit: (step: 
                 {t.toggles.explode}
               </ToolButton>
             </div>
-            <div role="group" aria-label={t.toolbar} className="flex flex-wrap gap-1.5">
+            <div role="group" aria-label={t.toolbar} className="grid grid-cols-4 gap-2">
               <ToolButton onClick={() => run((v) => v.setView("side"))}>{t.views.side}</ToolButton>
               <ToolButton onClick={() => run((v) => v.setView("front"))}>{t.views.front}</ToolButton>
               <ToolButton onClick={() => run((v) => v.setView("top"))}>{t.views.top}</ToolButton>
@@ -278,7 +282,7 @@ export function PcViewer({ model, onEdit }: { model: SceneModel; onEdit: (step: 
         {groups.length > 0 && (
           <div>
             <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">{t.partsTitle}</h3>
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="flex flex-wrap gap-2">
               {groups.map((g) => (
                 <li key={g.group}>
                   <button
@@ -408,7 +412,7 @@ function ToolButton({
       onClick={onClick}
       title={title}
       aria-pressed={pressed}
-      className={`rounded-md px-2.5 py-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-accent ${
+      className={`press rounded-lg px-2 py-2 text-xs font-medium focus-visible:outline-2 focus-visible:outline-accent ${
         pressed ? "bg-accent/20 text-accent ring-1 ring-accent/50" : "bg-white/10 hover:bg-white/15"
       }`}
     >
