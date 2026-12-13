@@ -1,6 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { BrandMark } from "@/components/BrandMark";
 import { dict } from "@/i18n";
+
+/** Свой заголовок вкладки: страница 404 не должна называться как главная. */
+export const metadata: Metadata = { title: dict.notFound.title };
 
 /** Своя страница 404 вместо стандартной: та же тёмная тема и понятный путь назад. */
 export default function NotFound() {
