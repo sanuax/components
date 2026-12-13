@@ -8,7 +8,7 @@ import type { PartKind } from "@/domain/schemas";
 import type { PartOf } from "@/domain/types";
 import { dict } from "@/i18n";
 import { partPicture, type Shape, type ShapeRole } from "@/pictures";
-import { photoLink } from "@/pictures/photo-link";
+import { photoLinks } from "@/pictures/photo-link";
 import { partLabel } from "./wizard/part-label";
 
 const ROLE_CLASS: Record<ShapeRole, string> = {
@@ -95,18 +95,24 @@ function ShapeEl({ shape, markerId }: { shape: Shape; markerId?: string }) {
   );
 }
 
-/** Ссылка на настоящие фото: страница производителя или поиск картинок. Открывается в новой вкладке. */
+/** Ссылки на настоящие фото: поиск картинок и страница производителя. Открываются в новой вкладке. */
 export function PhotoLink({ part }: { part: { brand: string; model: string; meta: { sources: string[] } } }) {
-  const link = photoLink(part);
+  const { searchHref, officialHref } = photoLinks(part);
+  const links = [{ href: searchHref, label: dict.pictures.search }];
+  if (officialHref) links.push({ href: officialHref, label: dict.pictures.official });
   return (
-    <a
-      href={link.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-xs font-medium text-accent hover:underline"
-    >
-      {link.official ? dict.pictures.official : dict.pictures.search} ↗
-      <span className="sr-only"> ({dict.pictures.newTab})</span>
-    </a>
+    <>
+      {links.map((l) => (
+        <a
+          key={l.href}
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-medium text-accent hover:underline"
+        >
+          {l.label} ↗<span className="sr-only"> ({dict.pictures.newTab})</span>
+        </a>
+      ))}
+    </>
   );
 }

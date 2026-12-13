@@ -1,13 +1,15 @@
 /**
- * Ссылка на настоящие фото детали. Чужие фото мы не храним и не показываем (авторское право),
- * а ссылаться можно: на страницу производителя, если она есть в каталоге, иначе — на поиск картинок.
+ * Ссылки на настоящие фото детали. Чужие фото мы не храним и не показываем (авторское право),
+ * а ссылаться можно.
+ *
+ * Поиск картинок даём всегда: первая ссылка в `meta.sources` — это то, по чему сверяли данные
+ * (иногда PDF с характеристиками или страница вопросов), фото там может не быть. Поэтому страница
+ * производителя — отдельной ссылкой и так и подписана.
  */
-export function photoLink(part: { brand: string; model: string; meta: { sources: string[] } }): {
-  href: string;
-  official: boolean;
+export function photoLinks(part: { brand: string; model: string; meta: { sources: string[] } }): {
+  searchHref: string;
+  officialHref?: string;
 } {
-  const official = part.meta.sources[0];
-  if (official) return { href: official, official: true };
   const query = encodeURIComponent(`${part.brand} ${part.model}`);
-  return { href: `https://yandex.ru/images/search?text=${query}`, official: false };
+  return { searchHref: `https://yandex.ru/images/search?text=${query}`, officialHref: part.meta.sources[0] };
 }

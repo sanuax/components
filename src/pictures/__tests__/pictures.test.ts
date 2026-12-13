@@ -4,7 +4,7 @@ import { catalog } from "@/catalog";
 import { PART_KINDS } from "@/domain/schemas";
 import { casePicture } from "../case";
 import { partPicture } from "../index";
-import { photoLink } from "../photo-link";
+import { photoLinks } from "../photo-link";
 import type { Picture, ShapeRole } from "../types";
 
 const byRole = (p: Picture, role: ShapeRole) => p.shapes.filter((s) => s.role === role);
@@ -125,16 +125,16 @@ describe("рисунки остальных деталей", () => {
   });
 });
 
-describe("ссылка на настоящие фото", () => {
-  it("без ссылки производителя — поиск картинок, название закодировано", () => {
-    const link = photoLink({ brand: "be quiet!", model: "Pure Base 500DX", meta: { sources: [] } });
-    expect(link.official).toBe(false);
-    expect(link.href).toContain("be%20quiet!%20Pure%20Base%20500DX");
-    expect(link.href.startsWith("https://yandex.ru/images/search?text=")).toBe(true);
+describe("ссылки на настоящие фото", () => {
+  it("поиск картинок есть всегда, название закодировано", () => {
+    const links = photoLinks({ brand: "be quiet!", model: "Pure Base 500DX", meta: { sources: [] } });
+    expect(links.searchHref).toBe("https://yandex.ru/images/search?text=be%20quiet!%20Pure%20Base%20500DX");
+    expect(links.officialHref).toBeUndefined();
   });
 
-  it("есть ссылка производителя — ведём на неё", () => {
-    const link = photoLink({ brand: "T", model: "M", meta: { sources: ["https://x.example/p"] } });
-    expect(link).toEqual({ href: "https://x.example/p", official: true });
+  it("страница производителя — отдельной ссылкой, а не вместо поиска фото", () => {
+    const links = photoLinks({ brand: "T", model: "M", meta: { sources: ["https://x.example/p.pdf"] } });
+    expect(links.officialHref).toBe("https://x.example/p.pdf");
+    expect(links.searchHref).toContain("yandex.ru/images");
   });
 });
