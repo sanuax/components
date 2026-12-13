@@ -313,5 +313,155 @@
       "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-13"
     }
+  },
+  {
+    "id": "samsung-990-pro-1tb",
+    "brand": "Samsung",
+    "model": "990 Pro 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 7.5,
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "wd-blue-sn5000-1tb",
+    "brand": "WD",
+    "model": "Blue SN5000 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 4.5,
+    "priceRub": 7000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "crucial-p310-1tb",
+    "brand": "Crucial",
+    "model": "P310 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 5.5,
+    "priceRub": 8000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "kingston-nv3-1tb",
+    "brand": "Kingston",
+    "model": "NV3 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 4,
+    "priceRub": 5500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "seagate-barracuda-4tb",
+    "brand": "Seagate",
+    "model": "BarraCuda 4 ТБ (HDD)",
+    "interface": "sata-3.5",
+    "capacityGb": 4000,
+    "powerW": 8,
+    "priceRub": 9500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "wd-red-plus-4tb",
+    "brand": "WD",
+    "model": "Red Plus 4 ТБ (HDD)",
+    "interface": "sata-3.5",
+    "capacityGb": 4000,
+    "powerW": 5.3,
+    "priceRub": 12500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "kingston-kc600-512gb",
+    "brand": "Kingston",
+    "model": "KC600 512 ГБ",
+    "interface": "sata-2.5",
+    "capacityGb": 512,
+    "powerW": 3,
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "adata-legend-900-1tb",
+    "brand": "ADATA",
+    "model": "Legend 900 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 5,
+    "priceRub": 8000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "crucial-bx500-1tb",
+    "brand": "Crucial",
+    "model": "BX500 1 ТБ",
+    "interface": "sata-2.5",
+    "capacityGb": 1000,
+    "powerW": 3,
+    "priceRub": 6000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "samsung-870-evo-2tb",
+    "brand": "Samsung",
+    "model": "870 EVO 2 ТБ",
+    "interface": "sata-2.5",
+    "capacityGb": 2000,
+    "powerW": 4.5,
+    "priceRub": 17000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

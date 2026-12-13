@@ -1686,5 +1686,541 @@
       "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-13"
     }
+  },
+  {
+    "id": "deepcool-ch510-mesh",
+    "brand": "DeepCool",
+    "model": "CH510 Mesh",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 380,
+    "maxCpuCoolerHeightMm": 175,
+    "maxPsuLengthMm": 170,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 1
+      }
+    ],
+    "priceRub": 5500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "montech-air-100-argb",
+    "brand": "Montech",
+    "model": "AIR 100 ARGB",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 330,
+    "maxCpuCoolerHeightMm": 161,
+    "maxPsuLengthMm": 160,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 4000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "lian-li-lancool-207",
+    "brand": "Lian Li",
+    "model": "Lancool 207",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 375,
+    "maxCpuCoolerHeightMm": 174,
+    "maxPsuLengthMm": 180,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 2
+      }
+    ],
+    "priceRub": 8500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "fractal-design-pop-mini-air",
+    "brand": "Fractal Design",
+    "model": "Pop Mini Air",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 355,
+    "maxCpuCoolerHeightMm": 170,
+    "maxPsuLengthMm": 150,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280]
+      },
+      {
+        "position": "top",
+        "sizes": [240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      }
+    ],
+    "priceRub": 8000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "cooler-master-q300l-v2",
+    "brand": "Cooler Master",
+    "model": "Q300L V2",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 360,
+    "maxCpuCoolerHeightMm": 160,
+    "maxPsuLengthMm": 160,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "bottom",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 5000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermaltake-versa-h18",
+    "brand": "Thermaltake",
+    "model": "Versa H18",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 350,
+    "maxCpuCoolerHeightMm": 155,
+    "maxPsuLengthMm": 160,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 3800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nzxt-h6-flow",
+    "brand": "NZXT",
+    "model": "H6 Flow",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 365,
+    "maxCpuCoolerHeightMm": 163,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280, 360]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      }
+    ],
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "montech-air-903-max",
+    "brand": "Montech",
+    "model": "AIR 903 MAX",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 400,
+    "maxCpuCoolerHeightMm": 175,
+    "maxPsuLengthMm": 220,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 140,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 140,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280, 360]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "mesh",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-140",
+        "count": 1
+      }
+    ],
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "cooler-master-elite-301",
+    "brand": "Cooler Master",
+    "model": "Elite 301",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 320,
+    "maxCpuCoolerHeightMm": 160,
+    "maxPsuLengthMm": 160,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [120, 240]
+      },
+      {
+        "position": "top",
+        "sizes": [120, 240]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 3500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

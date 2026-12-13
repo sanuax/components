@@ -439,5 +439,173 @@
       "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-13"
     }
+  },
+  {
+    "id": "thermalright-frost-spirit-140",
+    "brand": "Thermalright",
+    "model": "Frost Spirit 140",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 158,
+    "tdpRatingW": 280,
+    "priceRub": 4200,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "noctua-nh-l12s",
+    "brand": "Noctua",
+    "model": "NH-L12S",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 70,
+    "tdpRatingW": 95,
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermalright-axp120-x67",
+    "brand": "Thermalright",
+    "model": "AXP120-X67",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 67,
+    "tdpRatingW": 120,
+    "priceRub": 3200,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "be-quiet-dark-rock-4",
+    "brand": "be quiet!",
+    "model": "Dark Rock 4",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 160,
+    "tdpRatingW": 190,
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "arctic-freezer-7-x",
+    "brand": "Arctic",
+    "model": "Freezer 7 X",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 137,
+    "tdpRatingW": 100,
+    "priceRub": 2000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "deepcool-ak500-digital",
+    "brand": "DeepCool",
+    "model": "AK500 Digital",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 158,
+    "tdpRatingW": 240,
+    "priceRub": 5500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "deepcool-ls720-se",
+    "brand": "DeepCool",
+    "model": "LS720 SE",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 360,
+    "fanSizeMm": 120,
+    "fanCount": 3,
+    "fanAirflowCfm": 85.85,
+    "priceRub": 8500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "arctic-liquid-freezer-iii-420",
+    "brand": "Arctic",
+    "model": "Liquid Freezer III 420",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 420,
+    "fanSizeMm": 140,
+    "fanCount": 3,
+    "fanAirflowCfm": 69,
+    "priceRub": 15000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "id-cooling-fx360",
+    "brand": "ID-Cooling",
+    "model": "FX360",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 360,
+    "fanSizeMm": 120,
+    "fanCount": 3,
+    "fanAirflowCfm": 82,
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermalright-aqua-elite-360",
+    "brand": "Thermalright",
+    "model": "Aqua Elite 360",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 360,
+    "fanSizeMm": 120,
+    "fanCount": 3,
+    "fanAirflowCfm": 69,
+    "priceRub": 7000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

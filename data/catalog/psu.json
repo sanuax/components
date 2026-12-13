@@ -504,5 +504,194 @@
       "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-13"
     }
+  },
+  {
+    "id": "cooler-master-mwe-bronze-650-v2",
+    "brand": "Cooler Master",
+    "model": "MWE Bronze 650 V2",
+    "wattage": 650,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 5500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "corsair-rm650e-2023",
+    "brand": "Corsair",
+    "model": "RM650e (2023)",
+    "wattage": 650,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "seasonic-focus-gx-850-atx-3",
+    "brand": "Seasonic",
+    "model": "Focus GX-850 ATX 3.0",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 16000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "be-quiet-pure-power-12-m-850",
+    "brand": "be quiet!",
+    "model": "Pure Power 12 M 850W",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 150,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 14000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "msi-mag-a850gl-pcie5",
+    "brand": "MSI",
+    "model": "MAG A850GL PCIE5",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 12000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermaltake-smart-bm2-550",
+    "brand": "Thermaltake",
+    "model": "Smart BM2 550W",
+    "wattage": 550,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 4000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nzxt-c750-gold-atx-3",
+    "brand": "NZXT",
+    "model": "C750 Gold ATX 3.0",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 12000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "deepcool-pn750d",
+    "brand": "DeepCool",
+    "model": "PN750D",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "aerocool-lux-rgb-750",
+    "brand": "AeroCool",
+    "model": "LUX RGB 750W",
+    "wattage": 750,
+    "efficiency": "Bronze",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]
