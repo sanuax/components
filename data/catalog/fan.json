@@ -205,5 +205,101 @@
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
+  },
+  {
+    "id": "arctic-p12-slim",
+    "brand": "Arctic",
+    "model": "P12 Slim",
+    "sizeMm": 120,
+    "airflowCfm": 37.8,
+    "staticPressureMmH2O": 1,
+    "maxRpm": 2100,
+    "priceRub": 800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "noctua-nf-a12x15",
+    "brand": "Noctua",
+    "model": "NF-A12x15 PWM",
+    "sizeMm": 120,
+    "airflowCfm": 46.4,
+    "staticPressureMmH2O": 1.53,
+    "maxRpm": 1850,
+    "priceRub": 3000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "be-quiet-silent-wings-4-140",
+    "brand": "be quiet!",
+    "model": "Silent Wings 4 140",
+    "sizeMm": 140,
+    "airflowCfm": 78.9,
+    "staticPressureMmH2O": 1.79,
+    "maxRpm": 1100,
+    "priceRub": 2500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermalright-tl-b12",
+    "brand": "Thermalright",
+    "model": "TL-B12",
+    "sizeMm": 120,
+    "airflowCfm": 69,
+    "staticPressureMmH2O": 2.1,
+    "maxRpm": 2150,
+    "priceRub": 800,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "lian-li-uni-fan-sl120-v2",
+    "brand": "Lian Li",
+    "model": "UNI FAN SL120 V2",
+    "sizeMm": 120,
+    "airflowCfm": 64.5,
+    "staticPressureMmH2O": 2.59,
+    "maxRpm": 2000,
+    "priceRub": 2500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "arctic-p8-pwm",
+    "brand": "Arctic",
+    "model": "P8 PWM",
+    "sizeMm": 80,
+    "airflowCfm": 23.4,
+    "staticPressureMmH2O": 1.85,
+    "maxRpm": 3000,
+    "priceRub": 500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

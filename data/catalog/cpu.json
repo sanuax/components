@@ -565,5 +565,341 @@
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-12"
     }
+  },
+  {
+    "id": "amd-ryzen-5-5600x",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600X",
+    "socket": "AM4",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 9500,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-5700x",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700X",
+    "socket": "AM4",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": false,
+    "priceRub": 11000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-5800x",
+    "brand": "AMD",
+    "model": "Ryzen 7 5800X",
+    "socket": "AM4",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 105,
+    "maxPowerW": 142,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": false,
+    "priceRub": 13000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-5800x3d",
+    "brand": "AMD",
+    "model": "Ryzen 7 5800X3D",
+    "socket": "AM4",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 105,
+    "maxPowerW": 142,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": false,
+    "priceRub": 18000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-9-5900x",
+    "brand": "AMD",
+    "model": "Ryzen 9 5900X",
+    "socket": "AM4",
+    "cores": 12,
+    "threads": 24,
+    "tdpW": 105,
+    "maxPowerW": 142,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": false,
+    "priceRub": 20000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-9-5950x",
+    "brand": "AMD",
+    "model": "Ryzen 9 5950X",
+    "socket": "AM4",
+    "cores": 16,
+    "threads": 32,
+    "tdpW": 105,
+    "maxPowerW": 142,
+    "memoryTypes": ["DDR4"],
+    "integratedGraphics": false,
+    "boxedCooler": false,
+    "priceRub": 30000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-5-7600x",
+    "brand": "AMD",
+    "model": "Ryzen 5 7600X",
+    "socket": "AM5",
+    "cores": 6,
+    "threads": 12,
+    "tdpW": 105,
+    "maxPowerW": 142,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 19000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-7700x",
+    "brand": "AMD",
+    "model": "Ryzen 7 7700X",
+    "socket": "AM5",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 105,
+    "maxPowerW": 142,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 25000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-9-7950x",
+    "brand": "AMD",
+    "model": "Ryzen 9 7950X",
+    "socket": "AM5",
+    "cores": 16,
+    "threads": 32,
+    "tdpW": 170,
+    "maxPowerW": 230,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 45000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-9-9900x",
+    "brand": "AMD",
+    "model": "Ryzen 9 9900X",
+    "socket": "AM5",
+    "cores": 12,
+    "threads": 24,
+    "tdpW": 120,
+    "maxPowerW": 162,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 40000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-ryzen-7-8700g",
+    "brand": "AMD",
+    "model": "Ryzen 7 8700G",
+    "socket": "AM5",
+    "cores": 8,
+    "threads": 16,
+    "tdpW": 65,
+    "maxPowerW": 88,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": true,
+    "priceRub": 26000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "intel-core-i5-12600k",
+    "brand": "Intel",
+    "model": "Core i5-12600K",
+    "socket": "LGA1700",
+    "cores": 10,
+    "threads": 16,
+    "tdpW": 125,
+    "maxPowerW": 150,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 16000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "intel-core-i5-13600k",
+    "brand": "Intel",
+    "model": "Core i5-13600K",
+    "socket": "LGA1700",
+    "cores": 14,
+    "threads": 20,
+    "tdpW": 125,
+    "maxPowerW": 181,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 22000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "intel-core-i7-13700k",
+    "brand": "Intel",
+    "model": "Core i7-13700K",
+    "socket": "LGA1700",
+    "cores": 16,
+    "threads": 24,
+    "tdpW": 125,
+    "maxPowerW": 253,
+    "memoryTypes": ["DDR4", "DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 30000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "intel-core-ultra-9-285k",
+    "brand": "Intel",
+    "model": "Core Ultra 9 285K",
+    "socket": "LGA1851",
+    "cores": 24,
+    "threads": 24,
+    "tdpW": 125,
+    "maxPowerW": 250,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": true,
+    "boxedCooler": false,
+    "priceRub": 55000,
+    "gamingTier": 6,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "intel-core-ultra-5-225f",
+    "brand": "Intel",
+    "model": "Core Ultra 5 225F",
+    "socket": "LGA1851",
+    "cores": 10,
+    "threads": 10,
+    "tdpW": 65,
+    "maxPowerW": 121,
+    "memoryTypes": ["DDR5"],
+    "integratedGraphics": false,
+    "boxedCooler": true,
+    "priceRub": 18000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

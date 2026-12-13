@@ -227,5 +227,141 @@
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-11"
     }
+  },
+  {
+    "id": "kingston-fury-beast-ddr4-3600-2x16",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR4-3600 32 ГБ (2×16)",
+    "type": "DDR4",
+    "speedMts": 3600,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "heightMm": 34.1,
+    "priceRub": 5600,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "kingston-fury-beast-ddr4-3200-2x32",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR4-3200 64 ГБ (2×32)",
+    "type": "DDR4",
+    "speedMts": 3200,
+    "modules": 2,
+    "moduleSizeGb": 32,
+    "heightMm": 34.1,
+    "priceRub": 10500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "kingston-fury-beast-ddr5-5600-2x16",
+    "brand": "Kingston",
+    "model": "Fury Beast DDR5-5600 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 5600,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "heightMm": 34.9,
+    "priceRub": 7200,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "gskill-trident-z5-neo-ddr5-6000-2x16",
+    "brand": "G.Skill",
+    "model": "Trident Z5 Neo DDR5-6000 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "heightMm": 40,
+    "priceRub": 9000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "corsair-vengeance-ddr5-6400-2x16",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5-6400 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6400,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "heightMm": 35,
+    "priceRub": 8500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "crucial-pro-ddr5-5600-2x32",
+    "brand": "Crucial",
+    "model": "Pro DDR5-5600 64 ГБ (2×32)",
+    "type": "DDR5",
+    "speedMts": 5600,
+    "modules": 2,
+    "moduleSizeGb": 32,
+    "heightMm": 35,
+    "priceRub": 13000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "patriot-viper-venom-ddr5-6000-2x16",
+    "brand": "Patriot",
+    "model": "Viper Venom DDR5-6000 32 ГБ (2×16)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 16,
+    "heightMm": 35,
+    "priceRub": 7000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "adata-xpg-lancer-ddr5-6000-2x32",
+    "brand": "ADATA",
+    "model": "XPG Lancer DDR5-6000 64 ГБ (2×32)",
+    "type": "DDR5",
+    "speedMts": 6000,
+    "modules": 2,
+    "moduleSizeGb": 32,
+    "heightMm": 34,
+    "priceRub": 14000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]
