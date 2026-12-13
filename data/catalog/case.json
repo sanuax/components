@@ -1054,5 +1054,637 @@
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-12"
     }
+  },
+  {
+    "id": "corsair-5000d-airflow",
+    "brand": "Corsair",
+    "model": "5000D Airflow",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 400,
+    "maxCpuCoolerHeightMm": 170,
+    "maxPsuLengthMm": 225,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "side",
+        "size": 120,
+        "count": 3
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "side",
+        "sizes": [240, 360]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "filtered-mesh",
+      "side": "vented",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 13000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "fractal-design-meshify-2",
+    "brand": "Fractal Design",
+    "model": "Meshify 2",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 461,
+    "maxCpuCoolerHeightMm": 185,
+    "maxPsuLengthMm": 250,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 140,
+        "count": 1
+      },
+      {
+        "position": "bottom",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "bottom",
+        "size": 140,
+        "count": 2
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "bottom",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "bottom": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-140",
+        "count": 1
+      }
+    ],
+    "priceRub": 16000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "lian-li-o11-dynamic-evo",
+    "brand": "Lian Li",
+    "model": "O11 Dynamic EVO",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 420,
+    "maxCpuCoolerHeightMm": 167,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "side",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "side",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "bottom",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "bottom",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "side",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "bottom",
+        "sizes": [280, 360]
+      }
+    ],
+    "panels": {
+      "front": "restricted",
+      "side": "restricted",
+      "top": "vented",
+      "bottom": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [],
+    "priceRub": 17000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nzxt-h7-flow-2024",
+    "brand": "NZXT",
+    "model": "H7 Flow (2024)",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 410,
+    "maxCpuCoolerHeightMm": 185,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 140,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [280, 360]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 12000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "montech-king-95-pro",
+    "brand": "Montech",
+    "model": "King 95 Pro",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 420,
+    "maxCpuCoolerHeightMm": 175,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "side",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "bottom",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "side",
+        "sizes": [360]
+      },
+      {
+        "position": "top",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "bottom",
+        "sizes": [360]
+      }
+    ],
+    "panels": {
+      "front": "restricted",
+      "side": "restricted",
+      "top": "vented",
+      "bottom": "filtered-mesh",
+      "rear": "open"
+    },
+    "includedFans": [
+      {
+        "position": "side",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      },
+      {
+        "position": "bottom",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "deepcool-ch370",
+    "brand": "DeepCool",
+    "model": "CH370",
+    "motherboardFormFactors": ["mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 320,
+    "maxCpuCoolerHeightMm": 165,
+    "maxPsuLengthMm": 160,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240, 280]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-120",
+        "count": 1
+      }
+    ],
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "be-quiet-pure-base-500",
+    "brand": "be quiet!",
+    "model": "Pure Base 500",
+    "motherboardFormFactors": ["ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 369,
+    "maxCpuCoolerHeightMm": 190,
+    "maxPsuLengthMm": 225,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "size": 140,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [240, 280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [240]
+      }
+    ],
+    "panels": {
+      "front": "vented",
+      "top": "vented",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-140",
+        "count": 1
+      },
+      {
+        "position": "rear",
+        "direction": "exhaust",
+        "fanId": "generic-140",
+        "count": 1
+      }
+    ],
+    "priceRub": 7500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "cooler-master-td500-mesh-v2",
+    "brand": "Cooler Master",
+    "model": "TD500 Mesh V2",
+    "motherboardFormFactors": ["E-ATX", "ATX", "mATX", "ITX"],
+    "psuFormFactors": ["ATX"],
+    "maxGpuLengthMm": 410,
+    "maxCpuCoolerHeightMm": 165,
+    "maxPsuLengthMm": 200,
+    "fanMounts": [
+      {
+        "position": "front",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "front",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "top",
+        "size": 120,
+        "count": 3
+      },
+      {
+        "position": "top",
+        "size": 140,
+        "count": 2
+      },
+      {
+        "position": "rear",
+        "size": 120,
+        "count": 1
+      }
+    ],
+    "radiatorMounts": [
+      {
+        "position": "front",
+        "sizes": [280, 360]
+      },
+      {
+        "position": "top",
+        "sizes": [280, 360]
+      }
+    ],
+    "panels": {
+      "front": "mesh",
+      "top": "vented",
+      "rear": "open",
+      "bottom": "filtered-mesh"
+    },
+    "includedFans": [
+      {
+        "position": "front",
+        "direction": "intake",
+        "fanId": "generic-120",
+        "count": 3
+      }
+    ],
+    "priceRub": 8000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

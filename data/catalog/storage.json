@@ -178,5 +178,140 @@
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-12"
     }
+  },
+  {
+    "id": "samsung-990-evo-plus-2tb",
+    "brand": "Samsung",
+    "model": "990 EVO Plus 2 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 2000,
+    "powerW": 5.6,
+    "priceRub": 16000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "samsung-9100-pro-1tb",
+    "brand": "Samsung",
+    "model": "9100 Pro 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 7.5,
+    "priceRub": 18000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "wd-blue-sn580-1tb",
+    "brand": "WD",
+    "model": "Blue SN580 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 4.5,
+    "priceRub": 6500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "wd-black-sn850x-2tb",
+    "brand": "WD",
+    "model": "Black SN850X 2 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 2000,
+    "powerW": 9,
+    "priceRub": 21000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "kingston-fury-renegade-2tb",
+    "brand": "Kingston",
+    "model": "Fury Renegade 2 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 2000,
+    "powerW": 9.9,
+    "priceRub": 19000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "crucial-t500-1tb",
+    "brand": "Crucial",
+    "model": "T500 1 ТБ",
+    "interface": "m2-nvme",
+    "capacityGb": 1000,
+    "powerW": 5.7,
+    "priceRub": 9500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "seagate-ironwolf-4tb",
+    "brand": "Seagate",
+    "model": "IronWolf 4 ТБ (HDD)",
+    "interface": "sata-3.5",
+    "capacityGb": 4000,
+    "powerW": 5.5,
+    "priceRub": 10500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "toshiba-p300-2tb",
+    "brand": "Toshiba",
+    "model": "P300 2 ТБ (HDD)",
+    "interface": "sata-3.5",
+    "capacityGb": 2000,
+    "powerW": 5,
+    "priceRub": 5500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "kingston-a400-960gb",
+    "brand": "Kingston",
+    "model": "A400 960 ГБ",
+    "interface": "sata-2.5",
+    "capacityGb": 960,
+    "powerW": 3.5,
+    "priceRub": 5200,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

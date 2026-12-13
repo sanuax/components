@@ -336,5 +336,173 @@
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-12"
     }
+  },
+  {
+    "id": "corsair-rm1000e-2023",
+    "brand": "Corsair",
+    "model": "RM1000e (2023)",
+    "wattage": 1000,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 4,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 20000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "seasonic-focus-gx-750",
+    "brand": "Seasonic",
+    "model": "Focus GX-750 ATX 3.0",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 13000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "be-quiet-pure-power-12-m-650",
+    "brand": "be quiet!",
+    "model": "Pure Power 12 M 650W",
+    "wattage": 650,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 150,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 10500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "msi-mpg-a850g-pcie5",
+    "brand": "MSI",
+    "model": "MPG A850G PCIE5",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 150,
+    "connectors": {
+      "pcie8pin": 4,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 14000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "deepcool-px850g",
+    "brand": "DeepCool",
+    "model": "PX850G",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 3,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermaltake-toughpower-gf-a3-750",
+    "brand": "Thermaltake",
+    "model": "Toughpower GF A3 750W",
+    "wattage": 750,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 9500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "super-flower-leadex-iii-650",
+    "brand": "Super Flower",
+    "model": "Leadex III Gold 650W",
+    "wattage": 650,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "2.x",
+    "lengthMm": 130,
+    "connectors": {
+      "pcie8pin": 2,
+      "pcie12v2x6": 0
+    },
+    "priceRub": 8500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "cougar-gex-x2-850",
+    "brand": "Cougar",
+    "model": "GEX X2 850",
+    "wattage": 850,
+    "efficiency": "Gold",
+    "formFactor": "ATX",
+    "atxVersion": "3.0",
+    "lengthMm": 140,
+    "connectors": {
+      "pcie8pin": 4,
+      "pcie12v2x6": 1
+    },
+    "priceRub": 11000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]
