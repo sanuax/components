@@ -5,6 +5,7 @@ import { SINGLE_PART_FIELD } from "@/domain/build-helpers";
 import { evaluateCandidates, type CandidateKind, type CandidateResult } from "@/engine";
 import { dict, issueText } from "@/i18n";
 import { partFacts } from "@/i18n/facts";
+import { PartPicture } from "../PartPicture";
 import { useBuildStore } from "@/store/build-store";
 import { groupCandidates } from "./group-candidates";
 import { partLabel } from "./part-label";
@@ -287,6 +288,7 @@ function PartRow({
         selected ? "bg-accent/[0.07]" : "hover:bg-white/[0.03]"
       } ${status === "blocked" && !selected ? "opacity-70" : ""}`}
     >
+      <PartPicture kind={kind} part={part as never} size="sm" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="text-sm font-medium">{partLabel(part)}</span>

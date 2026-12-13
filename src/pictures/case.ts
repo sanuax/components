@@ -1,5 +1,7 @@
 /**
- * Рисунок корпуса: вид сбоку через боковую панель, перёд справа (как в 3D-обзоре).
+ * Рисунок корпуса — два вида рядом:
+ * - сбоку через боковую панель, перёд справа (как в 3D-обзоре): где вентиляторы и куда дуют;
+ * - спереди, как корпус стоит в магазине: сетка или глухая панель, круги вентиляторов за ней.
  *
  * Размер — из того, что в корпус помещается (`caseBox`, общая с 3D функция), поэтому все корпуса
  * в одном масштабе. Видно: где сетка, какие вентиляторы есть в комплекте и куда дуют, где пустые места
@@ -10,8 +12,13 @@ import { BOARD, CASE } from "@/viewer/constants";
 import { caseBox } from "@/viewer/scene";
 import type { Picture, Shape } from "./types";
 
-/** Рамка всех корпусов: влезает самый большой корпус каталога (≈520 × 490 мм) и стрелки у стенок. */
-export const CASE_FRAME = { width: 580, height: 540 } as const;
+/**
+ * Рамка всех корпусов: влезают оба вида самого большого корпуса каталога
+ * (сбоку ≈520 × 490 мм, спереди ≈200 мм в ширину) и стрелки у стенок.
+ */
+export const CASE_FRAME = { width: 800, height: 540 } as const;
+/** Расстояние между видом сбоку и видом спереди. */
+const VIEWS_GAP = 36;
 
 type Wall = "front" | "top" | "rear" | "bottom";
 const WALLS: Wall[] = ["front", "top", "rear", "bottom"];
@@ -26,9 +33,9 @@ const ARROW = 34;
 const DOT_STEP = 14;
 
 export function casePicture(pcCase: PcCase): Picture {
-  const { length, height, biggestBoard } = caseBox(pcCase);
+  const { length, height, width, biggestBoard } = caseBox(pcCase);
   const board = BOARD[biggestBoard];
-  const ox = (CASE_FRAME.width - length) / 2;
+  const ox = (CASE_FRAME.width - (length + VIEWS_GAP + width)) / 2;
   const oy = CASE_FRAME.height - 10 - height;
   const shapes: Shape[] = [];
 
@@ -60,13 +67,62 @@ export function casePicture(pcCase: PcCase): Picture {
   shapes.push(...meshDots(pcCase, ox, oy, length, height));
 
   for (const wall of WALLS) shapes.push(...wallFans(pcCase, wall, ox, oy, length, height));
+  shapes.push(...frontView(pcCase, ox + length + VIEWS_GAP, oy, width, height));
   return { ...CASE_FRAME, shapes };
+}
+
+/**
+ * Вид спереди: панель (сетка — точками, с прорезями — полосками по краям, глухая — гладкая)
+ * и передние вентиляторы кругами — так они видны сквозь сетку у настоящего корпуса.
+ */
+function frontView(pcCase: PcCase, x: number, y: number, width: number, height: number): Shape[] {
+  const out: Shape[] = [{ kind: "rect", x, y, w: width, h: height, r: 8, role: "body" }];
+  for (const fx of [x + 16, x + width - 46]) {
+    out.push({ kind: "rect", x: fx, y: y + height, w: 30, h: 7, r: 2, role: "detail" });
+  }
+  const panel = pcCase.panels.front;
+  if (panel !== undefined && AIRY.includes(panel)) {
+    for (let dy = 14, row = 0; dy < height - 10; dy += DOT_STEP, row++) {
+      for (let dx = 12 + (row % 2) * (DOT_STEP / 2); dx < width - 10; dx += DOT_STEP) {
+        out.push({ kind: "circle", cx: x + dx, cy: y + dy, r: 3, role: "mesh" });
+      }
+    }
+  } else if (panel === "vented") {
+    for (const sx of [x + 8, x + width - 14]) {
+      out.push({ kind: "rect", x: sx, y: y + 20, w: 6, h: height - 40, r: 3, role: "detail" });
+    }
+  }
+
+  const mounts = pcCase.fanMounts.filter((m) => m.position === "front");
+  const best = mounts.reduce<{ size: number; count: number } | undefined>(
+    (acc, m) => (!acc || m.count > acc.count || (m.count === acc.count && m.size > acc.size) ? m : acc),
+    undefined,
+  );
+  const included = pcCase.includedFans.filter((f) => f.position === "front").reduce((n, g) => n + g.count, 0);
+  const slots = Math.max(best?.count ?? 0, included);
+  if (slots === 0) return out;
+  const size = best?.size ?? 120;
+  const span = height - 32;
+  // не влезают по высоте — рисуем помельче, чтобы все места были видны
+  const r = Math.min(size / 2, width / 2 - 10, (span / slots - FAN_GAP) / 2);
+  const step = span / slots;
+  for (let i = 0; i < slots; i++) {
+    const cx = x + width / 2;
+    const cy = y + 16 + step * (i + 0.5);
+    if (i < included) {
+      out.push({ kind: "circle", cx, cy, r, role: "fan" });
+      out.push({ kind: "circle", cx, cy, r: r * 0.3, role: "detail" });
+    } else {
+      out.push({ kind: "circle", cx, cy, r, role: "fan-slot" });
+    }
+  }
+  return out;
 }
 
 /** Точки сетки вдоль стенок с продуваемыми панелями. */
 function meshDots(pcCase: PcCase, ox: number, oy: number, length: number, height: number): Shape[] {
   const out: Shape[] = [];
-  const dot = (cx: number, cy: number) => out.push({ kind: "circle", cx, cy, r: 1.8, role: "mesh" });
+  const dot = (cx: number, cy: number) => out.push({ kind: "circle", cx, cy, r: 3, role: "mesh" });
   const airy = (wall: Wall) => {
     const panel = pcCase.panels[wall];
     return panel !== undefined && AIRY.includes(panel);

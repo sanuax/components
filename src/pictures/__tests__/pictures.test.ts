@@ -4,6 +4,7 @@ import { catalog } from "@/catalog";
 import { PART_KINDS } from "@/domain/schemas";
 import { casePicture } from "../case";
 import { partPicture } from "../index";
+import { photoLink } from "../photo-link";
 import type { Picture, ShapeRole } from "../types";
 
 const byRole = (p: Picture, role: ShapeRole) => p.shapes.filter((s) => s.role === role);
@@ -32,11 +33,23 @@ describe("рисунок корпуса", () => {
       ],
     };
     const p = casePicture(withFans);
-    expect(byRole(p, "fan")).toHaveLength(3);
-    // мест на стенках: спереди 3 (берём самое большое число мест на стенке), сверху 2, сзади 1
-    expect(byRole(p, "fan-slot")).toHaveLength(6 - 3);
+    // Вид сбоку: мест на стенках — спереди 3 (берём самое большое число мест на стенке), сверху 2, сзади 1;
+    // заняты 3. Вид спереди: те же 3 передних места кругами, заняты 2.
+    const side = { fan: 3, slot: 6 - 3 };
+    const front = { fan: 2, slot: 3 - 2 };
+    expect(byRole(p, "fan")).toHaveLength(side.fan + front.fan);
+    expect(byRole(p, "fan-slot")).toHaveLength(side.slot + front.slot);
     expect(byRole(p, "intake")).toHaveLength(2);
     expect(byRole(p, "exhaust")).toHaveLength(1);
+  });
+
+  it("вид спереди: передние вентиляторы — кругами", () => {
+    const withFans = {
+      ...fx.caseMesh,
+      includedFans: [{ position: "front" as const, direction: "intake" as const, fanId: "fan-120", count: 2 }],
+    };
+    const circles = byRole(casePicture(withFans), "fan").filter((s) => s.kind === "circle");
+    expect(circles).toHaveLength(2);
   });
 
   it("вентиляторы на боковой стенке в виде сбоку не рисуем", () => {
@@ -60,6 +73,22 @@ const bodies = (p: Picture) =>
     { kind: "rect" }
   >[];
 
+/** Все фигуры — внутри рамки рисунка. */
+function expectInside(p: Picture, label = "") {
+  for (const s of p.shapes) {
+    const [x0, y0, x1, y1] =
+      s.kind === "rect"
+        ? [s.x, s.y, s.x + s.w, s.y + s.h]
+        : s.kind === "circle"
+          ? [s.cx - s.r, s.cy - s.r, s.cx + s.r, s.cy + s.r]
+          : [Math.min(s.x1, s.x2), Math.min(s.y1, s.y2), Math.max(s.x1, s.x2), Math.max(s.y1, s.y2)];
+    expect(x0, label).toBeGreaterThanOrEqual(0);
+    expect(y0, label).toBeGreaterThanOrEqual(0);
+    expect(x1, label).toBeLessThanOrEqual(p.width);
+    expect(y1, label).toBeLessThanOrEqual(p.height);
+  }
+}
+
 describe("рисунки остальных деталей", () => {
   it("память выше — планки выше; планок столько, сколько в комплекте", () => {
     const low = partPicture("ram", { ...fx.ramDdr5, heightMm: 32 });
@@ -76,19 +105,7 @@ describe("рисунки остальных деталей", () => {
   });
 
   it("очень длинная видеокарта не вылезает за рамку", () => {
-    const p = partPicture("gpu", { ...fx.gpuMid, lengthMm: 400, slots: 4 });
-    for (const s of p.shapes) {
-      const [x0, y0, x1, y1] =
-        s.kind === "rect"
-          ? [s.x, s.y, s.x + s.w, s.y + s.h]
-          : s.kind === "circle"
-            ? [s.cx - s.r, s.cy - s.r, s.cx + s.r, s.cy + s.r]
-            : [Math.min(s.x1, s.x2), Math.min(s.y1, s.y2), Math.max(s.x1, s.x2), Math.max(s.y1, s.y2)];
-      expect(x0).toBeGreaterThanOrEqual(0);
-      expect(y0).toBeGreaterThanOrEqual(0);
-      expect(x1).toBeLessThanOrEqual(p.width);
-      expect(y1).toBeLessThanOrEqual(p.height);
-    }
+    expectInside(partPicture("gpu", { ...fx.gpuMid, lengthMm: 400, slots: 4 }));
   });
 
   it("у каждой детали настоящего каталога рисунок не пустой, все числа конечны", () => {
@@ -102,7 +119,22 @@ describe("рисунки остальных деталей", () => {
           ...p.shapes.flatMap((s) => Object.values(s).filter((v) => typeof v === "number")),
         ];
         expect(nums.every(Number.isFinite), `${kind} ${part.id}`).toBe(true);
+        expectInside(p, `${kind} ${part.id}`);
       }
     }
+  });
+});
+
+describe("ссылка на настоящие фото", () => {
+  it("без ссылки производителя — поиск картинок, название закодировано", () => {
+    const link = photoLink({ brand: "be quiet!", model: "Pure Base 500DX", meta: { sources: [] } });
+    expect(link.official).toBe(false);
+    expect(link.href).toContain("be%20quiet!%20Pure%20Base%20500DX");
+    expect(link.href.startsWith("https://yandex.ru/images/search?text=")).toBe(true);
+  });
+
+  it("есть ссылка производителя — ведём на неё", () => {
+    const link = photoLink({ brand: "T", model: "M", meta: { sources: ["https://x.example/p"] } });
+    expect(link).toEqual({ href: "https://x.example/p", official: true });
   });
 });
