@@ -121,6 +121,35 @@ function largestBoard(pcCase: PcCase | undefined) {
   return BOARD_ORDER.find((f) => supported.includes(f)) ?? "ATX";
 }
 
+/**
+ * Габариты корпуса (мм): у корпусов в каталоге нет внешних размеров, поэтому выводим их из того,
+ * что в корпус помещается: самая большая плата, самая длинная видеокарта, самый высокий кулер.
+ * Этой же функцией пользуются рисунки деталей (src/pictures), чтобы корпус выглядел так же, как в 3D.
+ */
+export function caseBox(
+  pcCase: PcCase | undefined,
+  opts: { gpuThicknessMm?: number; board?: (typeof BOARD)[keyof typeof BOARD]; psuWidthMm?: number } = {},
+) {
+  const { gpuThicknessMm = 0, psuWidthMm = PSU.ATX.widthMm } = opts;
+  const maxGpu = pcCase?.maxGpuLengthMm ?? CASE.defaultMaxGpuLengthMm;
+  const maxCooler = pcCase?.maxCpuCoolerHeightMm ?? CASE.defaultMaxCoolerHeightMm;
+  const biggest = BOARD[largestBoard(pcCase)];
+  const board = opts.board ?? biggest;
+  const length = Math.max(CASE.rearGapMm + maxGpu + CASE.frontZoneMm, biggest.depthMm + CASE.boardFrontZoneMm);
+  // Высота: плата + отсек блока питания; видеокарта в самом нижнем положении не должна упираться в «кожух».
+  const heightForBoard = biggest.heightMm + CASE.shroudTopMm + CASE.topGapMm;
+  const heightForGpu = CASE.shroudTopMm + 8 + gpuThicknessMm + board.pcieV + CASE.topGapMm;
+  const height = Math.max(heightForBoard, heightForGpu);
+  const z0 = PARTS.boardTopZMm;
+  const width = Math.max(
+    z0 + maxCooler + CASE.glassGapMm,
+    z0 + PARTS.gpuBaseZMm + PARTS.gpuHeightMm + CASE.glassGapMm,
+    psuWidthMm + 20,
+    CASE.minWidthMm,
+  );
+  return { length, height, width, biggestBoard: largestBoard(pcCase) };
+}
+
 /** Как воздушный кулер выглядит: башен 1 или 2, вентиляторов по числу башен, размер вентилятора. */
 export function airCoolerShape(heightMm: number) {
   const towers = heightMm >= PARTS.cooler.dualTowerFromMm ? 2 : 1;
@@ -161,21 +190,14 @@ export function buildScene(build: Build, catalog: Catalog, statuses: PartStatuse
   // --- Корпус -------------------------------------------------------------
   const maxGpu = pcCase?.maxGpuLengthMm ?? CASE.defaultMaxGpuLengthMm;
   const maxCooler = pcCase?.maxCpuCoolerHeightMm ?? CASE.defaultMaxCoolerHeightMm;
-  const biggest = BOARD[largestBoard(pcCase)];
   const x0 = CASE.rearGapMm;
-  const length = Math.max(x0 + maxGpu + CASE.frontZoneMm, biggest.depthMm + CASE.boardFrontZoneMm);
-  // Высота: плата + отсек блока питания; видеокарта в самом нижнем положении не должна упираться в «кожух».
-  const heightForBoard = biggest.heightMm + CASE.shroudTopMm + CASE.topGapMm;
-  const heightForGpu = CASE.shroudTopMm + 8 + gpuThickness + board.pcieV + CASE.topGapMm;
-  const height = Math.max(heightForBoard, heightForGpu);
   const psuSpec = psu ? PSU[psu.formFactor] : PSU.ATX;
   const psuLength = psu ? (psu.lengthMm ?? psuSpec.defaultLengthMm) : psuSpec.defaultLengthMm;
-  const width = Math.max(
-    z0 + maxCooler + CASE.glassGapMm,
-    z0 + PARTS.gpuBaseZMm + PARTS.gpuHeightMm + CASE.glassGapMm,
-    psuSpec.widthMm + 20,
-    CASE.minWidthMm,
-  );
+  const { length, height, width } = caseBox(pcCase, {
+    gpuThicknessMm: gpuThickness,
+    board,
+    psuWidthMm: psuSpec.widthMm,
+  });
 
   items.push({
     key: "shell",
