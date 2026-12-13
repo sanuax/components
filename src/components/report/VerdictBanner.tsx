@@ -31,7 +31,7 @@ export function VerdictBanner({
   const counts: Record<Severity, number> = { error: 0, warning: 0, info: 0 };
   for (const issue of visibleIssues(report.issues)) counts[issue.severity]++;
   return (
-    <div className={`rounded-xl border px-5 py-4 ${VERDICT_STYLE[report.verdict]}`} role="status">
+    <div id="verdict" className={`rounded-xl border px-5 py-4 ${VERDICT_STYLE[report.verdict]}`} role="status">
       <div className="text-base font-semibold">{verdictText(report, progress)}</div>
       {incomplete && (
         <p className="mt-2 text-sm text-muted">

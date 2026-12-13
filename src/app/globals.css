@@ -159,3 +159,49 @@ html:has(.sheet[open]) {
 .press:active {
   transform: scale(0.97);
 }
+
+/*
+ * Строка детали в панели выбора. На телефоне всё узкое, поэтому характеристики и цена с кнопкой
+ * занимают отдельные строки во всю ширину — иначе они сжимают название в столбик из трёх букв.
+ * На компьютере — как раньше: картинка слева, справа цена и кнопка.
+ */
+.part-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "pic name"
+    "facts facts"
+    "action action";
+  gap: 0.5rem 0.75rem;
+  align-items: start;
+}
+.part-row-pic {
+  grid-area: pic;
+}
+.part-row-name {
+  grid-area: name;
+}
+.part-row-facts {
+  grid-area: facts;
+}
+.part-row-action {
+  grid-area: action;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+@media (min-width: 40rem) {
+  .part-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "pic name action"
+      "pic facts action";
+  }
+  .part-row-action {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    align-self: stretch;
+  }
+}

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { catalog } from "@/catalog";
 import { buildCost } from "@/domain/build-price";
 import { buildProgress, hasUnverifiedParts, type StepId } from "@/domain/steps";
@@ -13,14 +13,12 @@ import { IssueList } from "./report/IssueList";
 import { MobileBar } from "./report/MobileBar";
 import { TotalPrice } from "./report/TotalPrice";
 import { VerdictBanner } from "./report/VerdictBanner";
-import { Button } from "./ui";
 import { PcViewer } from "./viewer/PcViewer";
 import { Wizard, type SheetState } from "./wizard/Wizard";
 
 /** Главный экран: слева мастер по шагам, справа — итог светофором; пересчитывается на каждое изменение. */
 export function BuildPage() {
   const build = useBuildStore((s) => s.build);
-  const { reset } = useBuildStore.getState();
   const hydrated = useHydrateBuild();
 
   const report = useMemo(() => analyzeBuild(build, catalog), [build]);
@@ -42,18 +40,16 @@ export function BuildPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 pb-24 sm:px-6 lg:py-12 lg:pb-12">
-      <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
+      <header className="mb-8 flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3.5">
           <BrandMark className="size-12 shrink-0 rounded-[22.5%] shadow-lg shadow-accent/15 sm:size-14" />
-          <div>
+          <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-muted">{dict.app.brand}</p>
             <h1 className="mt-0.5 text-2xl font-semibold tracking-tight sm:text-3xl">{dict.app.title}</h1>
             <p className="mt-1 text-sm text-muted">{dict.app.subtitle}</p>
           </div>
         </div>
-        <Button variant="danger" onClick={reset}>
-          {dict.app.reset}
-        </Button>
+        <ResetButton />
       </header>
 
       {/* id="main" — цель ссылки «Перейти к содержимому» в layout. tabIndex нужен, чтобы фокус реально переехал. */}
@@ -80,6 +76,96 @@ export function BuildPage() {
         </div>
       </main>
       <MobileBar report={report} progress={progress} />
+    </div>
+  );
+}
+
+/** Кнопка очистки: иконка, а не красная ссылка, и подтверждение — действие стирает всю сборку. */
+function ResetButton() {
+  const build = useBuildStore((s) => s.build);
+  const reset = useBuildStore((s) => s.reset);
+  const [asking, setAsking] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const empty =
+    !build.cpuId &&
+    !build.motherboardId &&
+    !build.ramId &&
+    !build.gpuId &&
+    !build.psuId &&
+    !build.caseId &&
+    !build.coolerId &&
+    build.storage.length === 0;
+
+  // Клик мимо или Escape закрывают вопрос — как у обычного маленького окна.
+  useEffect(() => {
+    if (!asking) return;
+    const onDown = (e: MouseEvent) => {
+      if (!box.current?.contains(e.target as Node)) setAsking(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAsking(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [asking]);
+
+  return (
+    <div ref={box} className="relative shrink-0">
+      <button
+        type="button"
+        aria-label={dict.app.reset}
+        title={dict.app.reset}
+        disabled={empty}
+        aria-haspopup="dialog"
+        aria-expanded={asking}
+        onClick={() => setAsking(true)}
+        className="press flex size-10 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-bad/40 hover:text-bad focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-40"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+          <path
+            d="M4 7h16M9.5 7V5h5v2M6.5 7l.8 12.1a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9L17.5 7"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path d="M10 11v6M14 11v6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+        </svg>
+      </button>
+      {asking && (
+        <div
+          role="dialog"
+          aria-label={dict.app.reset}
+          className="absolute top-full right-0 z-20 mt-2 w-60 rounded-xl border border-line bg-panel p-3 text-left shadow-2xl shadow-black/50"
+        >
+          <p className="text-sm leading-snug text-fg">{dict.app.resetAsk}</p>
+          <div className="mt-3 flex justify-end gap-2">
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setAsking(false)}
+              className="rounded-lg px-3 py-1.5 text-xs text-muted hover:bg-white/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              {dict.app.resetNo}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                reset();
+                setAsking(false);
+              }}
+              className="rounded-lg bg-bad/15 px-3 py-1.5 text-xs font-medium text-bad hover:bg-bad/25 focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              {dict.app.resetYes}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

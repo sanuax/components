@@ -284,17 +284,20 @@ function PartRow({
         if ((e.target as HTMLElement).closest("button, a, [popover]")) return;
         if (!selected || storage) onChoose();
       }}
-      className={`flex cursor-pointer gap-3 px-4 py-3 transition-colors duration-150 active:bg-white/[0.06] ${
+      className={`part-row cursor-pointer px-4 py-3 transition-colors duration-150 active:bg-white/[0.06] ${
         selected ? "bg-accent/[0.07]" : "hover:bg-white/[0.03]"
       } ${status === "blocked" && !selected ? "opacity-70" : ""}`}
     >
-      <PartPicture kind={kind} part={part as never} size="sm" />
-      <div className="min-w-0 flex-1">
+      <span className="part-row-pic">
+        <PartPicture kind={kind} part={part as never} size="sm" />
+      </span>
+      <div className="part-row-name min-w-0">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-sm font-medium">{partLabel(part)}</span>
+          {/* Название — не больше двух строк: дальше оно съедает весь экран на телефоне. */}
+          <span className="line-clamp-2 min-w-0 text-sm font-medium">{partLabel(part)}</span>
           {status !== "ok" && (
             <span
-              className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
+              className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap ${
                 status === "blocked" ? "bg-bad/15 text-bad" : "bg-warn/15 text-warn"
               }`}
             >
@@ -302,10 +305,17 @@ function PartRow({
             </span>
           )}
         </div>
-        <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted">
-          {facts.map((fact) => (
-            <span key={fact}>
+      </div>
+      <div className="part-row-facts">
+        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-muted">
+          {facts.map((fact, i) => (
+            <span key={fact} className="inline-flex items-center gap-1.5">
               <RichText text={fact} />
+              {i < facts.length - 1 && (
+                <span aria-hidden className="text-line-strong">
+                  ·
+                </span>
+              )}
             </span>
           ))}
         </p>
@@ -319,7 +329,8 @@ function PartRow({
           </ul>
         )}
       </div>
-      <div className="flex shrink-0 flex-col items-end justify-between gap-2">
+      {/* На телефоне цена и кнопка — отдельной строкой во всю ширину: иначе они сжимают название. */}
+      <div className="part-row-action">
         {part.priceRub !== undefined && (
           <span className="text-xs text-muted tabular-nums">{formatPriceRub(part.priceRub)}</span>
         )}
