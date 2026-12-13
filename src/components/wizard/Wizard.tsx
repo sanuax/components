@@ -105,15 +105,18 @@ export function Wizard({
                     number={index + 1}
                     label={warn ? dict.wizard.stepWarn : done ? dict.wizard.stepDone : dict.wizard.stepTodo}
                   />
-                  <span className="shrink-0 text-sm font-semibold">{dict.steps[id].title}</span>
-                  <span className="ml-auto min-w-0 truncate text-right text-xs text-muted">
-                    {part
-                      ? partLabel(part)
-                      : storageCount > 0
-                        ? dict.wizard.storageCount(storageCount)
-                        : state === "skippable"
-                          ? dict.wizard.stepSkip
-                          : ""}
+                  {/* На телефоне название детали уходит на вторую строку целиком — обрезать его некуда. */}
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                    <span className="shrink-0 text-sm font-semibold">{dict.steps[id].title}</span>
+                    <span className="min-w-0 text-xs text-muted sm:ml-auto sm:truncate sm:text-right">
+                      {part
+                        ? partLabel(part)
+                        : storageCount > 0
+                          ? dict.wizard.storageCount(storageCount)
+                          : state === "skippable"
+                            ? dict.wizard.stepSkip
+                            : ""}
+                    </span>
                   </span>
                   {part?.priceRub !== undefined && (
                     <span className="hidden shrink-0 text-xs text-muted tabular-nums sm:inline">

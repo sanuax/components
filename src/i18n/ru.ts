@@ -363,6 +363,9 @@ export const ru = {
     title: "Сборка ПК",
     subtitle: "Проверка совместимости, блока питания и продува корпуса",
     reset: "Очистить сборку",
+    resetAsk: "Очистить сборку? Выбранные детали удалятся.",
+    resetYes: "Очистить",
+    resetNo: "Отмена",
     skip: "Перейти к содержимому",
   },
   notFound: {
@@ -382,7 +385,8 @@ export const ru = {
     storage: "Накопители",
   } satisfies Record<PartKind, string>,
   wizard: {
-    candidate: { ok: "Подходит", warn: "Подойдёт, но…", blocked: "Не подходит", selected: "Выбрано" },
+    // Короткая плашка: длинный текст не помещается в узкую строку и рвётся на две.
+    candidate: { ok: "Подходит", warn: "С оговоркой", blocked: "Не подходит", selected: "Выбрано" },
     choose: "Выбрать",
     add: "Добавить",
     qtyLess: "Меньше",
