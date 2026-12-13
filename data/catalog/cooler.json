@@ -286,5 +286,158 @@
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-12"
     }
+  },
+  {
+    "id": "noctua-nh-u12s-redux",
+    "brand": "Noctua",
+    "model": "NH-U12S redux",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 158,
+    "ramClearanceMm": 45,
+    "priceRub": 7500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "be-quiet-pure-rock-2",
+    "brand": "be quiet!",
+    "model": "Pure Rock 2",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 155,
+    "ramClearanceMm": 42,
+    "tdpRatingW": 150,
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "deepcool-ak500",
+    "brand": "DeepCool",
+    "model": "AK500",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 158,
+    "ramClearanceMm": 43,
+    "tdpRatingW": 240,
+    "priceRub": 4500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermalright-peerless-assassin-120",
+    "brand": "Thermalright",
+    "model": "Peerless Assassin 120",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 157,
+    "tdpRatingW": 245,
+    "priceRub": 4000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "arctic-liquid-freezer-iii-280",
+    "brand": "Arctic",
+    "model": "Liquid Freezer III 280",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 280,
+    "fanSizeMm": 140,
+    "fanCount": 2,
+    "fanAirflowCfm": 69,
+    "priceRub": 12000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "deepcool-lt720",
+    "brand": "DeepCool",
+    "model": "LT720",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 360,
+    "tdpRatingW": 300,
+    "fanSizeMm": 120,
+    "fanCount": 3,
+    "fanAirflowCfm": 85.85,
+    "priceRub": 10500,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "lian-li-galahad-ii-trinity-240",
+    "brand": "Lian Li",
+    "model": "Galahad II Trinity 240",
+    "type": "aio",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "radiatorSizeMm": 240,
+    "fanSizeMm": 120,
+    "fanCount": 2,
+    "fanAirflowCfm": 79.9,
+    "priceRub": 10000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "id-cooling-frozn-a620",
+    "brand": "ID-Cooling",
+    "model": "Frozn A620",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 157,
+    "tdpRatingW": 265,
+    "priceRub": 5000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "thermalright-axp90-x47",
+    "brand": "Thermalright",
+    "model": "AXP90-X47",
+    "type": "air",
+    "sockets": ["AM4", "AM5", "LGA1700", "LGA1851"],
+    "heightMm": 47,
+    "tdpRatingW": 95,
+    "priceRub": 3000,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Популярная модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя.",
+      "updatedAt": "2026-12-13"
+    }
   }
 ]

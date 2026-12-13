@@ -2,6 +2,7 @@
 import type { CandidateKind, CandidateResult } from "@/engine";
 import { dict, issueText } from "@/i18n";
 import { partFacts } from "@/i18n/facts";
+import { PartPicture, PhotoLink } from "../PartPicture";
 import { partLabel } from "./part-label";
 import { formatPriceRub } from "./price";
 import { RichText } from "./RichText";
@@ -51,6 +52,13 @@ export function CandidateCard({
           )}
         </div>
       </div>
+      <figure className="mt-3 flex flex-col items-start gap-1.5">
+        <PartPicture kind={kind} part={part as never} size="md" />
+        <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+          <span>{dict.pictures.caption}</span>
+          <PhotoLink part={part} />
+        </figcaption>
+      </figure>
       <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
         {facts.map((fact) => (
           <span key={fact}>
