@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import * as fx from "@/engine/__tests__/fixtures";
+import { catalog } from "@/catalog";
+import { PART_KINDS } from "@/domain/schemas";
 import { casePicture } from "../case";
+import { partPicture } from "../index";
 import type { Picture, ShapeRole } from "../types";
 
 const byRole = (p: Picture, role: ShapeRole) => p.shapes.filter((s) => s.role === role);
@@ -48,5 +51,58 @@ describe("рисунок корпуса", () => {
     expect(byRole(casePicture(fx.caseMesh), "mesh").length).toBeGreaterThan(0);
     const solid = { ...fx.caseMesh, panels: { front: "restricted" as const, top: "restricted" as const } };
     expect(byRole(casePicture(solid), "mesh")).toHaveLength(0);
+  });
+});
+
+const bodies = (p: Picture) =>
+  p.shapes.filter((s) => s.role === "body" && s.kind === "rect") as Extract<
+    Picture["shapes"][number],
+    { kind: "rect" }
+  >[];
+
+describe("рисунки остальных деталей", () => {
+  it("память выше — планки выше; планок столько, сколько в комплекте", () => {
+    const low = partPicture("ram", { ...fx.ramDdr5, heightMm: 32 });
+    const tall = partPicture("ram", { ...fx.ramDdr5, heightMm: 44 });
+    expect(bodies(tall)[0].h).toBeGreaterThan(bodies(low)[0].h);
+    expect(bodies(low)).toHaveLength(fx.ramDdr5.modules);
+  });
+
+  it("видеокарта длиннее и толще — рисунок больше", () => {
+    const short = bodies(partPicture("gpu", { ...fx.gpuMid, lengthMm: 240, slots: 2 }))[0];
+    const long = bodies(partPicture("gpu", { ...fx.gpuMid, lengthMm: 300, slots: 3 }))[0];
+    expect(long.w).toBeGreaterThan(short.w);
+    expect(long.h).toBeGreaterThan(short.h);
+  });
+
+  it("очень длинная видеокарта не вылезает за рамку", () => {
+    const p = partPicture("gpu", { ...fx.gpuMid, lengthMm: 400, slots: 4 });
+    for (const s of p.shapes) {
+      const [x0, y0, x1, y1] =
+        s.kind === "rect"
+          ? [s.x, s.y, s.x + s.w, s.y + s.h]
+          : s.kind === "circle"
+            ? [s.cx - s.r, s.cy - s.r, s.cx + s.r, s.cy + s.r]
+            : [Math.min(s.x1, s.x2), Math.min(s.y1, s.y2), Math.max(s.x1, s.x2), Math.max(s.y1, s.y2)];
+      expect(x0).toBeGreaterThanOrEqual(0);
+      expect(y0).toBeGreaterThanOrEqual(0);
+      expect(x1).toBeLessThanOrEqual(p.width);
+      expect(y1).toBeLessThanOrEqual(p.height);
+    }
+  });
+
+  it("у каждой детали настоящего каталога рисунок не пустой, все числа конечны", () => {
+    for (const kind of PART_KINDS) {
+      for (const part of catalog.list(kind)) {
+        const p = partPicture(kind, part);
+        expect(p.shapes.length, `${kind} ${part.id}`).toBeGreaterThan(0);
+        const nums = [
+          p.width,
+          p.height,
+          ...p.shapes.flatMap((s) => Object.values(s).filter((v) => typeof v === "number")),
+        ];
+        expect(nums.every(Number.isFinite), `${kind} ${part.id}`).toBe(true);
+      }
+    }
   });
 });
