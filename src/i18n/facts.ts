@@ -46,9 +46,15 @@ const FACTS: { [K in PartKind]: FactFn<K> } = {
     `[[max-power|Потребляет]] до ${g.tbpW} Вт`,
     `[[gpu-length|Длина]] ${g.lengthMm} мм`,
     `[[gpu-thickness|Толщина]] ${String(g.slots).replace(".", ",")} ${Number.isInteger(g.slots) ? plural(g.slots, "слот", "слота", "слотов") : "слота"}`,
-    `[[gpu-power-connector|Питание]]: ${g.powerConnectors
-      .map((c) => (c.type === "12v-2x6" ? `${c.count} × новый 12-контактный` : `${c.count} × 8 контактов`))
-      .join(" + ")}`,
+    g.powerConnectors.length === 0
+      ? `[[gpu-power-connector|Питание]]: без дополнительного кабеля`
+      : `[[gpu-power-connector|Питание]]: ${g.powerConnectors
+          .map((c) =>
+            c.type === "12v-2x6"
+              ? `${c.count} × новый 12-контактный`
+              : `${c.count} × ${c.type === "6pin" ? "6" : "8"} контактов`,
+          )
+          .join(" + ")}`,
   ],
   psu: (p) => [
     `[[psu-power|Мощность]] ${p.wattage} Вт`,
