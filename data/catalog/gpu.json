@@ -489,9 +489,743 @@
     }
   },
   {
+    "id": "nvidia-rtx-5060-ti-16gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 5060 Ti (16 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 5060 Ti",
+    "tbpW": 180,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 55000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-5060-ti-8gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 5060 Ti (8 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 5060 Ti",
+    "tbpW": 180,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 45000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-5060",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 5060",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 5060",
+    "tbpW": 145,
+    "lengthMm": 242,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 38000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4080",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4080",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4080",
+    "tbpW": 320,
+    "lengthMm": 304,
+    "slots": 3,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "priceRub": 95000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4070-ti-super",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4070 Ti Super",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4070 Ti Super",
+    "tbpW": 285,
+    "lengthMm": 305,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 700,
+    "coolerType": "open-air",
+    "priceRub": 80000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4070-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4070 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4070 Ti",
+    "tbpW": 285,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "12v-2x6",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 700,
+    "coolerType": "open-air",
+    "priceRub": 70000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-4060-ti-16gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4060 Ti (16 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 4060 Ti",
+    "tbpW": 165,
+    "lengthMm": 244,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 47000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3090-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3090 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3090 Ti",
+    "tbpW": 450,
+    "lengthMm": 313,
+    "slots": 3,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 3
+      }
+    ],
+    "recommendedPsuW": 850,
+    "coolerType": "open-air",
+    "priceRub": 78000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3090",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3090",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3090",
+    "tbpW": 350,
+    "lengthMm": 313,
+    "slots": 3,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 850,
+    "coolerType": "open-air",
+    "priceRub": 65000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3080-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3080 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3080 Ti",
+    "tbpW": 350,
+    "lengthMm": 285,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "priceRub": 55000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3080-12gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3080 (12 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3080",
+    "tbpW": 350,
+    "lengthMm": 285,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "priceRub": 48000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3080",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3080",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3080",
+    "tbpW": 320,
+    "lengthMm": 285,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "priceRub": 45000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3070-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3070 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3070 Ti",
+    "tbpW": 290,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 700,
+    "coolerType": "open-air",
+    "priceRub": 40000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-3050-6gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3050 (6 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 3050",
+    "tbpW": 70,
+    "lengthMm": 168,
+    "slots": 2,
+    "powerConnectors": [],
+    "recommendedPsuW": 300,
+    "coolerType": "open-air",
+    "priceRub": 15000,
+    "gamingTier": 1,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-2080-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2080 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 2080 Ti",
+    "tbpW": 250,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 40000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-2080-super",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2080 Super",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 2080 Super",
+    "tbpW": 250,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 32000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-2080",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2080",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 2080",
+    "tbpW": 215,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 28000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-2070-super",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2070 Super",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 2070 Super",
+    "tbpW": 215,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 25000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-2070",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2070",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 2070",
+    "tbpW": 175,
+    "lengthMm": 229,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 22000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-rtx-2060-super",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 2060 Super",
+    "vendor": "nvidia",
+    "chip": "GeForce RTX 2060 Super",
+    "tbpW": 175,
+    "lengthMm": 229,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 20000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1660-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1660 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1660 Ti",
+    "tbpW": 120,
+    "lengthMm": 229,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 13000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1660",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1660",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1660",
+    "tbpW": 120,
+    "lengthMm": 229,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 12000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1650-super",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1650 Super",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1650 Super",
+    "tbpW": 100,
+    "lengthMm": 229,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 350,
+    "coolerType": "open-air",
+    "priceRub": 11000,
+    "gamingTier": 1,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1080-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1080 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1080 Ti",
+    "tbpW": 250,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 16000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1080",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1080",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1080",
+    "tbpW": 180,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 500,
+    "coolerType": "open-air",
+    "priceRub": 13000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1070",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1070",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1070",
+    "tbpW": 150,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 500,
+    "coolerType": "open-air",
+    "priceRub": 11000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1060-6gb",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1060 (6 ГБ)",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1060",
+    "tbpW": 120,
+    "lengthMm": 250,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 400,
+    "coolerType": "open-air",
+    "priceRub": 8000,
+    "gamingTier": 1,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "nvidia-gtx-1050-ti",
+    "brand": "NVIDIA",
+    "model": "GeForce GTX 1050 Ti",
+    "vendor": "nvidia",
+    "chip": "GeForce GTX 1050 Ti",
+    "tbpW": 75,
+    "lengthMm": 145,
+    "slots": 2,
+    "powerConnectors": [],
+    "recommendedPsuW": 300,
+    "coolerType": "open-air",
+    "priceRub": 7000,
+    "gamingTier": 1,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
     "id": "amd-radeon-rx-7600",
     "brand": "AMD",
-    "model": "Radeon RX 7600 (референс)",
+    "model": "Radeon RX 7600",
     "vendor": "amd",
     "chip": "Radeon RX 7600",
     "tbpW": 165,
@@ -569,7 +1303,7 @@
   {
     "id": "amd-radeon-rx-6600",
     "brand": "AMD",
-    "model": "Radeon RX 6600 (референс)",
+    "model": "Radeon RX 6600",
     "vendor": "amd",
     "chip": "Radeon RX 6600",
     "tbpW": 132,
@@ -647,7 +1381,7 @@
   {
     "id": "amd-radeon-rx-6500-xt",
     "brand": "AMD",
-    "model": "Radeon RX 6500 XT (референс)",
+    "model": "Radeon RX 6500 XT",
     "vendor": "amd",
     "chip": "Radeon RX 6500 XT",
     "tbpW": 107,
@@ -668,6 +1402,541 @@
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя.",
       "updatedAt": "2026-12-12"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-9070",
+    "brand": "AMD",
+    "model": "Radeon RX 9070",
+    "vendor": "amd",
+    "chip": "Radeon RX 9070",
+    "tbpW": 220,
+    "lengthMm": 267,
+    "slots": 2.5,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 60000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-9060-xt-8gb",
+    "brand": "AMD",
+    "model": "Radeon RX 9060 XT (8 ГБ)",
+    "vendor": "amd",
+    "chip": "Radeon RX 9060 XT",
+    "tbpW": 160,
+    "lengthMm": 240,
+    "slots": 2.3,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 34000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-7900-xtx",
+    "brand": "AMD",
+    "model": "Radeon RX 7900 XTX",
+    "vendor": "amd",
+    "chip": "Radeon RX 7900 XTX",
+    "tbpW": 355,
+    "lengthMm": 287,
+    "slots": 2.5,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 800,
+    "coolerType": "open-air",
+    "priceRub": 85000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-7900-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 7900 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 7900 XT",
+    "tbpW": 315,
+    "lengthMm": 276,
+    "slots": 2.5,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "priceRub": 70000,
+    "gamingTier": 5,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-7900-gre",
+    "brand": "AMD",
+    "model": "Radeon RX 7900 GRE",
+    "vendor": "amd",
+    "chip": "Radeon RX 7900 GRE",
+    "tbpW": 260,
+    "lengthMm": 276,
+    "slots": 2.5,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 700,
+    "coolerType": "open-air",
+    "priceRub": 58000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-7600-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 7600 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 7600 XT",
+    "tbpW": 190,
+    "lengthMm": 204,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 550,
+    "coolerType": "open-air",
+    "priceRub": 32000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6950-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6950 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 6950 XT",
+    "tbpW": 335,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 850,
+    "coolerType": "open-air",
+    "priceRub": 62000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6900-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6900 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 6900 XT",
+    "tbpW": 300,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 850,
+    "coolerType": "open-air",
+    "priceRub": 55000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6800-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6800 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 6800 XT",
+    "tbpW": 300,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 750,
+    "coolerType": "open-air",
+    "priceRub": 45000,
+    "gamingTier": 4,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6800",
+    "brand": "AMD",
+    "model": "Radeon RX 6800",
+    "vendor": "amd",
+    "chip": "Radeon RX 6800",
+    "tbpW": 250,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 2
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 38000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6750-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6750 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 6750 XT",
+    "tbpW": 250,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 33000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6700-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6700 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 6700 XT",
+    "tbpW": 230,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 650,
+    "coolerType": "open-air",
+    "priceRub": 30000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6700",
+    "brand": "AMD",
+    "model": "Radeon RX 6700",
+    "vendor": "amd",
+    "chip": "Radeon RX 6700",
+    "tbpW": 175,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 26000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6650-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6650 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 6650 XT",
+    "tbpW": 180,
+    "lengthMm": 204,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 500,
+    "coolerType": "open-air",
+    "priceRub": 22000,
+    "gamingTier": 3,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6600-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6600 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 6600 XT",
+    "tbpW": 160,
+    "lengthMm": 204,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 500,
+    "coolerType": "open-air",
+    "priceRub": 19000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-6400",
+    "brand": "AMD",
+    "model": "Radeon RX 6400",
+    "vendor": "amd",
+    "chip": "Radeon RX 6400",
+    "tbpW": 53,
+    "lengthMm": 163,
+    "slots": 2,
+    "powerConnectors": [],
+    "recommendedPsuW": 350,
+    "coolerType": "open-air",
+    "priceRub": 9000,
+    "gamingTier": 1,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-5700-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 5700 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 5700 XT",
+    "tbpW": 225,
+    "lengthMm": 272,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 18000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-5700",
+    "brand": "AMD",
+    "model": "Radeon RX 5700",
+    "vendor": "amd",
+    "chip": "Radeon RX 5700",
+    "tbpW": 180,
+    "lengthMm": 267,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      },
+      {
+        "type": "6pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 600,
+    "coolerType": "open-air",
+    "priceRub": 16000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-5600-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 5600 XT",
+    "vendor": "amd",
+    "chip": "Radeon RX 5600 XT",
+    "tbpW": 150,
+    "lengthMm": 254,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 500,
+    "coolerType": "open-air",
+    "priceRub": 14000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
+    }
+  },
+  {
+    "id": "amd-radeon-rx-5500-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 5500 XT (8 ГБ)",
+    "vendor": "amd",
+    "chip": "Radeon RX 5500 XT",
+    "tbpW": 130,
+    "lengthMm": 180,
+    "slots": 2,
+    "powerConnectors": [
+      {
+        "type": "8pin",
+        "count": 1
+      }
+    ],
+    "recommendedPsuW": 450,
+    "coolerType": "open-air",
+    "priceRub": 12000,
+    "gamingTier": 2,
+    "meta": {
+      "verified": false,
+      "sources": [],
+      "notes": "Добавлено 13.12.2026: спецификация базовой версии, вбито по памяти. Длину и толщину сверить с конкретной картой.",
+      "updatedAt": "2026-12-13"
     }
   },
   {
