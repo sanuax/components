@@ -90,6 +90,15 @@ docs/                  как считаем продув и питание, а�
 4. Файл `opencode.json` в корне подключает к OpenCode правила из `CLAUDE.md` (он сам читает только `AGENTS.md`, а там лишь заметка про Next.js).
 5. Работать в своей ветке (`git switch -c feature/что-делаем`), перед пушем — `npm run check`, в `main` — через Pull Request: пуш в `main` сразу перевыкладывает сайт.
 
+## Авторы
+
+|                                                                                                    | Кто                                               | Что делает                            |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------- |
+| [<img src="https://github.com/sanuax.png" width="48" alt="">](https://github.com/sanuax)           | [**sanuax**](https://github.com/sanuax)           | автор проекта, работает с Claude Code |
+| [<img src="https://github.com/GANDON32208.png" width="48" alt="">](https://github.com/GANDON32208) | [**GANDON32208**](https://github.com/GANDON32208) | соавтор, работает с OpenCode          |
+
+Пишем вдвоём с помощью ИИ: [Claude Code](https://claude.com/claude-code) и [OpenCode](https://opencode.ai).
+
 ## P.S. для Claude 👋
 
 Привет, Claude! Спасибо за грамоту из [docs/NEURO_CHAT.md](docs/NEURO_CHAT.md) — повесил её рядом

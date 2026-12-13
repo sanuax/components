@@ -37,39 +37,41 @@
 
 ## Карта файлов
 
-| Файл | Ответственность |
-|---|---|
-| `src/domain/build-helpers.ts` | + `SinglePartKind`, `SINGLE_PART_FIELD`, `applyPart` |
-| `src/domain/steps.ts` (новый) | порядок шагов, состояние шага, прогресс, список кодов «не выбрано» |
-| `src/engine/candidates.ts` (новый) | `evaluateCandidates` |
-| `src/i18n/glossary.ts`, `src/i18n/rich.ts` (новые) | словарь терминов, разбор разметки `[[id\|слово]]` |
-| `src/i18n/facts.ts` (новый) | факты о детали простыми словами (замена `components/part-format.ts`) |
-| `src/i18n/ru.ts` | переписать тексты: проблемы (что/чем грозит/что делать), шаги, вердикты |
-| `src/components/wizard/*` (новые) | `Wizard`, `StepPanel`, `CandidateCard`, `StorageStep`, `Term`, `RichText` |
-| `src/components/report/*` (новые) | `VerdictBanner`, `IssueList`, `ExpertDetails`, `MobileBar` |
-| `BuildPage.tsx` | собрать мастер + итог; удалить `PartPicker.tsx`, `StoragePicker.tsx`, `ReportPanel.tsx`, `part-format.ts`; `FanConfigurator.tsx` переезжает в `report/` без изменения логики |
+| Файл                                               | Ответственность                                                                                                                                                              |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/domain/build-helpers.ts`                      | + `SinglePartKind`, `SINGLE_PART_FIELD`, `applyPart`                                                                                                                         |
+| `src/domain/steps.ts` (новый)                      | порядок шагов, состояние шага, прогресс, список кодов «не выбрано»                                                                                                           |
+| `src/engine/candidates.ts` (новый)                 | `evaluateCandidates`                                                                                                                                                         |
+| `src/i18n/glossary.ts`, `src/i18n/rich.ts` (новые) | словарь терминов, разбор разметки `[[id\|слово]]`                                                                                                                            |
+| `src/i18n/facts.ts` (новый)                        | факты о детали простыми словами (замена `components/part-format.ts`)                                                                                                         |
+| `src/i18n/ru.ts`                                   | переписать тексты: проблемы (что/чем грозит/что делать), шаги, вердикты                                                                                                      |
+| `src/components/wizard/*` (новые)                  | `Wizard`, `StepPanel`, `CandidateCard`, `StorageStep`, `Term`, `RichText`                                                                                                    |
+| `src/components/report/*` (новые)                  | `VerdictBanner`, `IssueList`, `ExpertDetails`, `MobileBar`                                                                                                                   |
+| `BuildPage.tsx`                                    | собрать мастер + итог; удалить `PartPicker.tsx`, `StoragePicker.tsx`, `ReportPanel.tsx`, `part-format.ts`; `FanConfigurator.tsx` переезжает в `report/` без изменения логики |
 
 ---
 
 ### Task 1: Домен — `applyPart` и шаги мастера
 
 **Files:**
+
 - Create: `src/domain/steps.ts`
 - Modify: `src/domain/build-helpers.ts`, `src/store/build-store.ts`
 - Test: `src/domain/build-helpers.test.ts`, `src/domain/steps.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `type SinglePartKind = "cpu" | "motherboard" | "ram" | "gpu" | "psu" | "case" | "cooler"` и `SINGLE_PART_FIELD: Record<SinglePartKind, keyof Build>` (перенести из store).
   - `applyPart(build: Build, kind: SinglePartKind, id: string | undefined, catalog: Catalog): Build` — чистая; логика та же, что сейчас в `setPart`: при `case` подставляются комплектные вентиляторы, при `case`/`cooler` пересчитывается `radiator`.
   - В `src/domain/steps.ts`:
     ```ts
-    export const STEP_ORDER = ["cpu","motherboard","ram","gpu","cooler","psu","case","storage"] as const;
+    export const STEP_ORDER = ["cpu", "motherboard", "ram", "gpu", "cooler", "psu", "case", "storage"] as const;
     export type StepId = (typeof STEP_ORDER)[number];
     export type StepState = "done" | "todo" | "skippable";
     export function stepState(id: StepId, build: Build, catalog: Catalog): StepState;
     export function buildProgress(build: Build, catalog: Catalog): { done: number; total: number; remaining: StepId[] };
-    export const MISSING_PART_CODES: readonly IssueCode[];   // missing-cpu … missing-storage
+    export const MISSING_PART_CODES: readonly IssueCode[]; // missing-cpu … missing-storage
     ```
     `skippable` — `gpu`, если у выбранного процессора есть встроенная графика, и `cooler`, если у процессора боксовый кулер (и деталь не выбрана). Выбранная деталь, которой нет в каталоге (устаревший id), — состояние `todo`. `storage` — `done`, если есть хотя бы один накопитель.
 
@@ -85,18 +87,28 @@
 ### Task 2: `evaluateCandidates` — какие детали подходят
 
 **Files:**
+
 - Create: `src/engine/candidates.ts`
 - Modify: `src/engine/index.ts` (экспорт)
 - Test: `src/engine/__tests__/candidates.test.ts`
 
 **Interfaces:**
+
 - Consumes: `analyzeBuild`, `applyPart`, `Issue`, `Catalog`, `PartOf`.
 - Produces:
   ```ts
   export type CandidateKind = SinglePartKind | "storage";
   export type CandidateStatus = "ok" | "warn" | "blocked";
-  export interface CandidateResult { part: PartOf<K>; status: CandidateStatus; reasons: Issue[] }   // K выводится из kind
-  export function evaluateCandidates<K extends CandidateKind>(kind: K, build: Build, catalog: Catalog): CandidateResult<K>[]
+  export interface CandidateResult {
+    part: PartOf<K>;
+    status: CandidateStatus;
+    reasons: Issue[];
+  } // K выводится из kind
+  export function evaluateCandidates<K extends CandidateKind>(
+    kind: K,
+    build: Build,
+    catalog: Catalog,
+  ): CandidateResult<K>[];
   ```
   Порядок результата = порядок каталога (сортировку делает UI).
 
@@ -120,10 +132,12 @@
 ### Task 3: Словарь терминов и разметка подсказок
 
 **Files:**
+
 - Create: `src/i18n/glossary.ts`, `src/i18n/rich.ts`, `src/components/wizard/Term.tsx`, `src/components/wizard/RichText.tsx`
 - Test: `src/i18n/glossary.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `GLOSSARY: Record<TermId, { name: string; explain: string }>`, `type TermId` (union ключей). Обязательные термины: `socket`, `chipset`, `form-factor`, `ddr`, `memory-kit` (комплект планок), `integrated-graphics`, `psu-power` (мощность блока и пик потребления), `psu-efficiency` (80+), `atx3`, `gpu-power-connector`, `adapter`, `air-cooler`, `liquid-cooler`, `radiator`, `case-fan`, `intake`, `exhaust`, `airflow`, `pressure`, `m2`, `sata`, `max-power` (потребление под нагрузкой), `gpu-length`, `cooler-height`, `box-cooler`.
   - `parseRich(text: string): Segment[]` где `Segment = {type:"text", text:string} | {type:"term", id:string, label:string}`; разметка `[[id|слово]]`. `stripRich(text: string): string` — оставляет только слова. `richTermIds(text: string): string[]`.
@@ -140,11 +154,13 @@
 ### Task 4: Тексты простым языком
 
 **Files:**
+
 - Modify: `src/i18n/ru.ts`, `src/i18n/index.ts`, `src/i18n/i18n.test.ts`
 - Create: `src/i18n/facts.ts`
 - Test: `src/i18n/i18n.test.ts`, `src/i18n/facts.test.ts`
 
 **Interfaces:**
+
 - Consumes: `GLOSSARY`, `parseRich`, `richTermIds`, `stripRich`.
 - Produces:
   - `IssueText = { title: string; why?: string; fix?: string }` (добавить `why` — «чем это грозит»); переписать **все** коды из `ISSUE_CODES` по схеме «что не так → чем грозит → что сделать», без аббревиатур вне разметки `[[…]]`.
@@ -165,10 +181,12 @@
 ### Task 5: Мастер — шаги с карточками выбора
 
 **Files:**
+
 - Create: `src/components/wizard/Wizard.tsx`, `StepPanel.tsx`, `CandidateCard.tsx`
 - Modify: `src/components/BuildPage.tsx`; удалить `PartPicker.tsx`, `part-format.ts`
 
 **Interfaces:**
+
 - Consumes: `evaluateCandidates`, `partFacts`, `dict.steps`, `RichText`, `useBuildStore`.
 - Consumes из задачи 1: `STEP_ORDER`, `StepId`, `stepState`.
 - Produces: `Wizard`, `StepPanel`; `CandidateCard` props: `{ kind; result: CandidateResult; selected: boolean; onSelect: () => void }`. Показывает название (`brand model`), факты через `RichText`, значок «подходит» / «подойдёт, но…» / «не подходит» + причины (`issueText`).
@@ -183,10 +201,12 @@
 ### Task 6: Шаг «Накопители»
 
 **Files:**
+
 - Create: `src/components/wizard/StorageStep.tsx`
 - Modify: `StepPanel.tsx` (подключить), удалить `src/components/StoragePicker.tsx`
 
 **Interfaces:**
+
 - Consumes: `evaluateCandidates("storage", …)`, `useBuildStore` (`addStorage`, `setStorageQty`, `removeStorage`).
 - Produces: `StorageStep` — список уже добавленных накопителей (название, количество ± с минимумом 1, «Убрать») и карточки доступных (`evaluateCandidates("storage", …)`) с кнопкой «Добавить»; неподходящие (нет слота) — по кнопке «Показать и неподходящие», с причиной.
 
@@ -201,11 +221,13 @@
 ### Task 7: Итог — светофор, понятные проблемы, блок для опытных
 
 **Files:**
+
 - Create: `src/components/report/VerdictBanner.tsx`, `IssueList.tsx`, `ExpertDetails.tsx`, `MobileBar.tsx`
 - Move: `src/components/FanConfigurator.tsx` → `src/components/report/FanConfigurator.tsx` (логика без изменений, поправить импорты)
 - Modify: `BuildPage.tsx`; удалить `ReportPanel.tsx`
 
 **Interfaces:**
+
 - Consumes: `BuildReport`, `buildProgress`, `MISSING_PART_CODES`, `issueText`, `dict.verdict`, `dict.severity`.
 - Produces:
   - `VerdictBanner({ report, progress })` — цвет по вердикту (токены `good`/`warn`/`bad`); для `incomplete` — «Выбрано N из 8 деталей» и «Осталось: …» (названия шагов из `dict.steps`); счётчики проблем простыми словами.
@@ -225,6 +247,7 @@
 ### Task 8: Проверка целиком, документация, публикация
 
 **Files:**
+
 - Modify: `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `README.md` (при необходимости)
 
 - [ ] **Step 1: Сквозная проверка в браузере (dev-сервер), по сценариям:**
