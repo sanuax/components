@@ -4,6 +4,7 @@
  */
 import { validateCatalog } from "@/catalog/catalog";
 import { PART_KINDS } from "@/domain/schemas";
+import { catalogHealth } from "./lib/catalog-health";
 import { readAll } from "./lib/catalog-files";
 
 async function main() {
@@ -17,6 +18,24 @@ async function main() {
     console.log(
       `${kind.padEnd(12)} ${String(items.length).padStart(3)} шт.  не сверено: ${unverified}  без цены: ${withoutPrice}`,
     );
+  }
+
+  // Долги по данным: не ошибки, поэтому проверку не роняем — но показываем каждый прогон.
+  const health = catalogHealth(data, new Date());
+  console.log("\nПроверки, которым не хватает цифр (позиций с нужным полем):");
+  for (const row of health.coverage) {
+    console.log(`  ${row.label.padEnd(54)} ${String(row.have).padStart(3)} из ${row.total}`);
+  }
+
+  const MAX_WARNINGS = 10;
+  if (health.warnings.length > 0) {
+    console.log(`\nДолги по данным: ${health.warnings.length}`);
+    for (const warning of health.warnings.slice(0, MAX_WARNINGS)) console.log(`  - ${warning}`);
+    if (health.warnings.length > MAX_WARNINGS) {
+      console.log(`  … и ещё ${health.warnings.length - MAX_WARNINGS}`);
+    }
+  } else {
+    console.log("\nДолгов по данным нет.");
   }
 
   if (problems.length > 0) {

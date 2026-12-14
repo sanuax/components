@@ -5,6 +5,7 @@
  * TypeScript покажет всё, что забыл перевести.
  */
 import type { PartKind } from "@/domain/schemas";
+import type { DataGapCode } from "@/domain/data-gaps";
 import type { StepId } from "@/domain/steps";
 import type { AirflowDirectionT, CasePositionT, PanelTypeT } from "@/domain/types";
 import type { IssueCode, IssueParams, PowerItemKey, Pressure, Severity, ThermalRating } from "@/engine";
@@ -574,6 +575,16 @@ export const ru = {
     more: "Подробнее",
     expert: "Подробности для опытных",
     expertHint: "Расчёт питания и продува, вентиляторы, температура в комнате, число комплектов памяти.",
+    /** Проверки, которым не хватило цифры в каталоге: честно говорим, что не проверили. */
+    dataGaps: {
+      title: "Что мы не смогли проверить",
+      hint: "В каталоге нет нужной цифры, поэтому эта проверка молчала. Посмотрите характеристику на странице производителя.",
+      items: {
+        "gpu-thickness": "Толщина видеокарты: у корпуса не указано, сколько слотов занимает карта.",
+        "ram-clearance": "Память под кулером: производитель не указал, какая высота памяти помещается.",
+        "cooler-power": "Мощность кулера: производитель не указал, на сколько ватт он рассчитан.",
+      } satisfies Record<DataGapCode, string>,
+    },
   },
   issuesTitle: "Что проверили",
   fixes: {
