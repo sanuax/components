@@ -11,3 +11,4 @@ export {
   type CandidateStatus,
 } from "./candidates";
 export { issueKey, suggestFixes, type FixOption, type FixSuggestion } from "./fixes";
+export { issueParts, problemSteps, type StepMarks } from "./issue-parts";

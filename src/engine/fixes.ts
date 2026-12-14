@@ -13,7 +13,8 @@ import type { Catalog } from "@/catalog/catalog";
 import { applyPart, SINGLE_PART_FIELD, type SinglePartKind } from "@/domain/build-helpers";
 import type { Build, PartOf } from "@/domain/types";
 import { analyzeBuild } from "./analyze";
-import type { Issue, IssueCode } from "./issues";
+import { FIX_KINDS } from "./fix-kinds";
+import type { Issue } from "./issues";
 
 export interface FixOption {
   kind: SinglePartKind;
@@ -30,37 +31,6 @@ export interface FixSuggestion {
   issue: Issue;
   options: FixOption[];
 }
-
-/** Какие категории деталей по смыслу менять для каждой проблемы, в порядке предпочтения. */
-const FIX_KINDS: Partial<Record<IssueCode, SinglePartKind[]>> = {
-  "cpu-socket-mismatch": ["motherboard", "cpu"],
-  "cpu-memory-type-unsupported": ["ram", "cpu"],
-  "ram-type-mismatch": ["ram", "motherboard"],
-  "ram-slots-exceeded": ["ram", "motherboard"],
-  "ram-capacity-exceeded": ["ram", "motherboard"],
-  "case-mb-form-factor": ["case", "motherboard"],
-  "gpu-too-long": ["case", "gpu"],
-  "gpu-length-tight": ["case", "gpu"],
-  "gpu-too-thick": ["case", "gpu"],
-  "cooler-socket-unsupported": ["cooler"],
-  "cooler-too-tall": ["cooler", "case"],
-  "cooler-height-tight": ["cooler", "case"],
-  "ram-under-cooler": ["ram", "cooler"],
-  "psu-form-factor-unsupported": ["psu", "case"],
-  "psu-too-long": ["psu", "case"],
-  "radiator-not-supported": ["cooler", "case"],
-  "psu-overloaded": ["psu"],
-  "psu-load-high": ["psu"],
-  "psu-below-gpu-recommendation": ["psu"],
-  "psu-transient-risk": ["psu"],
-  "gpu-connectors-missing": ["psu"],
-  "gpu-needs-adapter": ["psu"],
-  "cooler-underpowered": ["cooler"],
-  "aio-small-radiator": ["cooler"],
-  "airflow-insufficient": ["case"],
-  "airflow-critical": ["case"],
-  "cpu-bottleneck": ["cpu"],
-};
 
 /** Не больше стольких вариантов на одну проблему и на одну категорию. */
 const MAX_OPTIONS = 3;

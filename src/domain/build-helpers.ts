@@ -31,6 +31,20 @@ export function stockFans(pcCase: PcCase | undefined): FanGroup[] {
   return pcCase ? pcCase.includedFans.map((g) => ({ ...g })) : [];
 }
 
+/** Ни одной детали не выбрано — кнопки «очистить» и «поделиться» в этом случае не нужны. */
+export function isEmptyBuild(build: Build): boolean {
+  return (
+    !build.cpuId &&
+    !build.motherboardId &&
+    !build.ramId &&
+    !build.gpuId &&
+    !build.psuId &&
+    !build.caseId &&
+    !build.coolerId &&
+    build.storage.length === 0
+  );
+}
+
 /**
  * Подставляет деталь в сборку (или убирает её, если id не задан) и возвращает НОВУЮ сборку.
  * Побочные эффекты, как у выбора детали пользователем: новый корпус приносит свои
