@@ -1,6 +1,8 @@
 "use client";
 import type { Build } from "@/domain/types";
 import type { BuildReport, ThermalRating } from "@/engine";
+import { catalog } from "@/catalog";
+import { dataGaps } from "@/domain/data-gaps";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { Card, NumberInput, Stat } from "../ui";
@@ -52,6 +54,7 @@ export function ExpertDetails({ build, report }: { build: Build; report: BuildRe
         </Card>
         <PowerCard report={report} />
         <ThermalCard report={report} />
+        <DataGapsCard build={build} />
         <FanConfigurator />
       </div>
     </details>
@@ -124,6 +127,26 @@ function ThermalCard({ report }: { report: BuildReport }) {
         />
       </div>
       <p className="mt-3 text-[11px] text-muted">{dict.thermal.scenario}</p>
+    </Card>
+  );
+}
+
+/**
+ * Чего мы не проверили: проверкам не хватило цифры в каталоге.
+ * Показываем только опытным и только когда действительно есть пропуск —
+ * чтобы «замечаний нет» не читалось как «всё проверено».
+ */
+function DataGapsCard({ build }: { build: Build }) {
+  const gaps = dataGaps(build, catalog);
+  if (gaps.length === 0) return null;
+  return (
+    <Card title={dict.report.dataGaps.title}>
+      <p className="text-xs text-muted">{dict.report.dataGaps.hint}</p>
+      <ul className="mt-2 list-disc space-y-1 pl-4 text-xs">
+        {gaps.map((code) => (
+          <li key={code}>{dict.report.dataGaps.items[code]}</li>
+        ))}
+      </ul>
     </Card>
   );
 }
