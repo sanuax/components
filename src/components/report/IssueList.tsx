@@ -1,6 +1,6 @@
 "use client";
-import { visibleIssues } from "@/domain/steps";
-import { issueKey, type FixOption, type FixSuggestion, type Issue, type Severity } from "@/engine";
+import { STEP_ORDER, visibleIssues, type StepId } from "@/domain/steps";
+import { issueKey, issueParts, type FixOption, type FixSuggestion, type Issue, type Severity } from "@/engine";
 import { dict, issueText } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { RichText } from "../wizard/RichText";
@@ -13,8 +13,22 @@ const LABEL: Record<Severity, string> = {
   info: "bg-info/15 text-info",
 };
 
+/** Первый шаг, замена детали которого убирает проблему (карта замен — та же, что у «Можно заменить»). */
+function fixStep(issue: Issue): StepId | undefined {
+  return issueParts(issue).find((kind): kind is StepId => (STEP_ORDER as readonly string[]).includes(kind));
+}
+
 /** Что не так, чем это грозит, что делать — и какие детали из каталога это исправят. */
-export function IssueList({ issues, fixes }: { issues: Issue[]; fixes: FixSuggestion[] }) {
+export function IssueList({
+  issues,
+  fixes,
+  onStep,
+}: {
+  issues: Issue[];
+  fixes: FixSuggestion[];
+  /** Переход к шагу мастера: раскрыть его и прокрутить к нему. */
+  onStep?: (step: StepId) => void;
+}) {
   const shown = visibleIssues(issues);
   const byKey = new Map(fixes.map((f) => [issueKey(f.issue), f.options]));
   return (
@@ -26,6 +40,7 @@ export function IssueList({ issues, fixes }: { issues: Issue[]; fixes: FixSugges
           {shown.map((issue, i) => {
             const text = issueText(issue);
             const options = byKey.get(issueKey(issue)) ?? [];
+            const step = fixStep(issue);
             return (
               <li key={`${issue.code}-${i}`} className="space-y-1">
                 <span
@@ -46,6 +61,15 @@ export function IssueList({ issues, fixes }: { issues: Issue[]; fixes: FixSugges
                     <span className="font-medium">Что делать: </span>
                     <RichText text={text.fix} />
                   </p>
+                )}
+                {onStep && step && (
+                  <button
+                    type="button"
+                    onClick={() => onStep(step)}
+                    className="press text-xs font-medium text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    {dict.report.fixAt(dict.steps[step].title)}
+                  </button>
                 )}
                 {options.length > 0 && <FixOptions options={options} />}
               </li>

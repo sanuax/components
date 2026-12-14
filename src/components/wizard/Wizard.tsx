@@ -3,7 +3,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { catalog } from "@/catalog";
 import { SINGLE_PART_FIELD } from "@/domain/build-helpers";
 import { STEP_ORDER, stepState, type StepId } from "@/domain/steps";
-import type { PartStatuses } from "@/viewer/scene";
+import type { StepMarks } from "@/engine";
 import { dict } from "@/i18n";
 import { useBuildStore } from "@/store/build-store";
 import { Chevron, PickerList, PickerToolbar, usePicker } from "./PartPicker";
@@ -20,13 +20,14 @@ export type SheetState = { step: StepId; open: boolean } | null;
  * Сами детали выбираются в выезжающей панели, поэтому длинных списков на странице нет.
  */
 export function Wizard({
-  statuses,
+  marks,
   openStep,
   onOpenStep,
   sheet,
   onSheet,
 }: {
-  statuses: PartStatuses;
+  /** Важность замечания у каждого шага: значок «!» ставится только там, где деталь можно заменить. */
+  marks: StepMarks;
   /** Раскрытый шаг; null — все свёрнуты; undefined — первый невыбранный. */
   openStep: StepId | null | undefined;
   onOpenStep: (id: StepId | null) => void;
@@ -79,8 +80,9 @@ export function Wizard({
           const kind = id === "storage" ? undefined : id;
           const part = kind ? catalog.get(kind, build[SINGLE_PART_FIELD[kind]]) : undefined;
           const storageCount = id === "storage" ? build.storage.reduce((n, s) => n + s.qty, 0) : 0;
-          const warn = id !== "storage" && statuses[id] !== undefined && statuses[id] !== "ok";
+          const mark = marks[id];
           const done = state === "done";
+          const tone = mark === "error" ? "error" : mark === "warning" ? "warn" : done ? "done" : "todo";
           return (
             <li
               key={id}
@@ -101,9 +103,17 @@ export function Wizard({
                   className="flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left hover:bg-white/[0.02] focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <StepMark
-                    tone={warn ? "warn" : done ? "done" : "todo"}
+                    tone={tone}
                     number={index + 1}
-                    label={warn ? dict.wizard.stepWarn : done ? dict.wizard.stepDone : dict.wizard.stepTodo}
+                    label={
+                      mark === "error"
+                        ? dict.wizard.stepError
+                        : mark === "warning"
+                          ? dict.wizard.stepWarn
+                          : done
+                            ? dict.wizard.stepDone
+                            : dict.wizard.stepTodo
+                    }
                   />
                   {/* На телефоне название детали уходит на вторую строку целиком — обрезать его некуда. */}
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
@@ -153,13 +163,28 @@ export function Wizard({
   );
 }
 
-/** Кружок слева от шага: номер, галочка или «!». */
-function StepMark({ tone, number, label }: { tone: "todo" | "done" | "warn"; number: number; label: string }) {
+/** Кружок слева от шага: номер, галочка или «!» (жёлтый — замечание, красный — ошибка). */
+function StepMark({
+  tone,
+  number,
+  label,
+}: {
+  tone: "todo" | "done" | "warn" | "error";
+  number: number;
+  label: string;
+}) {
   const style =
-    tone === "done" ? "bg-good/15 text-good" : tone === "warn" ? "bg-warn/15 text-warn" : "bg-white/[0.06] text-muted";
+    tone === "done"
+      ? "bg-good/15 text-good"
+      : tone === "error"
+        ? "bg-bad/15 text-bad"
+        : tone === "warn"
+          ? "bg-warn/15 text-warn"
+          : "bg-white/[0.06] text-muted";
   return (
     <span
       aria-label={label}
+      title={label}
       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${style}`}
     >
       {tone === "done" ? (
@@ -173,7 +198,7 @@ function StepMark({ tone, number, label }: { tone: "todo" | "done" | "warn"; num
             strokeLinejoin="round"
           />
         </svg>
-      ) : tone === "warn" ? (
+      ) : tone === "warn" || tone === "error" ? (
         "!"
       ) : (
         number

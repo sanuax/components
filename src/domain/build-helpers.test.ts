@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as fx from "@/engine/__tests__/fixtures";
-import { applyPart, defaultRadiatorPlacement, stockFans } from "./build-helpers";
+import { EMPTY_BUILD } from "./types";
+import { applyPart, defaultRadiatorPlacement, isEmptyBuild, stockFans } from "./build-helpers";
 
 describe("defaultRadiatorPlacement", () => {
   it("воздушный кулер — радиатора нет", () => {
@@ -65,5 +66,16 @@ describe("applyPart", () => {
     const snapshot = JSON.stringify(before);
     applyPart(before, "case", stockCase.id, catalog);
     expect(JSON.stringify(before)).toBe(snapshot);
+  });
+});
+
+describe("isEmptyBuild", () => {
+  it("пустая сборка — нечего очищать и нечем делиться", () => {
+    expect(isEmptyBuild(EMPTY_BUILD)).toBe(true);
+  });
+
+  it("одна деталь или один накопитель — уже сборка", () => {
+    expect(isEmptyBuild({ ...EMPTY_BUILD, cpuId: fx.cpu65.id })).toBe(false);
+    expect(isEmptyBuild({ ...EMPTY_BUILD, storage: [{ id: fx.nvme.id, qty: 1 }] })).toBe(false);
   });
 });
