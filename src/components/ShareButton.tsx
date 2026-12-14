@@ -86,7 +86,7 @@ export function ShareButton() {
         <div
           role={state === "copied" ? "status" : "dialog"}
           aria-label={state === "failed" ? dict.app.shareFailed : undefined}
-          className="absolute top-full right-0 z-20 mt-2 w-64 rounded-xl border border-line bg-panel p-3 text-left text-xs leading-relaxed text-fg shadow-2xl shadow-black/50"
+          className="rise-in absolute top-full right-0 z-20 mt-2 w-64 rounded-xl border border-line bg-panel p-3 text-left text-xs leading-relaxed text-fg shadow-2xl shadow-black/50"
         >
           {state === "copied" ? (
             dict.app.shareCopied

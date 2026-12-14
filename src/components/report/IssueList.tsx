@@ -13,6 +13,13 @@ const LABEL: Record<Severity, string> = {
   info: "bg-info/15 text-info",
 };
 
+/** Плашка вокруг замечания: слева цветная черта, фон чуть окрашен — важное видно сразу. */
+const TONE: Record<Severity, string> = {
+  error: "border-l-bad/70 bg-bad/[0.05]",
+  warning: "border-l-warn/70 bg-warn/[0.05]",
+  info: "border-l-info/60 bg-info/[0.04]",
+};
+
 /** Первый шаг, замена детали которого убирает проблему (карта замен — та же, что у «Можно заменить»). */
 function fixStep(issue: Issue): StepId | undefined {
   return issueParts(issue).find((kind): kind is StepId => (STEP_ORDER as readonly string[]).includes(kind));
@@ -31,18 +38,32 @@ export function IssueList({
 }) {
   const shown = visibleIssues(issues);
   const byKey = new Map(fixes.map((f) => [issueKey(f.issue), f.options]));
+  // Набор замечаний изменился — список пересобирается и мягко появляется заново.
+  const signature = shown.map((issue) => issueKey(issue)).join("|");
   return (
     <Card title={dict.issuesTitle}>
       {shown.length === 0 ? (
-        <p className="text-sm text-muted">{dict.noIssues}</p>
+        <p className="rise-in flex items-center gap-2 text-sm text-muted">
+          <span
+            aria-hidden
+            className="flex size-5 shrink-0 items-center justify-center rounded-full bg-good/15 text-[11px] font-semibold text-good"
+          >
+            ✓
+          </span>
+          {dict.noIssues}
+        </p>
       ) : (
-        <ul className="space-y-5">
+        <ul key={signature} className="space-y-3">
           {shown.map((issue, i) => {
             const text = issueText(issue);
             const options = byKey.get(issueKey(issue)) ?? [];
             const step = fixStep(issue);
             return (
-              <li key={`${issue.code}-${i}`} className="space-y-1">
+              <li
+                key={`${issue.code}-${i}`}
+                style={{ animationDelay: `${Math.min(i, 6) * 35}ms` }}
+                className={`rise-in space-y-1 rounded-r-xl rounded-l-md border-l-2 py-2 pr-2 pl-3 ${TONE[issue.severity]}`}
+              >
                 <span
                   className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-medium ${LABEL[issue.severity]}`}
                 >
@@ -89,7 +110,10 @@ function FixOptions({ options }: { options: FixOption[] }) {
       <p className="mb-1.5 text-[11px] font-semibold tracking-wide text-muted uppercase">{dict.fixes.title}</p>
       <ul className="divide-y divide-line overflow-hidden rounded-xl bg-field">
         {options.map((o) => (
-          <li key={`${o.kind}-${o.part.id}`} className="flex items-center gap-3 px-3 py-2">
+          <li
+            key={`${o.kind}-${o.part.id}`}
+            className="flex items-center gap-3 px-3 py-2 transition-colors hover:bg-white/[0.03]"
+          >
             <div className="min-w-0 flex-1">
               <div className="text-xs font-medium">{partLabel(o.part)}</div>
               <div className="text-[11px] text-muted">

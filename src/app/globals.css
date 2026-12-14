@@ -161,11 +161,46 @@ html:has(.sheet[open]) {
 }
 
 /*
+ * Появление карточки или строки: короткий подъём с проявлением. Для списков задержку
+ * задаём на месте через style="animation-delay" — так строки появляются по очереди.
+ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise-in {
+  animation: rise-in 240ms var(--ease-out-strong) both;
+}
+
+/*
+ * Полоса прогресса и загрузки: ширина меняется плавно, а при первом появлении
+ * полоса заполняется с нуля. Цвет задаётся рядом классами темы.
+ */
+.bar-fill {
+  transition: width 450ms var(--ease-out-strong);
+  @starting-style {
+    width: 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+  .bar-fill {
+    transition: none;
+  }
+}
+
+/*
  * Строка детали в панели выбора. На телефоне всё узкое, поэтому характеристики и цена с кнопкой
  * занимают отдельные строки во всю ширину — иначе они сжимают название в столбик из трёх букв.
  * На компьютере — как раньше: картинка слева, справа цена и кнопка.
  */
 .part-row {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
@@ -203,5 +238,29 @@ html:has(.sheet[open]) {
     align-items: flex-end;
     justify-content: space-between;
     align-self: stretch;
+  }
+}
+
+/* У строки под курсором (и у выбранной детали) слева проступает голубая черта:
+   видно, что строку можно нажать. */
+.part-row::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transition: transform 160ms var(--ease-out-strong);
+}
+.part-row:hover::before,
+.part-row[data-selected]::before {
+  transform: scaleY(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-row::before {
+    transition: none;
   }
 }

@@ -88,7 +88,7 @@ export function Wizard({
               key={id}
               id={`step-${id}`}
               className={`scroll-mt-4 rounded-2xl border bg-panel transition-colors duration-200 ${
-                isOpen ? "border-line-strong" : "border-line"
+                isOpen ? "border-line-strong" : "border-line hover:border-line-strong"
               }`}
             >
               <h2>
@@ -100,7 +100,7 @@ export function Wizard({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggle(id)}
-                  className="flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left hover:bg-white/[0.02] focus-visible:outline-2 focus-visible:outline-accent"
+                  className="group flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left hover:bg-white/[0.02] focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <StepMark
                     tone={tone}
@@ -133,7 +133,7 @@ export function Wizard({
                       {formatPriceRub(part.priceRub)}
                     </span>
                   )}
-                  <Chevron open={isOpen} className="text-muted" />
+                  <Chevron open={isOpen} className="text-muted group-hover:text-fg" />
                 </button>
               </h2>
               {isOpen && (
@@ -185,7 +185,7 @@ function StepMark({
     <span
       aria-label={label}
       title={label}
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${style}`}
+      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums transition-colors duration-200 ${style}`}
     >
       {tone === "done" ? (
         <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>

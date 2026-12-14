@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export function Card({ title, actions, children }: { title?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-line bg-panel p-5">
+    <section className="rise-in rounded-xl border border-line bg-panel p-5 transition-colors duration-200 hover:border-line-strong">
       {(title || actions) && (
         <header className="mb-4 flex items-center justify-between gap-3">
           {title && <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">{title}</h2>}
