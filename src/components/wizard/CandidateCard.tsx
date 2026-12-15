@@ -5,6 +5,7 @@ import { partFacts } from "@/i18n/facts";
 import { PartPicture, PhotoLink } from "../PartPicture";
 import { partLabel } from "./part-label";
 import { formatPriceRub } from "./price";
+import { PriceHint } from "./PriceHint";
 import { RichText } from "./RichText";
 
 const BADGE = {
@@ -48,7 +49,8 @@ export function CandidateCard({
             {dict.wizard.candidate[status]}
           </span>
           {part.priceRub !== undefined && (
-            <span className="text-xs tabular-nums text-muted" title={dict.wizard.priceNote}>
+            <span className="inline-flex items-center gap-1 text-xs tabular-nums text-muted">
+              <PriceHint shop={part.meta?.priceShop} />
               {formatPriceRub(part.priceRub)}
             </span>
           )}

@@ -8,7 +8,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 10899,
@@ -29,14 +31,18 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": true,
     "priceRub": 17990,
     "gamingTier": 5,
     "meta": {
       "verified": true,
-      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html"],
+      "sources": [
+        "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html"
+      ],
       "notes": "Сверено с сайтом AMD 12.12.2026: 6 ядер / 12 потоков, 65 Вт, AM5, DDR5, встроенная графика, кулер Wraith Stealth в комплекте. Цена на 15.12.2026 — Ситилинк.",
       "updatedAt": "2026-12-15"
     }
@@ -50,14 +56,18 @@
     "threads": 16,
     "tdpW": 120,
     "maxPowerW": 162,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 27999,
     "gamingTier": 6,
     "meta": {
       "verified": true,
-      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"],
+      "sources": [
+        "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+      ],
       "notes": "Сверено с сайтом AMD 12.12.2026: 8 ядер / 16 потоков, 120 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект. Цена на 15.12.2026 — DNS.",
       "updatedAt": "2026-12-15"
     }
@@ -71,7 +81,9 @@
     "threads": 16,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 23799,
@@ -92,14 +104,18 @@
     "threads": 16,
     "tdpW": 120,
     "maxPowerW": 162,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 40999,
     "gamingTier": 6,
     "meta": {
       "verified": true,
-      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"],
+      "sources": [
+        "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"
+      ],
       "notes": "Сверено с сайтом AMD 12.12.2026: 8 ядер / 16 потоков, 120 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект. Цена на 15.12.2026 — DNS.",
       "updatedAt": "2026-12-15"
     }
@@ -113,14 +129,18 @@
     "threads": 32,
     "tdpW": 170,
     "maxPowerW": 230,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 45210,
     "gamingTier": 5,
     "meta": {
       "verified": true,
-      "sources": ["https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"],
+      "sources": [
+        "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html"
+      ],
       "notes": "Сверено с сайтом AMD 12.12.2026: 16 ядер / 32 потока, 170 Вт, AM5, DDR5, встроенная графика, кулер не входит в комплект. Цена на 15.12.2026 — Регард.",
       "updatedAt": "2026-12-15"
     }
@@ -134,7 +154,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 8799,
@@ -155,7 +177,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 12799,
@@ -176,7 +200,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 17799,
@@ -197,7 +223,9 @@
     "threads": 16,
     "tdpW": 105,
     "maxPowerW": 142,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 41740,
@@ -206,7 +234,8 @@
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя. Цена на 15.12.2026 — Amazon (США), $499.99 ≈ 41740 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "Amazon (США)"
     }
   },
   {
@@ -218,7 +247,9 @@
     "threads": 16,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": true,
     "priceRub": 18199,
@@ -239,7 +270,9 @@
     "threads": 24,
     "tdpW": 170,
     "maxPowerW": 230,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 34990,
@@ -260,7 +293,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 8990,
@@ -281,7 +316,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 7680,
@@ -302,7 +339,9 @@
     "threads": 8,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 7680,
@@ -311,7 +350,8 @@
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя. Цена на 15.12.2026 — PCPartPicker (США), $92 ≈ 7680 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "PCPartPicker (США)"
     }
   },
   {
@@ -323,7 +363,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": true,
     "boxedCooler": true,
     "priceRub": 13264,
@@ -332,7 +374,8 @@
       "verified": false,
       "sources": [],
       "notes": "Добавлено как популярная модель, данные вбиты по памяти. Сверить с сайтом производителя. Цена на 15.12.2026 — Amazon (США), $158.88 ≈ 13264 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "Amazon (США)"
     }
   },
   {
@@ -344,7 +387,10 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 117,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 11999,
@@ -365,7 +411,10 @@
     "threads": 16,
     "tdpW": 65,
     "maxPowerW": 148,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 13990,
@@ -386,7 +435,10 @@
     "threads": 20,
     "tdpW": 125,
     "maxPowerW": 181,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 23199,
@@ -407,7 +459,10 @@
     "threads": 28,
     "tdpW": 125,
     "maxPowerW": 253,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 35990,
@@ -428,7 +483,9 @@
     "threads": 20,
     "tdpW": 125,
     "maxPowerW": 250,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 28990,
@@ -449,7 +506,10 @@
     "threads": 8,
     "tdpW": 58,
     "maxPowerW": 89,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 9099,
@@ -470,7 +530,10 @@
     "threads": 16,
     "tdpW": 65,
     "maxPowerW": 148,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 13899,
@@ -491,7 +554,10 @@
     "threads": 32,
     "tdpW": 125,
     "maxPowerW": 253,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 48960,
@@ -512,7 +578,9 @@
     "threads": 14,
     "tdpW": 125,
     "maxPowerW": 159,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 18990,
@@ -533,7 +601,10 @@
     "threads": 8,
     "tdpW": 58,
     "maxPowerW": 89,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 9280,
@@ -554,7 +625,10 @@
     "threads": 8,
     "tdpW": 58,
     "maxPowerW": 110,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 8990,
@@ -575,7 +649,9 @@
     "threads": 12,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 11999,
@@ -596,7 +672,9 @@
     "threads": 16,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 14399,
@@ -617,7 +695,9 @@
     "threads": 16,
     "tdpW": 105,
     "maxPowerW": 142,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 21689,
@@ -626,7 +706,8 @@
       "verified": false,
       "sources": [],
       "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя. Цена на 15.12.2026 — Amazon (США), $259.8 ≈ 21689 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "Amazon (США)"
     }
   },
   {
@@ -638,7 +719,9 @@
     "threads": 16,
     "tdpW": 105,
     "maxPowerW": 142,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 43499,
@@ -659,7 +742,9 @@
     "threads": 24,
     "tdpW": 105,
     "maxPowerW": 142,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 26372,
@@ -668,7 +753,8 @@
       "verified": false,
       "sources": [],
       "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя. Цена на 15.12.2026 — Newegg (США), $315.9 ≈ 26372 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "Newegg (США)"
     }
   },
   {
@@ -680,7 +766,9 @@
     "threads": 32,
     "tdpW": 105,
     "maxPowerW": 142,
-    "memoryTypes": ["DDR4"],
+    "memoryTypes": [
+      "DDR4"
+    ],
     "integratedGraphics": false,
     "boxedCooler": false,
     "priceRub": 32973,
@@ -689,7 +777,8 @@
       "verified": false,
       "sources": [],
       "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя. Цена на 15.12.2026 — PCPartPicker (США), $394.97 ≈ 32973 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "PCPartPicker (США)"
     }
   },
   {
@@ -701,7 +790,9 @@
     "threads": 12,
     "tdpW": 105,
     "maxPowerW": 142,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 16260,
@@ -722,7 +813,9 @@
     "threads": 16,
     "tdpW": 105,
     "maxPowerW": 142,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 21990,
@@ -743,7 +836,9 @@
     "threads": 32,
     "tdpW": 170,
     "maxPowerW": 230,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 43494,
@@ -752,7 +847,8 @@
       "verified": false,
       "sources": [],
       "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя. Цена на 15.12.2026 — магазин AMD (США), $521 ≈ 43494 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "AMD (США)"
     }
   },
   {
@@ -764,7 +860,9 @@
     "threads": 24,
     "tdpW": 120,
     "maxPowerW": 162,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 36580,
@@ -785,7 +883,9 @@
     "threads": 16,
     "tdpW": 65,
     "maxPowerW": 88,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": true,
     "priceRub": 24290,
@@ -806,7 +906,10 @@
     "threads": 16,
     "tdpW": 125,
     "maxPowerW": 150,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 21640,
@@ -827,7 +930,10 @@
     "threads": 20,
     "tdpW": 125,
     "maxPowerW": 181,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 24544,
@@ -836,7 +942,8 @@
       "verified": false,
       "sources": [],
       "notes": "Ходовая модель, добавлена 13.12.2026. Характеристики вбиты по памяти, цена — оценка розницы в России на 13.12.2026. Сверить с сайтом производителя. Цена на 15.12.2026 — Amazon (США), $294 ≈ 24544 ₽ (курс ЦБ 83,48). В российских магазинах не продаётся.",
-      "updatedAt": "2026-12-15"
+      "updatedAt": "2026-12-15",
+      "priceShop": "Amazon (США)"
     }
   },
   {
@@ -848,7 +955,10 @@
     "threads": 24,
     "tdpW": 125,
     "maxPowerW": 253,
-    "memoryTypes": ["DDR4", "DDR5"],
+    "memoryTypes": [
+      "DDR4",
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 39990,
@@ -869,7 +979,9 @@
     "threads": 24,
     "tdpW": 125,
     "maxPowerW": 250,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": true,
     "boxedCooler": false,
     "priceRub": 54170,
@@ -890,7 +1002,9 @@
     "threads": 10,
     "tdpW": 65,
     "maxPowerW": 121,
-    "memoryTypes": ["DDR5"],
+    "memoryTypes": [
+      "DDR5"
+    ],
     "integratedGraphics": false,
     "boxedCooler": true,
     "priceRub": 12990,
