@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { catalog } from "@/catalog";
 import { isEmptyBuild } from "@/domain/build-helpers";
 import { buildCost } from "@/domain/build-price";
@@ -103,6 +104,19 @@ export function BuildPage() {
           </aside>
         </div>
       </main>
+      {/* Подвал: единственная служебная ссылка — политика конфиденциальности. */}
+      <footer className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-1 pt-4 text-[11px] text-muted">
+        <Link
+          href="/privacy"
+          className="underline-offset-2 hover:text-fg hover:underline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          {dict.footer.privacy}
+        </Link>
+        <span aria-hidden className="text-line-strong">
+          ·
+        </span>
+        <span>{dict.footer.localOnly}</span>
+      </footer>
       <MobileBar report={report} progress={progress} />
     </div>
   );
