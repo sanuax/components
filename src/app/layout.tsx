@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import { dict } from "@/i18n";
 import "./globals.css";
 
+// Моноширинный Geist Mono убрали: на сайте нет ни одного моно-текста,
+// а каждый лишний шрифт — это файлы, которые браузер качает при первом открытии.
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin", "cyrillic"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin", "cyrillic"],
 });
 
@@ -39,7 +36,7 @@ export const viewport: Viewport = { themeColor: "#17181c" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="ru" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         {/* Для клавиатуры: первая же Tab показывает ссылку мимо шапки сразу к мастеру. */}
         <a
