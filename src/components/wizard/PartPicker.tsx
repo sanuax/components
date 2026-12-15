@@ -403,7 +403,7 @@ export function Chevron({ open, className = "" }: { open: boolean; className?: s
       width="12"
       height="12"
       aria-hidden
-      className={`shrink-0 transition-transform duration-200 ease-[var(--ease-out-strong)] motion-reduce:transition-none ${
+      className={`shrink-0 transition-[transform,color] duration-200 ease-[var(--ease-out-strong)] motion-reduce:transition-none ${
         open ? "rotate-90" : ""
       } ${className}`}
     >

@@ -6,14 +6,17 @@
  * `static` — переменные есть на странице всегда (3D-обзор читает их из JS, а не из классов).
  */
 @theme static {
-  --color-bg: #0b0d10;
-  --color-panel: #12151a;
-  --color-field: #181c22;
-  --color-line: #252a33;
-  --color-line-strong: #353c48;
-  --color-fg: #e6e9ee;
-  --color-muted: #8b93a1;
+  /* Фон — спокойный тёмно-серый, без синевы: детали и текст читаются лучше, чем на почти чёрном. */
+  --color-bg: #17181c;
+  --color-panel: #202227;
+  --color-field: #2a2c33;
+  --color-line: #34363e;
+  --color-line-strong: #4a4d58;
+  --color-fg: #e9eaee;
+  --color-muted: #979ba6;
+  /* Акцент: голубой — для текста и рамок; вторая краска нужна для градиента у главных кнопок. */
   --color-accent: #4cc2ff;
+  --color-accent-2: #a97bff;
   --color-good: #3ecf8e;
   --color-warn: #f5b74e;
   --color-bad: #f06a6a;
@@ -50,6 +53,13 @@ select option {
 :root {
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Главное действие красим не одним цветом, а плавным переходом голубого в фиолетовый. */
+  --gradient-accent: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+}
+
+/* Класс для главных кнопок и полосы прогресса: тот же градиент во всём интерфейсе. */
+.accent-grad {
+  background-image: var(--gradient-accent);
 }
 
 .sheet {
@@ -133,7 +143,7 @@ html:has(.sheet[open]) {
   overflow: hidden;
 }
 
-/* Содержимое раскрытого шага мягко появляется. Сворачивание — мгновенное: его делают часто. */
+/* Содержимое раскрытого шага мягко появляется и гаснет при сворачивании. */
 .step-body {
   transition:
     opacity 200ms var(--ease-out-strong),
@@ -152,6 +162,35 @@ html:has(.sheet[open]) {
   }
 }
 
+/*
+ * Раскрытие шага: высота тянется от нуля до содержимого. Свёрнутый шаг остаётся в дереве
+ * на время анимации (см. Wizard), поэтому закрытие тоже плавное. Внутренний слой подрезает
+ * содержимое, пока высота меньше него.
+ */
+.step-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out-strong);
+}
+.step-slot[data-open] {
+  grid-template-rows: 1fr;
+  @starting-style {
+    grid-template-rows: 0fr;
+  }
+}
+.step-slot:not([data-open]) .step-body {
+  opacity: 0;
+}
+.step-slot-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-slot {
+    transition: none;
+  }
+}
+
 /* Нажатие чувствуется: кнопка чуть «проседает». */
 .press {
   transition: transform 150ms ease-out;
@@ -161,11 +200,46 @@ html:has(.sheet[open]) {
 }
 
 /*
+ * Появление карточки или строки: короткий подъём с проявлением. Для списков задержку
+ * задаём на месте через style="animation-delay" — так строки появляются по очереди.
+ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise-in {
+  animation: rise-in 240ms var(--ease-out-strong) both;
+}
+
+/*
+ * Полоса прогресса и загрузки: ширина меняется плавно, а при первом появлении
+ * полоса заполняется с нуля. Цвет задаётся рядом классами темы.
+ */
+.bar-fill {
+  transition: width 450ms var(--ease-out-strong);
+  @starting-style {
+    width: 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in {
+    animation: none;
+  }
+  .bar-fill {
+    transition: none;
+  }
+}
+
+/*
  * Строка детали в панели выбора. На телефоне всё узкое, поэтому характеристики и цена с кнопкой
  * занимают отдельные строки во всю ширину — иначе они сжимают название в столбик из трёх букв.
  * На компьютере — как раньше: картинка слева, справа цена и кнопка.
  */
 .part-row {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
@@ -203,5 +277,29 @@ html:has(.sheet[open]) {
     align-items: flex-end;
     justify-content: space-between;
     align-self: stretch;
+  }
+}
+
+/* У строки под курсором (и у выбранной детали) слева проступает голубая черта:
+   видно, что строку можно нажать. */
+.part-row::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transition: transform 160ms var(--ease-out-strong);
+}
+.part-row:hover::before,
+.part-row[data-selected]::before {
+  transform: scaleY(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-row::before {
+    transition: none;
   }
 }

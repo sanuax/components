@@ -70,10 +70,19 @@ export function BuildPage() {
       {/* id="main" — цель ссылки «Перейти к содержимому» в layout. tabIndex нужен, чтобы фокус реально переехал. */}
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <div
-          className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${hydrated ? "" : "opacity-0"}`}
+          className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_400px] ${
+            hydrated ? "transition-opacity duration-300" : "opacity-0"
+          }`}
         >
           <div className="space-y-6">
-            <Wizard marks={marks} openStep={openStep} onOpenStep={setOpenStep} sheet={sheet} onSheet={setSheet} />
+            <Wizard
+              marks={marks}
+              openStep={openStep}
+              onOpenStep={setOpenStep}
+              sheet={sheet}
+              onSheet={setSheet}
+              ready={hydrated}
+            />
             <ExpertDetails build={build} report={report} />
           </div>
 
@@ -152,7 +161,7 @@ function ResetButton() {
         <div
           role="dialog"
           aria-label={dict.app.reset}
-          className="absolute top-full right-0 z-20 mt-2 w-60 rounded-xl border border-line bg-panel p-3 text-left shadow-2xl shadow-black/50"
+          className="rise-in absolute top-full right-0 z-20 mt-2 w-60 rounded-xl border border-line bg-panel p-3 text-left shadow-2xl shadow-black/50"
         >
           <p className="text-sm leading-snug text-fg">{dict.app.resetAsk}</p>
           <div className="mt-3 flex justify-end gap-2">

@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { catalog } from "@/catalog";
 import { SINGLE_PART_FIELD } from "@/domain/build-helpers";
 import { STEP_ORDER, stepState, type StepId } from "@/domain/steps";
@@ -25,6 +25,7 @@ export function Wizard({
   onOpenStep,
   sheet,
   onSheet,
+  ready,
 }: {
   /** Важность замечания у каждого шага: значок «!» ставится только там, где деталь можно заменить. */
   marks: StepMarks;
@@ -33,6 +34,8 @@ export function Wizard({
   onOpenStep: (id: StepId | null) => void;
   sheet: SheetState;
   onSheet: (sheet: SheetState) => void;
+  /** Сборка загружена: можно показать шаги с мягким появлением по очереди. */
+  ready: boolean;
 }) {
   const build = useBuildStore((s) => s.build);
   const states = useMemo(
@@ -40,6 +43,20 @@ export function Wizard({
     [build],
   );
   const open = openStep === undefined ? (STEP_ORDER.find((id) => states[id] === "todo") ?? null) : openStep;
+
+  // --- Плавное сворачивание ----------------------------------------------------------------
+  // Свёрнутый шаг оставляем в дереве, пока его высота плавно уменьшается (см. .step-slot).
+  // Анимируем только закрытие в «ничего»: при переходе на другой шаг старую панель убираем сразу,
+  // иначе замер прокрутки выше (holdInPlace) видит ещё развёрнутый старый шаг и страница прыгает.
+  const [leaving, setLeaving] = useState<StepId | null>(null);
+  // Снимаем панель после анимации. В таймере, а не сразу: React не любит setState прямо в эффекте,
+  // да и панель должна успеть доиграть закрытие.
+  useEffect(() => {
+    if (leaving === null) return;
+    // Чуть больше самой анимации (220 мс): панель не должна пропасть на середине.
+    const timer = setTimeout(() => setLeaving(null), 280);
+    return () => clearTimeout(timer);
+  }, [leaving]);
 
   // --- Страница не «прыгает» ----------------------------------------------------------------
   // Когда выше сворачивается раскрытый шаг, всё ниже съезжает вверх. Запоминаем, где был заголовок,
@@ -62,12 +79,20 @@ export function Wizard({
 
   const toggle = (id: StepId) => {
     holdInPlace(id);
-    onOpenStep(open === id ? null : id);
+    if (open === id) {
+      // Закрываем: панель остаётся в дереве, пока её высота плавно уменьшается.
+      setLeaving(id);
+      onOpenStep(null);
+      return;
+    }
+    setLeaving(null);
+    onOpenStep(id);
   };
   const goNext = (from: StepId) => {
     const next = STEP_ORDER[STEP_ORDER.indexOf(from) + 1];
     if (!next) return;
     holdInPlace(from);
+    setLeaving(null);
     onOpenStep(next);
   };
 
@@ -76,6 +101,7 @@ export function Wizard({
       <ol className="space-y-2">
         {STEP_ORDER.map((id, index) => {
           const isOpen = id === open;
+          const visible = isOpen || leaving === id;
           const state = states[id];
           const kind = id === "storage" ? undefined : id;
           const part = kind ? catalog.get(kind, build[SINGLE_PART_FIELD[kind]]) : undefined;
@@ -87,9 +113,10 @@ export function Wizard({
             <li
               key={id}
               id={`step-${id}`}
+              style={ready ? { animationDelay: `${index * 25}ms` } : undefined}
               className={`scroll-mt-4 rounded-2xl border bg-panel transition-colors duration-200 ${
-                isOpen ? "border-line-strong" : "border-line"
-              }`}
+                isOpen ? "border-line-strong" : "border-line hover:border-line-strong"
+              } ${ready ? "rise-in" : ""}`}
             >
               <h2>
                 <button
@@ -100,7 +127,7 @@ export function Wizard({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggle(id)}
-                  className="flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left hover:bg-white/[0.02] focus-visible:outline-2 focus-visible:outline-accent"
+                  className="group flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left hover:bg-white/[0.02] focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <StepMark
                     tone={tone}
@@ -133,15 +160,19 @@ export function Wizard({
                       {formatPriceRub(part.priceRub)}
                     </span>
                   )}
-                  <Chevron open={isOpen} className="text-muted" />
+                  <Chevron open={isOpen} className="text-muted group-hover:text-fg" />
                 </button>
               </h2>
-              {isOpen && (
-                <StepPanel
-                  step={id}
-                  onOpenSheet={() => onSheet({ step: id, open: true })}
-                  onNext={STEP_ORDER[index + 1] ? () => goNext(id) : undefined}
-                />
+              {visible && (
+                <div className="step-slot" data-open={isOpen || undefined} inert={!isOpen} aria-hidden={!isOpen}>
+                  <div className="step-slot-inner">
+                    <StepPanel
+                      step={id}
+                      onOpenSheet={() => onSheet({ step: id, open: true })}
+                      onNext={STEP_ORDER[index + 1] ? () => goNext(id) : undefined}
+                    />
+                  </div>
+                </div>
               )}
             </li>
           );
@@ -185,7 +216,7 @@ function StepMark({
     <span
       aria-label={label}
       title={label}
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${style}`}
+      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums transition-colors duration-200 ${style}`}
     >
       {tone === "done" ? (
         <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden>
@@ -247,7 +278,7 @@ function PickerSheet({
           <button
             type="button"
             onClick={onClose}
-            className="press w-full rounded-xl bg-accent py-2.5 text-sm font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="press w-full rounded-xl accent-grad py-2.5 text-sm font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {dict.wizard.sheet.done}
           </button>

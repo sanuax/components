@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 /** Цвет адресной строки на телефоне — как фон сайта. */
-export const viewport: Viewport = { themeColor: "#0b0d10" };
+export const viewport: Viewport = { themeColor: "#17181c" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

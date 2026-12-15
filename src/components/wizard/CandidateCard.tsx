@@ -35,9 +35,11 @@ export function CandidateCard({
   const facts = partFacts(kind, part as never);
   return (
     <article
-      className={`rounded-xl border p-4 ${selected ? "border-accent bg-accent/5" : "border-line bg-field"} ${
-        status === "blocked" && !selected ? "opacity-80" : ""
-      }`}
+      className={`rise-in rounded-xl border p-4 transition-colors duration-200 ${
+        selected
+          ? "border-accent bg-accent/5"
+          : "border-line bg-field hover:border-line-strong hover:bg-white/[0.02]"
+      } ${status === "blocked" && !selected ? "opacity-80" : ""}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-sm font-semibold">{partLabel(part)}</h3>
@@ -82,7 +84,7 @@ export function CandidateCard({
           <button
             type="button"
             onClick={onSelect}
-            className="rounded-md bg-white/10 px-3 py-1.5 text-xs font-medium hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-accent"
+            className="press rounded-md bg-white/10 px-3 py-1.5 text-xs font-medium hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-accent"
           >
             {actionLabel}
           </button>

@@ -83,7 +83,7 @@ function PowerCard({ report }: { report: BuildReport }) {
       </div>
       {load !== undefined && (
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/5">
-          <div className={`h-full rounded-full ${barColor}`} style={{ width: `${Math.min(100, load * 100)}%` }} />
+          <div className={`bar-fill h-full rounded-full ${barColor}`} style={{ width: `${Math.min(100, load * 100)}%` }} />
         </div>
       )}
       <dl className="mt-4 space-y-1 text-xs">

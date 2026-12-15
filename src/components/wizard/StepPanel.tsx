@@ -44,9 +44,19 @@ export function StepPanel({
           <button
             type="button"
             onClick={onNext}
-            className="press ml-auto rounded-xl px-3 py-2 text-sm font-medium text-muted hover:bg-white/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+            className="press ml-auto flex items-center gap-1.5 rounded-xl border border-accent/35 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:border-accent/60 hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {dict.wizard.next}
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden>
+              <path
+                d="M9 6l6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         )}
       </div>
@@ -75,7 +85,7 @@ function OpenSheetButton({ step, onClick }: { step: StepId; onClick: () => void 
   const label =
     step === "storage" ? dict.wizard.sheet.addStorage : chosen ? dict.wizard.sheet.change : dict.wizard.sheet.open;
   // Пока ничего не выбрано, главная кнопка — яркая; когда выбрано — спокойная «Заменить».
-  const style = chosen ? "bg-white/10 text-fg hover:bg-white/15" : "bg-accent text-bg hover:opacity-90";
+  const style = chosen ? "bg-white/10 text-fg hover:bg-white/15" : "accent-grad text-bg hover:opacity-90";
   return (
     <button
       type="button"
