@@ -9,6 +9,7 @@ import { useBuildStore } from "@/store/build-store";
 import { Chevron, PickerList, PickerToolbar, usePicker } from "./PartPicker";
 import { partLabel } from "./part-label";
 import { formatPriceRub } from "./price";
+import { PriceHint } from "./PriceHint";
 import { Sheet } from "./Sheet";
 import { StepPanel } from "./StepPanel";
 
@@ -156,7 +157,8 @@ export function Wizard({
                     </span>
                   </span>
                   {part?.priceRub !== undefined && (
-                    <span className="hidden shrink-0 text-xs text-muted tabular-nums sm:inline">
+                    <span className="hidden shrink-0 items-center gap-1 text-xs text-muted tabular-nums sm:inline-flex">
+                      <PriceHint shop={part.meta?.priceShop} />
                       {formatPriceRub(part.priceRub)}
                     </span>
                   )}

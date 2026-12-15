@@ -11,6 +11,7 @@ import { groupCandidates } from "./group-candidates";
 import { partLabel } from "./part-label";
 import { filterCandidates } from "./picker-filter";
 import { formatPriceRub } from "./price";
+import { PriceHint } from "./PriceHint";
 import { RichText } from "./RichText";
 
 const MAX_QTY = 8;
@@ -332,7 +333,10 @@ function PartRow({
       {/* На телефоне цена и кнопка — отдельной строкой во всю ширину: иначе они сжимают название. */}
       <div className="part-row-action">
         {part.priceRub !== undefined && (
-          <span className="text-xs text-muted tabular-nums">{formatPriceRub(part.priceRub)}</span>
+          <span className="inline-flex items-center gap-1 text-xs text-muted tabular-nums">
+            <PriceHint shop={part.meta?.priceShop} />
+            {formatPriceRub(part.priceRub)}
+          </span>
         )}
         {storage && qty > 0 ? (
           <span className="flex items-center gap-1">
