@@ -133,7 +133,7 @@ html:has(.sheet[open]) {
   overflow: hidden;
 }
 
-/* Содержимое раскрытого шага мягко появляется. Сворачивание — мгновенное: его делают часто. */
+/* Содержимое раскрытого шага мягко появляется и гаснет при сворачивании. */
 .step-body {
   transition:
     opacity 200ms var(--ease-out-strong),
@@ -149,6 +149,35 @@ html:has(.sheet[open]) {
     @starting-style {
       transform: none;
     }
+  }
+}
+
+/*
+ * Раскрытие шага: высота тянется от нуля до содержимого. Свёрнутый шаг остаётся в дереве
+ * на время анимации (см. Wizard), поэтому закрытие тоже плавное. Внутренний слой подрезает
+ * содержимое, пока высота меньше него.
+ */
+.step-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out-strong);
+}
+.step-slot[data-open] {
+  grid-template-rows: 1fr;
+  @starting-style {
+    grid-template-rows: 0fr;
+  }
+}
+.step-slot:not([data-open]) .step-body {
+  opacity: 0;
+}
+.step-slot-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-slot {
+    transition: none;
   }
 }
 

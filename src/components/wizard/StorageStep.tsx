@@ -17,7 +17,10 @@ export function StorageStep() {
       {storage.map((entry, index) => {
         const item = catalog.get("storage", entry.id);
         return (
-          <li key={`${entry.id}-${index}`} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
+          <li
+            key={`${entry.id}-${index}`}
+            className="rise-in flex flex-wrap items-center gap-3 px-4 py-2.5 transition-colors hover:bg-white/[0.02]"
+          >
             <span className="min-w-0 flex-1 text-sm font-medium">{item ? partLabel(item) : dict.wizard.ghost}</span>
             <span className="flex items-center gap-1">
               <button

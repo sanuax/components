@@ -75,7 +75,14 @@ export function BuildPage() {
           }`}
         >
           <div className="space-y-6">
-            <Wizard marks={marks} openStep={openStep} onOpenStep={setOpenStep} sheet={sheet} onSheet={setSheet} />
+            <Wizard
+              marks={marks}
+              openStep={openStep}
+              onOpenStep={setOpenStep}
+              sheet={sheet}
+              onSheet={setSheet}
+              ready={hydrated}
+            />
             <ExpertDetails build={build} report={report} />
           </div>
 
