@@ -58,7 +58,7 @@ export interface Theme {
 }
 
 export function createTheme(): Theme {
-  const bg = token("bg", "#0b0d10");
+  const bg = token("bg", "#17181c");
   const field = token("field", "#181c22");
   const line = token("line-strong", "#353c48");
   const fg = token("fg", "#e6e9ee");

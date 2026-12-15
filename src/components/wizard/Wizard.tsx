@@ -278,7 +278,7 @@ function PickerSheet({
           <button
             type="button"
             onClick={onClose}
-            className="press w-full rounded-xl bg-accent py-2.5 text-sm font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="press w-full rounded-xl accent-grad py-2.5 text-sm font-semibold text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {dict.wizard.sheet.done}
           </button>

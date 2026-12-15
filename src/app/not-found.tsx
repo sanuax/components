@@ -19,7 +19,7 @@ export default function NotFound() {
       <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">{dict.notFound.text}</p>
       <Link
         href="/"
-        className="press mt-6 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-bg hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="press mt-6 rounded-lg accent-grad px-4 py-2 text-sm font-medium text-bg hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {dict.notFound.back}
       </Link>

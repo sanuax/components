@@ -6,14 +6,17 @@
  * `static` — переменные есть на странице всегда (3D-обзор читает их из JS, а не из классов).
  */
 @theme static {
-  --color-bg: #0b0d10;
-  --color-panel: #12151a;
-  --color-field: #181c22;
-  --color-line: #252a33;
-  --color-line-strong: #353c48;
-  --color-fg: #e6e9ee;
-  --color-muted: #8b93a1;
+  /* Фон — спокойный тёмно-серый, без синевы: детали и текст читаются лучше, чем на почти чёрном. */
+  --color-bg: #17181c;
+  --color-panel: #202227;
+  --color-field: #2a2c33;
+  --color-line: #34363e;
+  --color-line-strong: #4a4d58;
+  --color-fg: #e9eaee;
+  --color-muted: #979ba6;
+  /* Акцент: голубой — для текста и рамок; вторая краска нужна для градиента у главных кнопок. */
   --color-accent: #4cc2ff;
+  --color-accent-2: #a97bff;
   --color-good: #3ecf8e;
   --color-warn: #f5b74e;
   --color-bad: #f06a6a;
@@ -50,6 +53,13 @@ select option {
 :root {
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Главное действие красим не одним цветом, а плавным переходом голубого в фиолетовый. */
+  --gradient-accent: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
+}
+
+/* Класс для главных кнопок и полосы прогресса: тот же градиент во всём интерфейсе. */
+.accent-grad {
+  background-image: var(--gradient-accent);
 }
 
 .sheet {

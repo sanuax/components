@@ -11,7 +11,7 @@ export const VERDICT_STYLE: Record<Verdict, string> = {
 
 /** Цвет полосы прогресса: она тоже подсказывает, всё ли в порядке. */
 export const VERDICT_BAR: Record<Verdict, string> = {
-  incomplete: "bg-accent",
+  incomplete: "accent-grad",
   errors: "bg-bad",
   warnings: "bg-warn",
   ok: "bg-good",
